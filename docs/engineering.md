@@ -20,7 +20,7 @@ Windows FreeCAD 1.1.4, revision 4fd3bf320, was detected and its version confirme
 
 ## Mechanical review items
 
-1. Measure the actual parts and validate coupling engagement, motor mounting, collar access, fit tolerances and axial retention. The nominal collar faces are 0.30 mm from adjacent bearing faces. Decide how to set endplay and retain each bearing and the hub without binding.
+1. Measure the actual parts and validate coupling engagement, motor mounting, collar access, fit tolerances and axial retention. The provisional axial shims leave 0.10 mm nominal clearance per side. Decide how to set endplay and retain each bearing and the hub without binding.
 2. Review shaft loads, bearing spacing, housing attachment and wheel retention with the expected robot mass and maneuver loads.
 3. Check wiring and mating connector clearance and verify motor supply current and boost-converter capacity. Bench-test the Hall signal at the chosen gap.
 4. Weigh the module and test starts, turns and traction on grass with the intended chassis load. Evaluate optional TPU treads after the baseline test.
@@ -44,4 +44,10 @@ The rear bearing center moved inboard 14 mm to X = -29.5 mm, giving a 21 mm span
 
 With the same assumed wheel-midplane load and 36 mm overhang, the static reactions are now 2.71 and 1.71 times the applied force at the front and rear bearings, respectively, in opposite directions. This reduces the modeled front reaction by about 56%. Bearing ratings, shaft deflection, carrier stiffness and impact loads still require verification against the selected parts and loaded chassis.
 
-Each collar now has a 0.30 mm nominal gap to its adjacent bearing face. If the shaft reaches the inboard collar stop, the nominal Hall package clearance is 0.70 mm. That calculation assumes the collar can bear on the inner race without rubbing the seal or outer race. Confirm race-contact geometry, retention, operating endplay, tolerances and service access before detailing the hardware. Shaft insertion and coupling radial clearance stay at their original nominal values.
+In the first wider-span layout, each collar had a 0.30 mm nominal gap to its adjacent bearing face. If the shaft reaches the inboard collar stop, the nominal Hall package clearance is 0.70 mm. That calculation assumes the collar can bear on the inner race without rubbing the seal or outer race. Confirm race-contact geometry, retention, operating endplay, tolerances and service access before detailing the hardware. Shaft insertion and coupling radial clearance stay at their original nominal values.
+
+## Provisional axial stops
+
+Each collar moved 0.30 mm away from its bearing to make room for a 0.50 mm shim. The shims sit against the collar faces and are intended to transmit axial load to the bearing inner races. The nominal remaining travel is 0.10 mm per direction, and the Hall package has 0.90 mm of nominal clearance at the inboard stop. The macro checks both shim solids for alignment and full-rotation interference in the nominal assembly.
+
+The shim diameters are provisional. Measure the accessible inner-race face and seal recess on the selected 685-2RS before selecting washers. Confirm that the shims clear the seals and stationary outer races, that the carrier captures the outer races axially, and that the rigid coupling allows assembly with the collars set without preloading the motor gearbox.

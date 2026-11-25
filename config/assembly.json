@@ -5,7 +5,8 @@
   "coupling": {"x": -53, "length": 15, "diameter": 10, "small_bore_depth": 9, "large_bore_depth": 6},
   "output_shaft": {"diameter": 5, "start_x": -43, "end_x": 12},
   "bearing": {"bore": 5, "outside_diameter": 11, "width": 5, "starts_x": [-32, -11]},
-  "collar": {"bore": 5, "outside_diameter": 10, "width": 4, "starts_x": [-36.3, -5.7]},
+  "collar": {"bore": 5, "outside_diameter": 10, "width": 4, "starts_x": [-36.6, -5.4]},
+  "axial_shim": {"bore": 5.1, "outside_diameter": 6.3, "thickness": 0.5},
   "carrier": {"start_x": -55, "end_x": -6, "half_width": 9, "service_bore_radius": 7, "shoulder_bore_radius": 3.25},
   "boards": {
     "DRV8871": {"origin": [-39, -28, -5], "size": [25, 17, 6]},
