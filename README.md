@@ -1,0 +1,13 @@
+﻿# Smart Wheel V3.0
+
+Smart Wheel V3.0 is a modular, low-cost, 3D-printable drive wheel for a four-wheel-drive STEM robot intended to run on grass. This repository is independent of David's cardboard rover.
+
+Open [SmartWheelV3.FCStd](cad/SmartWheelV3.FCStd) in FreeCAD for mechanical review. The native document contains named, editable solid features grouped by subsystem. Edit [assembly.json](config/assembly.json) and rerun the macro to regenerate the assembly from its centralized dimensions.
+
+In FreeCAD, choose **Macro → Macros**, select [BuildSmartWheel.FCMacro](cad/BuildSmartWheel.FCMacro), and execute it. Close any open copy of the assembly first. The macro writes the FCStd and a geometry report next to itself. The X axis is the drive axis, with the inboard wheel face at X = 0. Set the wheel width in the JSON to change the rim's outboard extent.
+
+- [Dimension register](docs/dimensions.md)
+- [Engineering decisions and review items](docs/engineering.md)
+- [Generated geometry report](cad/geometry-report.txt)
+
+This is a preliminary assembly. Wait for mechanical review and approval before generating manufacturing STL files.

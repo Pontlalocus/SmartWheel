@@ -1,0 +1,38 @@
+FreeCAD runtime: 1.1.4
+GUI macro execution: True
+PASS  MotorHousing is one valid solid
+PASS  MotorStub is one valid solid
+PASS  OutputShaft is one valid solid
+PASS  Coupling is one valid solid
+PASS  Bearing1 is one valid solid
+PASS  Bearing2 is one valid solid
+PASS  Collar1 is one valid solid
+PASS  Collar2 is one valid solid
+PASS  Carrier is one valid solid
+PASS  Wheel is one valid solid
+PASS  Hub is one valid solid
+PASS  Magnet is one valid solid
+PASS  DRV8871 is one valid solid
+PASS  MT3608 is one valid solid
+PASS  Connector5Pin is one valid solid
+PASS  Hall is one valid solid
+PASS  No positive-volume intersections at assembly position
+PASS  Full rotation clearance for Wheel rim
+PASS  Full rotation clearance for Wheel web
+PASS  Full rotation clearance for Hub and magnet arm
+PASS  Full rotation clearance for Magnet boss
+PASS  Full rotation clearance for Front collar
+PASS  Full rotation clearance for Rear collar
+PASS  Full rotation clearance for Coupling
+PASS  MotorStub cylindrical faces coaxial with X
+PASS  Coupling cylindrical faces coaxial with X
+PASS  OutputShaft cylindrical faces coaxial with X
+PASS  Bearing1 cylindrical faces coaxial with X
+PASS  Bearing2 cylindrical faces coaxial with X
+PASS  Collar1 cylindrical faces coaxial with X
+PASS  Collar2 cylindrical faces coaxial with X
+PASS  Hall-to-magnet envelope gap: 1.00 mm
+PASS  Shaft-end gap inside coupling: 2.00 mm
+PASS  Coupling radial clearance in carrier: 2.00 mm
+PASS  Bearing spacing: 7.00 mm center to center
+Scope: nominal CAD only. Fasteners, cables, tolerances and loaded motion are excluded.

@@ -1,0 +1,219 @@
+"""Generate the Smart Wheel V3.0 review assembly and geometric checks."""
+from itertools import combinations
+import json
+import math
+from pathlib import Path
+
+import FreeCAD as App
+import Part
+
+HERE = Path(__file__).resolve().parent
+config = json.loads((HERE.parent / "config" / "assembly.json").read_text())
+if config["units"] != "mm":
+    raise ValueError("Assembly dimensions must use millimeters.")
+
+doc = App.newDocument("SmartWheelV3")
+doc.Label = "Smart Wheel V3.0"
+if App.GuiUp:
+    import FreeCADGui as Gui
+axis = App.Vector(1, 0, 0)
+origin = App.Vector(0, 0, 0)
+objects = {}
+
+
+def group(name, label):
+    result = doc.addObject("App::DocumentObjectGroup", name)
+    result.Label = label
+    return result
+
+
+def add(parent, name, label, shape, color):
+    feature = doc.addObject("Part::Feature", name)
+    feature.Label = label
+    feature.Shape = shape
+    parent.addObject(feature)
+    if App.GuiUp:
+        feature.ViewObject.ShapeColor = color
+    objects[name] = feature
+    return feature
+
+
+def box(start, size):
+    return Part.makeBox(*size, App.Vector(*start))
+
+
+def cylinder(radius, x, length, y=0, z=0):
+    return Part.makeCylinder(radius, length, App.Vector(x, y, z), axis)
+
+
+def ring(inner, outer, x, length, y=0, z=0):
+    return cylinder(outer, x, length, y, z).cut(cylinder(inner, x, length, y, z))
+
+
+stationary = group("Stationary", "Stationary structure")
+rotating = group("Rotating", "Rotating assembly")
+electronics = group("Electronics", "Stationary electronics")
+steel = (0.73, 0.76, 0.80)
+motor = config["motor"]
+shaft = config["output_shaft"]
+coupling = config["coupling"]
+bearing = config["bearing"]
+collar = config["collar"]
+carrier = config["carrier"]
+wheel = config["wheel"]
+magnet = config["magnet"]
+
+face = motor["face_x"]
+motor_length, motor_width, motor_height = motor["body"]
+add(stationary, "MotorHousing", "N20 motor and gearbox housing, 6 V / 100 RPM",
+    box((face - motor_length, -motor_width / 2, -motor_height / 2), motor["body"]),
+    (0.33, 0.35, 0.39))
+motor_radius = motor["shaft_diameter"] / 2
+motor_flat = motor["shaft_flat_height"] - motor_radius
+motor_stub = cylinder(motor_radius, face, motor["shaft_length"]).cut(
+    box((face, -motor_radius, motor_flat),
+        (motor["shaft_length"], 2 * motor_radius, motor_radius - motor_flat)))
+add(rotating, "MotorStub", "Integral N20 D-shaft (motor output only)", motor_stub, steel)
+shaft_radius = shaft["diameter"] / 2
+output = cylinder(shaft_radius, shaft["start_x"], shaft["end_x"] - shaft["start_x"])
+add(rotating, "OutputShaft", "Independent 5 mm steel output shaft", output, steel)
+
+coupling_x = coupling["x"]
+coupling_end = coupling_x + coupling["length"]
+coupler = cylinder(coupling["diameter"] / 2, coupling_x, coupling["length"])
+coupler = coupler.cut(cylinder(motor_radius, coupling_x, coupling["small_bore_depth"]))
+coupler = coupler.cut(cylinder(shaft_radius, coupling_end - coupling["large_bore_depth"],
+                             coupling["large_bore_depth"]))
+add(rotating, "Coupling", "Rigid 3 mm to 5 mm coupling", coupler, (0.82, 0.61, 0.32))
+
+bearing_rear, bearing_front = bearing["starts_x"]
+carrier_x = carrier["start_x"]
+carrier_end = carrier["end_x"]
+half = carrier["half_width"]
+housing = box((carrier_x, -half, -half), (carrier_end - carrier_x, 2 * half, 2 * half))
+housing = housing.cut(cylinder(carrier["service_bore_radius"], carrier_x, bearing_rear - carrier_x))
+housing = housing.cut(cylinder(carrier["shoulder_bore_radius"], bearing_rear,
+                               carrier_end - bearing_rear))
+for index, x in enumerate(bearing["starts_x"], 1):
+    outer = bearing["outside_diameter"] / 2
+    housing = housing.cut(cylinder(outer, x, bearing["width"]))
+    add(stationary, f"Bearing{index}", f"685-2RS bearing {index} (envelope)",
+        ring(bearing["bore"] / 2, outer, x, bearing["width"]), (0.23, 0.29, 0.33))
+for index, x in enumerate(collar["starts_x"], 1):
+    add(rotating, f"Collar{index}", f"5 mm shaft collar {index}",
+        ring(collar["bore"] / 2, collar["outside_diameter"] / 2, x, collar["width"]),
+        (0.55, 0.58, 0.64))
+for start, size in [
+    ((-40, -29, -7), (27, 29 - half, 2)),
+    ((-40, half, -7), (34, 29 - half, 2)),
+    ((-9, half, -2), (2, 27 - half, 4)),
+    ((-51, -27, -7), (12, 12, 7)),
+]:
+    housing = housing.fuse(box(start, size))
+add(stationary, "Carrier", "PETG bearing carrier and electronics shelves",
+    housing.removeSplitter(), (0.15, 0.53, 0.65))
+
+radius = wheel["diameter"] / 2
+rim_inner = radius - wheel["rim_wall"]
+hub_radius = wheel["hub_radius"]
+spoke_width = wheel["spoke_width"]
+web = wheel["web_thickness"]
+rim = ring(rim_inner, radius, 0, wheel["width"])
+spoke_start = math.sqrt(hub_radius ** 2 - (spoke_width / 2) ** 2) - 1
+for index in range(wheel["spoke_count"]):
+    spoke = box((0, spoke_start, -spoke_width / 2), (web, rim_inner - spoke_start + 1, spoke_width))
+    spoke = spoke.cut(cylinder(hub_radius, 0, web))
+    spoke.rotate(origin, axis, index * 360 / wheel["spoke_count"])
+    rim = rim.fuse(spoke)
+add(rotating, "Wheel", "PETG rim and spokes", rim.removeSplitter(), (0.19, 0.25, 0.40))
+hub = ring(shaft_radius, hub_radius, 0, wheel["hub_length"])
+offset = magnet["radial_offset"]
+boss_radius = magnet["boss_radius"]
+magnet_x = magnet["x"]
+arm_length = offset + boss_radius - hub_radius + 1
+# Place the arm on the inboard side of the spoke plane.
+arm = box((-2, hub_radius - 1, -boss_radius / 2), (2, arm_length, boss_radius))
+hub_pickup = ring(shaft_radius, hub_radius, -1, 1)
+boss = cylinder(boss_radius, magnet_x, -magnet_x, offset)
+magnet_radius = magnet["diameter"] / 2
+boss = boss.cut(cylinder(magnet_radius, magnet_x, magnet["thickness"], offset))
+hub = hub.fuse(hub_pickup).fuse(arm).fuse(boss)
+add(rotating, "Hub", "PETG hub and magnet carrier", hub.removeSplitter(), (0.78, 0.41, 0.16))
+add(rotating, "Magnet", "5 × 2 mm neodymium magnet",
+    cylinder(magnet_radius, magnet_x, magnet["thickness"], offset), (0.76, 0.20, 0.29))
+
+board_colors = {"DRV8871": (0.61, 0.19, 0.50), "MT3608": (0.23, 0.61, 0.29),
+                "Connector5Pin": (0.82, 0.75, 0.57)}
+for name, board in config["boards"].items():
+    add(electronics, name, name + " envelope", box(board["origin"], board["size"]), board_colors[name])
+hall = config["hall"]
+add(electronics, "Hall", "A3144 Hall sensor envelope", box(hall["origin"], hall["size"]),
+    (0.93, 0.75, 0.19))
+doc.recompute()
+
+checks = []
+failures = []
+
+
+def check(label, passes):
+    checks.append(f"{'PASS' if passes else 'FAIL'}  {label}")
+    if not passes:
+        failures.append(label)
+
+
+version = ".".join(App.Version()[:3])
+checks.append(f"FreeCAD runtime: {version}")
+checks.append(f"GUI macro execution: {bool(App.GuiUp)}")
+tolerance = 1e-4
+for name, obj in objects.items():
+    check(f"{name} is one valid solid", obj.Shape.isValid() and len(obj.Shape.Solids) == 1)
+
+for (name_a, obj_a), (name_b, obj_b) in combinations(objects.items(), 2):
+    volume = obj_a.Shape.common(obj_b.Shape).Volume
+    if volume > tolerance:
+        check(f"{name_a} intersects {name_b}: {volume:.4f} mm^3", False)
+check("No positive-volume intersections at assembly position",
+      not any(" intersects " in item for item in failures))
+
+# Conservative continuous rotor envelopes, including eccentric arm and boss.
+sweeps = {
+    "Wheel rim": ring(rim_inner, radius, 0, wheel["width"]),
+    "Wheel web": ring(hub_radius, radius, 0, web),
+    "Hub and magnet arm": cylinder(offset + boss_radius + 1, -2, 2),
+    "Magnet boss": ring(offset - boss_radius, offset + boss_radius, magnet_x, -2 - magnet_x),
+    "Front collar": objects["Collar2"].Shape,
+    "Rear collar": objects["Collar1"].Shape,
+    "Coupling": objects["Coupling"].Shape,
+}
+for sweep_name, sweep in sweeps.items():
+    hits = [obj.Name for obj in stationary.Group + electronics.Group
+            if sweep.common(obj.Shape).Volume > tolerance]
+    check(f"Full rotation clearance for {sweep_name}" + (f": {', '.join(hits)}" if hits else ""),
+          not hits)
+
+coaxial_names = ("MotorStub", "Coupling", "OutputShaft", "Bearing1", "Bearing2",
+                 "Collar1", "Collar2")
+for name in coaxial_names:
+    surfaces = [face.Surface for face in objects[name].Shape.Faces
+                if isinstance(face.Surface, Part.Cylinder)]
+    check(f"{name} cylindrical faces coaxial with X",
+          bool(surfaces) and all(abs(s.Center.y) < tolerance and abs(s.Center.z) < tolerance
+                                 and s.Axis.cross(axis).Length < tolerance for s in surfaces))
+gap = magnet_x - (hall["origin"][0] + hall["size"][0])
+check(f"Hall-to-magnet envelope gap: {gap:.2f} mm", gap > 0)
+end_gap = shaft["start_x"] - (motor["face_x"] + motor["shaft_length"])
+check(f"Shaft-end gap inside coupling: {end_gap:.2f} mm", end_gap > 0)
+check(f"Coupling radial clearance in carrier: "
+      f"{carrier['service_bore_radius'] - coupling['diameter'] / 2:.2f} mm",
+      carrier["service_bore_radius"] > coupling["diameter"] / 2)
+check(f"Bearing spacing: {bearing_front - bearing_rear:.2f} mm center to center",
+      bearing_front - bearing_rear > bearing["width"])
+checks.append("Scope: nominal CAD only. Fasteners, cables, tolerances and loaded motion are excluded.")
+
+if App.GuiUp:
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+doc.saveAs(str(HERE / "SmartWheelV3.FCStd"))
+(HERE / "geometry-report.txt").write_text("\n".join(checks) + "\n", encoding="utf-8")
+if failures:
+    raise RuntimeError("Geometry checks flagged items. See geometry-report.txt.")

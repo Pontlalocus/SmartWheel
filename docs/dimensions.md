@@ -1,0 +1,44 @@
+﻿# Dimension register
+
+All geometry dimensions are in millimeters. The JSON records nominal CAD values.
+
+## Requirements supplied for this project
+
+| Item | Specified value |
+| --- | --- |
+| Wheel outside diameter | 120 |
+| Wheel width | 55 target, adjustable |
+| N20 drive | 6 V, 100 RPM, straight 3 mm D-shaped shaft |
+| Rigid shaft coupling | 3 mm to 5 mm |
+| Independent steel output shaft | 5 diameter |
+| 685-2RS bearings | Two, 5 bore × 11 outside diameter × 5 width |
+| Shaft collars | Two, 5 bore |
+| Fasteners and inserts | M2 and M3 screws, M3 brass heat-set inserts |
+| Materials | PETG structure, optional TPU traction |
+| Hall magnet | One, 5 diameter × 2 thick |
+| Electronics | DRV8871, MT3608, A3144, five-pin connector |
+
+## Verified in CAD
+
+The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial width. The assembly report checks coaxial cylindrical faces, nominal clearances and interference. No vendor drawings or physical measurements were supplied. Physical component dimensions and fits are pending verification against the actual parts.
+
+## Preliminary assumptions
+
+| Item | Assumed CAD dimension or placement |
+| --- | --- |
+| N20 body and shaft | 26 × 12 × 10 envelope, 10 projection, 2.5 flat-to-opposite-edge |
+| Coupling | 10 OD × 15 long, 9 and 6 bore depths |
+| Output shaft | 41 long, from X = −29 to 12 |
+| Bearings | 7 center spacing, nominal bores and seats, simplified annular envelopes |
+| Collars | 10 OD × 4 long, simplified annular envelopes |
+| DRV8871 module | 25 × 17 × 6 |
+| MT3608 module | 36 × 17 × 6 |
+| A3144 package envelope | 2 × 6 × 4, excludes leads |
+| Five-pin connector | 10 × 12 × 8, excludes mating plug and cable |
+| Magnet | 24 radial offset, 1 nominal package gap at alignment |
+| Rim and web | 2.4 rim wall and six 7-wide spokes, 4 axial web thickness |
+| Hub | 20 OD × 12 long main body, integral inboard magnet arm |
+| Carrier | 18 × 18 core, integrated nominal shelves and sensor support |
+| M3 insert | Candidate envelope 4.6 OD × 5 long, verify against selected insert |
+
+Mounting patterns, headers, connector retention and insertion space, set screws, bearing and shaft fits, seal and race details, and wiring space are open.
