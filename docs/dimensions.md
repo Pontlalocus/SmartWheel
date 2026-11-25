@@ -28,8 +28,8 @@ The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial
 | --- | --- |
 | N20 body and shaft | 26 × 12 × 10 envelope, 10 projection, 2.5 flat-to-opposite-edge |
 | Coupling | 10 OD × 15 long, 9 and 6 bore depths |
-| Output shaft | 41 long, from X = −29 to 12 |
-| Bearings | 7 center spacing, nominal bores and seats, simplified annular envelopes |
+| Output shaft | 55 long, from X = −43 to 12 |
+| Bearings | 21 center spacing, nominal bores and seats, simplified annular envelopes |
 | Collars | 10 OD × 4 long, simplified annular envelopes |
 | DRV8871 module | 25 × 17 × 6 |
 | MT3608 module | 36 × 17 × 6 |
@@ -45,4 +45,4 @@ Mounting patterns, headers, connector retention and insertion space, set screws,
 
 ## CAD-derived review measurements
 
-The current layout gives 8 mm of nominal N20 shaft insertion and 5 mm of nominal output shaft insertion into the coupling. Both collar-to-bearing face gaps are 1 mm. The wheel midplane is 36 mm outboard of the front bearing center. These dimensions follow from the assumed geometry above and await confirmation against the selected hardware.
+The current layout gives 8 mm of nominal N20 shaft insertion and 5 mm of nominal output shaft insertion into the coupling. Both collar-to-bearing face gaps are 0.30 mm. The wheel midplane is 36 mm outboard of the front bearing center. These dimensions follow from the assumed geometry above and await confirmation against the selected hardware.

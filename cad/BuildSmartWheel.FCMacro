@@ -139,7 +139,7 @@ magnet_radius = magnet["diameter"] / 2
 boss = boss.cut(cylinder(magnet_radius, magnet_x, magnet["thickness"], offset))
 hub = hub.fuse(hub_pickup).fuse(arm).fuse(boss)
 add(rotating, "Hub", "PETG hub and magnet carrier", hub.removeSplitter(), (0.78, 0.41, 0.16))
-add(rotating, "Magnet", "5 × 2 mm neodymium magnet",
+add(rotating, "Magnet", "5 Ã— 2 mm neodymium magnet",
     cylinder(magnet_radius, magnet_x, magnet["thickness"], offset), (0.76, 0.20, 0.29))
 
 board_colors = {"DRV8871": (0.61, 0.19, 0.50), "MT3608": (0.23, 0.61, 0.29),
@@ -201,6 +201,12 @@ for name in coaxial_names:
                                  and s.Axis.cross(axis).Length < tolerance for s in surfaces))
 gap = magnet_x - (hall["origin"][0] + hall["size"][0])
 check(f"Hall-to-magnet envelope gap: {gap:.2f} mm", gap > 0)
+rear_stop_gap = bearing_rear - (collar["starts_x"][0] + collar["width"])
+front_stop_gap = collar["starts_x"][1] - (bearing_front + bearing["width"])
+check(f"Rear and front nominal collar-stop gaps: {rear_stop_gap:.2f} / {front_stop_gap:.2f} mm",
+      rear_stop_gap > 0 and front_stop_gap > 0)
+check(f"Hall envelope clearance at nominal inboard collar stop: {gap - front_stop_gap:.2f} mm",
+      gap - front_stop_gap > 0)
 end_gap = shaft["start_x"] - (motor["face_x"] + motor["shaft_length"])
 check(f"Shaft-end gap inside coupling: {end_gap:.2f} mm", end_gap > 0)
 check(f"Coupling radial clearance in carrier: "

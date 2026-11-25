@@ -32,7 +32,9 @@ PASS  Bearing2 cylindrical faces coaxial with X
 PASS  Collar1 cylindrical faces coaxial with X
 PASS  Collar2 cylindrical faces coaxial with X
 PASS  Hall-to-magnet envelope gap: 1.00 mm
+PASS  Rear and front nominal collar-stop gaps: 0.30 / 0.30 mm
+PASS  Hall envelope clearance at nominal inboard collar stop: 0.70 mm
 PASS  Shaft-end gap inside coupling: 2.00 mm
 PASS  Coupling radial clearance in carrier: 2.00 mm
-PASS  Bearing spacing: 7.00 mm center to center
+PASS  Bearing spacing: 21.00 mm center to center
 Scope: nominal CAD only. Fasteners, cables, tolerances and loaded motion are excluded.

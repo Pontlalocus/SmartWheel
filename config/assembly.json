@@ -1,12 +1,12 @@
 {
   "units": "mm",
   "wheel": {"diameter": 120, "width": 55, "rim_wall": 2.4, "spoke_count": 6, "spoke_width": 7, "web_thickness": 4, "hub_radius": 10, "hub_length": 12},
-  "motor": {"voltage_v": 6, "speed_rpm": 100, "shaft_diameter": 3, "face_x": -41, "body": [26, 12, 10], "shaft_length": 10, "shaft_flat_height": 2.5},
-  "coupling": {"x": -39, "length": 15, "diameter": 10, "small_bore_depth": 9, "large_bore_depth": 6},
-  "output_shaft": {"diameter": 5, "start_x": -29, "end_x": 12},
-  "bearing": {"bore": 5, "outside_diameter": 11, "width": 5, "starts_x": [-18, -11]},
-  "collar": {"bore": 5, "outside_diameter": 10, "width": 4, "starts_x": [-23, -5]},
-  "carrier": {"start_x": -41, "end_x": -6, "half_width": 9, "service_bore_radius": 7, "shoulder_bore_radius": 3.25},
+  "motor": {"voltage_v": 6, "speed_rpm": 100, "shaft_diameter": 3, "face_x": -55, "body": [26, 12, 10], "shaft_length": 10, "shaft_flat_height": 2.5},
+  "coupling": {"x": -53, "length": 15, "diameter": 10, "small_bore_depth": 9, "large_bore_depth": 6},
+  "output_shaft": {"diameter": 5, "start_x": -43, "end_x": 12},
+  "bearing": {"bore": 5, "outside_diameter": 11, "width": 5, "starts_x": [-32, -11]},
+  "collar": {"bore": 5, "outside_diameter": 10, "width": 4, "starts_x": [-36.3, -5.7]},
+  "carrier": {"start_x": -55, "end_x": -6, "half_width": 9, "service_bore_radius": 7, "shoulder_bore_radius": 3.25},
   "boards": {
     "DRV8871": {"origin": [-39, -28, -5], "size": [25, 17, 6]},
     "MT3608": {"origin": [-40, 11, -13], "size": [36, 17, 6]},

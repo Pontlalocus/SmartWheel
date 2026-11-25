@@ -15,20 +15,20 @@ Windows FreeCAD 1.1.4, revision 4fd3bf320, was detected and its version confirme
 - The wheel width parameter extends the rim outboard from the web at X = 0. The inboard stack and Hall sensor remain in place.
 - The single magnet is recessed into the rotating hub arm and crosses the stationary Hall package once per turn. The nominal package gap is 1 mm. Magnet polarity, sensor switching distance and alignment with the sensing element require a bench check.
 - M2 hardware is planned for motor retention. M3 screws with brass heat-set inserts are planned for removable module and wheel attachments. Shelf features show placement only. Hardware, attachment details, strain relief and optional TPU traction require mechanical review.
-- Solid CAD volume of the three PETG features is approximately 71.2 cm³. At an assumed density of 1.27 g/cm³, that corresponds to approximately 90 g of solid PETG. The 150 g assembled target remains unverified pending print settings and weighed hardware.
+- Solid CAD volume of the three PETG features is approximately 75.3 cm³. At an assumed density of 1.27 g/cm³, that corresponds to approximately 96 g of solid PETG. The 150 g assembled target remains unverified pending print settings and weighed hardware.
 - A positive-volume overlap check covers the displayed position. Continuous conservative swept envelopes check stationary interference with the wheel, hub arm, magnet boss, coupling and collars. The nominal drawing includes 2 mm coupling radial clearance and 2 mm between shaft ends. These checks use ideal envelopes and omit tolerance, cable routing and deformation.
 
 ## Mechanical review items
 
-1. Measure the actual parts and validate coupling engagement, motor mounting, collar access, fit tolerances and axial retention. The nominal collar faces are 1 mm from adjacent bearing faces. Decide how to set endplay and retain each bearing and the hub without binding.
+1. Measure the actual parts and validate coupling engagement, motor mounting, collar access, fit tolerances and axial retention. The nominal collar faces are 0.30 mm from adjacent bearing faces. Decide how to set endplay and retain each bearing and the hub without binding.
 2. Review shaft loads, bearing spacing, housing attachment and wheel retention with the expected robot mass and maneuver loads.
 3. Check wiring and mating connector clearance and verify motor supply current and boost-converter capacity. Bench-test the Hall signal at the chosen gap.
 4. Weigh the module and test starts, turns and traction on grass with the intended chassis load. Evaluate optional TPU treads after the baseline test.
 5. Record mechanical assembly approval before generating manufacturing STL files.
 
-## Preliminary mechanical review
+## Preliminary mechanical review of the initial layout
 
-The current layout is open for revision before manufacturing approval. The following results use nominal CAD dimensions.
+The following results describe the initial 7 mm bearing-span layout and use nominal CAD dimensions.
 
 | Check | Result | Required before approval |
 | --- | --- | --- |
@@ -38,4 +38,10 @@ The current layout is open for revision before manufacturing approval. The follo
 | Assembly and service | The rear bearing seat, rear collar and coupling share the motor-side bore. The 14 mm service bore leaves 2 mm nominal radial clearance around the coupling and models no cross-access for a radial driver. | Select the coupling and collars, confirm the installation order and verify fastener and tool access with the motor installed. |
 | Torque transfer and wheel retention | CAD shows nominal coaxial mating surfaces at the hub and wheel. The shaft-to-hub and hub-to-wheel fasteners are undefined. | Define positive drive and axial retention at both interfaces. Check insert wall thickness, fastener access and the rotor sweep after adding the hardware. |
 
-The next layout decision is the bearing support position. It affects carrier geometry, shaft length, magnet alignment and access to the coupling. Set that position before detailing mounts and releasing print geometry.
+## Wider bearing layout
+
+The rear bearing center moved inboard 14 mm to X = -29.5 mm, giving a 21 mm span. The rear collar, coupling and motor moved inboard with it, and the carrier and 5 mm shaft extend 14 mm farther inboard. The front bearing, wheel, magnet, Hall sensor and electronics keep their previous locations. Check the additional inboard envelope against the robot chassis.
+
+With the same assumed wheel-midplane load and 36 mm overhang, the static reactions are now 2.71 and 1.71 times the applied force at the front and rear bearings, respectively, in opposite directions. This reduces the modeled front reaction by about 56%. Bearing ratings, shaft deflection, carrier stiffness and impact loads still require verification against the selected parts and loaded chassis.
+
+Each collar now has a 0.30 mm nominal gap to its adjacent bearing face. If the shaft reaches the inboard collar stop, the nominal Hall package clearance is 0.70 mm. That calculation assumes the collar can bear on the inner race without rubbing the seal or outer race. Confirm race-contact geometry, retention, operating endplay, tolerances and service access before detailing the hardware. Shaft insertion and coupling radial clearance stay at their original nominal values.
