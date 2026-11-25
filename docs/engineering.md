@@ -25,3 +25,17 @@ Windows FreeCAD 1.1.4, revision 4fd3bf320, was detected and its version confirme
 3. Check wiring and mating connector clearance and verify motor supply current and boost-converter capacity. Bench-test the Hall signal at the chosen gap.
 4. Weigh the module and test starts, turns and traction on grass with the intended chassis load. Evaluate optional TPU treads after the baseline test.
 5. Record mechanical assembly approval before generating manufacturing STL files.
+
+## Preliminary mechanical review
+
+The current layout is open for revision before manufacturing approval. The following results use nominal CAD dimensions.
+
+| Check | Result | Required before approval |
+| --- | --- | --- |
+| Radial load path | Bearing centers are at X = -15.5 and -8.5 mm. A radial force applied at the wheel midplane (X = 27.5 mm) has 36 mm of overhang beyond the front bearing. In a simple two-support static model, the front and rear reactions are 6.14 and 5.14 times that force in opposite directions. | Establish the chassis load and expected impact loads. Review a wider bearing span or move the bearings closer to the wheel load plane, then check the shaft, bearings and printed carrier. The midplane model is an assumed load case. |
+| Coupling engagement | Nominal insertion is 8 mm for the N20 shaft and 5 mm for the output shaft, with 2 mm between the shaft ends. | Measure both usable bore depths, the motor shaft flat and the actual screw positions. Verify torque retention and driver access before deciding the carrier access geometry. |
+| Axial travel and Hall clearance | Each collar starts 1 mm from the adjacent bearing face. If the output stack could move independently, inboard travel up to the front collar would consume the 1 mm Hall gap at magnet alignment. The rigid coupling may constrain this travel through the motor shaft. | Define bearing outer-race retention and locate the output shaft against the inner races using verified contact geometry. Avoid relying on the gearmotor for axial location. Verify minimum Hall clearance under tolerance and load. |
+| Assembly and service | The rear bearing seat, rear collar and coupling share the motor-side bore. The 14 mm service bore leaves 2 mm nominal radial clearance around the coupling and models no cross-access for a radial driver. | Select the coupling and collars, confirm the installation order and verify fastener and tool access with the motor installed. |
+| Torque transfer and wheel retention | CAD shows nominal coaxial mating surfaces at the hub and wheel. The shaft-to-hub and hub-to-wheel fasteners are undefined. | Define positive drive and axial retention at both interfaces. Check insert wall thickness, fastener access and the rotor sweep after adding the hardware. |
+
+The next layout decision is the bearing support position. It affects carrier geometry, shaft length, magnet alignment and access to the coupling. Set that position before detailing mounts and releasing print geometry.

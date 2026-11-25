@@ -42,3 +42,7 @@ The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial
 | M3 insert | Candidate envelope 4.6 OD × 5 long, verify against selected insert |
 
 Mounting patterns, headers, connector retention and insertion space, set screws, bearing and shaft fits, seal and race details, and wiring space are open.
+
+## CAD-derived review measurements
+
+The current layout gives 8 mm of nominal N20 shaft insertion and 5 mm of nominal output shaft insertion into the coupling. Both collar-to-bearing face gaps are 1 mm. The wheel midplane is 36 mm outboard of the front bearing center. These dimensions follow from the assumed geometry above and await confirmation against the selected hardware.
