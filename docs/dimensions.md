@@ -47,3 +47,14 @@ Mounting patterns, headers, connector retention and insertion space, set screws,
 ## CAD-derived review measurements
 
 The current layout gives 8 mm of nominal N20 shaft insertion and 5 mm of nominal output shaft insertion into the coupling. The nominal collar-to-bearing face gap is 0.60 mm per side, including a 0.50 mm shim and 0.10 mm clearance. The wheel midplane is 36 mm outboard of the front bearing center. These dimensions follow from the assumed geometry above and await confirmation against the selected hardware.
+
+## Provisional hub fasteners
+
+| Item | Assumed CAD geometry |
+| --- | --- |
+| Hub flange | 36 OD × 6 axial thickness, spanning X = 4 to 10 |
+| Wheel screw pattern | Three M3 envelope screws on alternating spokes at 14 radius. Clearance bores 3.4, head envelope 5.5 OD × 2 thick, and shank length 9. |
+| Heat-set inserts | Three axial and one radial M3 insert envelopes, 4.6 OD × 5 long. Radial insert surface is recessed 0.3 from the flange OD along its axis. |
+| Shaft flat and screw | Flat spans X = 5 to 9 at Z = 2.2, nominal depth 0.3. Radial screw is centered at X = 7 and has a 15.5 nominal tip-to-end envelope. |
+
+The modeled pockets follow the envelope dimensions. Verify actual hole sizes, screw lengths, engagement and installation tools with the selected hardware.

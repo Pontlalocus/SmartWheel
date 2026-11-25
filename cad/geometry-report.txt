@@ -11,6 +11,14 @@ PASS  Collar2 is one valid solid
 PASS  AxialShim1 is one valid solid
 PASS  AxialShim2 is one valid solid
 PASS  Carrier is one valid solid
+PASS  WheelInsert1 is one valid solid
+PASS  WheelScrew1 is one valid solid
+PASS  WheelInsert2 is one valid solid
+PASS  WheelScrew2 is one valid solid
+PASS  WheelInsert3 is one valid solid
+PASS  WheelScrew3 is one valid solid
+PASS  ShaftInsert is one valid solid
+PASS  ShaftSetScrew is one valid solid
 PASS  Wheel is one valid solid
 PASS  Hub is one valid solid
 PASS  Magnet is one valid solid
@@ -23,6 +31,8 @@ PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm
 PASS  Full rotation clearance for Magnet boss
+PASS  Full rotation clearance for Wheel screw heads
+PASS  Full rotation clearance for Hub flange and outboard hardware
 PASS  Full rotation clearance for Front collar
 PASS  Full rotation clearance for Rear collar
 PASS  Full rotation clearance for Coupling
@@ -43,4 +53,4 @@ PASS  Hall envelope clearance at nominal inboard shim stop: 0.90 mm
 PASS  Shaft-end gap inside coupling: 2.00 mm
 PASS  Coupling radial clearance in carrier: 2.00 mm
 PASS  Bearing spacing: 21.00 mm center to center
-Scope: nominal CAD only. Fasteners, cables, tolerances and loaded motion are excluded.
+Scope: nominal CAD only. Threads, unmodeled mounting hardware, cables, tolerances and loaded motion are excluded.

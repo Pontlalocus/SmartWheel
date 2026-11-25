@@ -16,5 +16,6 @@
   "hall": {"origin": [-7, 21, -2], "size": [2, 6, 4]},
   "magnet": {"diameter": 5, "thickness": 2, "x": -4, "radial_offset": 24, "boss_radius": 4},
   "hardware": {"M2_diameter": 2, "M3_diameter": 3, "insert_diameter": 4.6, "insert_length": 5},
+  "hub_fasteners": {"flange_radius": 18, "flange_thickness": 6, "bolt_radius": 14, "bolt_spokes": [1, 3, 5], "wheel_clearance_diameter": 3.4, "head_diameter": 5.5, "head_height": 2, "set_screw_x": 7, "radial_insert_recess": 0.3, "shaft_flat_z": 2.2, "shaft_flat_x": [5, 9]},
   "mass_target_g": 150
 }

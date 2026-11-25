@@ -61,6 +61,8 @@ bearing = config["bearing"]
 collar = config["collar"]
 carrier = config["carrier"]
 wheel = config["wheel"]
+hardware = config["hardware"]
+hub_fasteners = config["hub_fasteners"]
 magnet = config["magnet"]
 
 face = motor["face_x"]
@@ -76,6 +78,10 @@ motor_stub = cylinder(motor_radius, face, motor["shaft_length"]).cut(
 add(rotating, "MotorStub", "Integral N20 D-shaft (motor output only)", motor_stub, steel)
 shaft_radius = shaft["diameter"] / 2
 output = cylinder(shaft_radius, shaft["start_x"], shaft["end_x"] - shaft["start_x"])
+flat_start, flat_end = hub_fasteners["shaft_flat_x"]
+flat_z = hub_fasteners["shaft_flat_z"]
+output = output.cut(box((flat_start, -shaft_radius, flat_z),
+                        (flat_end - flat_start, 2 * shaft_radius, shaft_radius - flat_z)))
 add(rotating, "OutputShaft", "Independent 5 mm steel output shaft", output, steel)
 
 coupling_x = coupling["x"]
@@ -133,7 +139,7 @@ for index in range(wheel["spoke_count"]):
     spoke = spoke.cut(cylinder(hub_radius, 0, web))
     spoke.rotate(origin, axis, index * 360 / wheel["spoke_count"])
     rim = rim.fuse(spoke)
-add(rotating, "Wheel", "PETG rim and spokes", rim.removeSplitter(), (0.19, 0.25, 0.40))
+
 hub = ring(shaft_radius, hub_radius, 0, wheel["hub_length"])
 offset = magnet["radial_offset"]
 boss_radius = magnet["boss_radius"]
@@ -146,8 +152,45 @@ boss = cylinder(boss_radius, magnet_x, -magnet_x, offset)
 magnet_radius = magnet["diameter"] / 2
 boss = boss.cut(cylinder(magnet_radius, magnet_x, magnet["thickness"], offset))
 hub = hub.fuse(hub_pickup).fuse(arm).fuse(boss)
+flange_radius = hub_fasteners["flange_radius"]
+flange_thickness = hub_fasteners["flange_thickness"]
+hub = hub.fuse(ring(shaft_radius, flange_radius, web, flange_thickness))
+bolt_radius = hub_fasteners["bolt_radius"]
+head_radius = hub_fasteners["head_diameter"] / 2
+head_height = hub_fasteners["head_height"]
+screw_radius = hardware["M3_diameter"] / 2
+insert_radius = hardware["insert_diameter"] / 2
+insert_length = hardware["insert_length"]
+brass = (0.82, 0.64, 0.25)
+for index, spoke_index in enumerate(hub_fasteners["bolt_spokes"], 1):
+    angle = math.tau * spoke_index / wheel["spoke_count"]
+    y, z = bolt_radius * math.cos(angle), bolt_radius * math.sin(angle)
+    rim = rim.cut(cylinder(hub_fasteners["wheel_clearance_diameter"] / 2, 0, web, y, z))
+    hub = hub.cut(cylinder(insert_radius, web, insert_length, y, z))
+    add(rotating, f"WheelInsert{index}", f"M3 wheel insert {index} (envelope)",
+        ring(screw_radius, insert_radius, web, insert_length, y, z), brass)
+    head = cylinder(head_radius, -head_height, head_height, y, z)
+    shank = cylinder(screw_radius, 0, web + insert_length, y, z)
+    add(rotating, f"WheelScrew{index}", f"M3 wheel screw {index} (envelope)",
+        head.fuse(shank).removeSplitter(), steel)
+
+set_screw_x = hub_fasteners["set_screw_x"]
+insert_recess = hub_fasteners["radial_insert_recess"]
+insert_outer_z = flange_radius - insert_recess
+insert_inner_z = insert_outer_z - insert_length
+radial_axis = App.Vector(0, 0, 1)
+radial_insert = Part.makeCylinder(insert_radius, insert_length,
+                                  App.Vector(set_screw_x, 0, insert_inner_z), radial_axis)
+insert_access = Part.makeCylinder(insert_radius, insert_length + insert_recess,
+                                  App.Vector(set_screw_x, 0, insert_inner_z), radial_axis)
+set_screw = Part.makeCylinder(screw_radius, insert_outer_z - flat_z,
+                              App.Vector(set_screw_x, 0, flat_z), radial_axis)
+hub = hub.cut(insert_access).cut(set_screw)
+add(rotating, "ShaftInsert", "M3 radial shaft insert (envelope)", radial_insert.cut(set_screw), brass)
+add(rotating, "ShaftSetScrew", "M3 shaft set screw against flat (envelope)", set_screw, steel)
+add(rotating, "Wheel", "PETG rim and spokes", rim.removeSplitter(), (0.19, 0.25, 0.40))
 add(rotating, "Hub", "PETG hub and magnet carrier", hub.removeSplitter(), (0.78, 0.41, 0.16))
-add(rotating, "Magnet", "5 Ãƒâ€” 2 mm neodymium magnet",
+add(rotating, "Magnet", "5 x 2 mm neodymium magnet",
     cylinder(magnet_radius, magnet_x, magnet["thickness"], offset), (0.76, 0.20, 0.29))
 
 board_colors = {"DRV8871": (0.61, 0.19, 0.50), "MT3608": (0.23, 0.61, 0.29),
@@ -189,6 +232,9 @@ sweeps = {
     "Wheel web": ring(hub_radius, radius, 0, web),
     "Hub and magnet arm": cylinder(offset + boss_radius + 1, -2, 2),
     "Magnet boss": ring(offset - boss_radius, offset + boss_radius, magnet_x, -2 - magnet_x),
+    "Wheel screw heads": ring(bolt_radius - head_radius, bolt_radius + head_radius,
+                             -head_height, head_height),
+    "Hub flange and outboard hardware": cylinder(flange_radius + screw_radius, web, flange_thickness),
     "Front collar": objects["Collar2"].Shape,
     "Rear collar": objects["Collar1"].Shape,
     "Coupling": objects["Coupling"].Shape,
@@ -224,7 +270,7 @@ check(f"Coupling radial clearance in carrier: "
       carrier["service_bore_radius"] > coupling["diameter"] / 2)
 check(f"Bearing spacing: {bearing_front - bearing_rear:.2f} mm center to center",
       bearing_front - bearing_rear > bearing["width"])
-checks.append("Scope: nominal CAD only. Fasteners, cables, tolerances and loaded motion are excluded.")
+checks.append("Scope: nominal CAD only. Threads, unmodeled mounting hardware, cables, tolerances and loaded motion are excluded.")
 
 if App.GuiUp:
     Gui.activeDocument().activeView().viewAxonometric()

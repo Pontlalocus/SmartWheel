@@ -14,8 +14,8 @@ Windows FreeCAD 1.1.4, revision 4fd3bf320, was detected and its version confirme
 - The wheel, hub, independent shaft, coupling, magnet and two shaft collars turn together. The integral motor output stub turns inside the fixed motor housing. Bearing envelopes represent the fixed outer mounting surfaces and leave the internal race motion implicit.
 - The wheel width parameter extends the rim outboard from the web at X = 0. The inboard stack and Hall sensor remain in place.
 - The single magnet is recessed into the rotating hub arm and crosses the stationary Hall package once per turn. The nominal package gap is 1 mm. Magnet polarity, sensor switching distance and alignment with the sensing element require a bench check.
-- M2 hardware is planned for motor retention. M3 screws with brass heat-set inserts are planned for removable module and wheel attachments. Shelf features show placement only. Hardware, attachment details, strain relief and optional TPU traction require mechanical review.
-- Solid CAD volume of the three PETG features is approximately 75.3 cm³. At an assumed density of 1.27 g/cm³, that corresponds to approximately 96 g of solid PETG. The 150 g assembled target remains unverified pending print settings and weighed hardware.
+- M2 hardware is planned for motor retention. M3 screws with brass heat-set inserts are planned for removable module attachments and modeled provisionally at the hub. Shelf features show placement only. Module attachment details, strain relief and optional TPU traction require mechanical review.
+- Before adding the hub flange, the three PETG features totaled approximately 75.3 cm³, or 96 g at an assumed density of 1.27 g/cm³. The 150 g assembled target remains unverified pending print settings and weighed hardware.
 - A positive-volume overlap check covers the displayed position. Continuous conservative swept envelopes check stationary interference with the wheel, hub arm, magnet boss, coupling and collars. The nominal drawing includes 2 mm coupling radial clearance and 2 mm between shaft ends. These checks use ideal envelopes and omit tolerance, cable routing and deformation.
 
 ## Mechanical review items
@@ -51,3 +51,11 @@ In the first wider-span layout, each collar had a 0.30 mm nominal gap to its adj
 Each collar moved 0.30 mm away from its bearing to make room for a 0.50 mm shim. The shims sit against the collar faces and are intended to transmit axial load to the bearing inner races. The nominal remaining travel is 0.10 mm per direction, and the Hall package has 0.90 mm of nominal clearance at the inboard stop. The macro checks both shim solids for alignment and full-rotation interference in the nominal assembly.
 
 The shim diameters are provisional. Measure the accessible inner-race face and seal recess on the selected 685-2RS before selecting washers. Confirm that the shims clear the seals and stationary outer races, that the carrier captures the outer races axially, and that the rigid coupling allows assembly with the collars set without preloading the motor gearbox.
+
+## Provisional hub fastening
+
+A hub flange behind the wheel web carries three M3 inserts on alternating spokes. Three screws enter from the inboard face of the wheel. Install the wheel screws while the rotor is off the stationary carrier. The radial M3 set screw bears on a local flat on the 5 mm output shaft to locate the hub and resist slip. The set screw is accessed from within the outboard rim opening. Confirm tool clearance with the chosen screw and driver.
+
+The geometry report covers the fastener envelopes and screw-head sweep. Verify heat-set insert pocket dimensions and surrounding PETG strength, screw engagement, hub runout and torque retention on actual parts. The set screw concept depends on clamping and the machined flat. Test it under reversing drive loads before approving the hub. Motor, bearing outer-race and electronics attachment details remain open.
+
+The flange revision brings the three modeled PETG parts to 79.0 cm³, equivalent to about 100 g of solid PETG at 1.27 g/cm³. The assembled mass remains open pending print settings and measured hardware.
