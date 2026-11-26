@@ -78,3 +78,13 @@ The two snap-ring envelopes have a 10.4 mm bore and 0.8 mm thickness. The rear g
 | Service | 9 rearward motor travel, including 1 margin beyond nominal shaft disengagement. |
 
 The motor envelope, pad compression, fastener lengths and clearances to terminals and wires need to be checked against the physical motor.
+
+## Chassis interface
+
+| Item | Nominal or assumed CAD dimensions |
+| --- | --- |
+| Integrated PETG flange | 48 × 44 × 4, underside contact plane at Z = -20 |
+| Chassis fastener pattern | Four M3 clearance holes on a 36 mm axial × 34 mm transverse rectangle |
+| Chassis panel | Local 58 × 54 reference coupon, assumed 3 thick. Actual body dimensions and construction pending. |
+| Interior backing plate | 48 × 44 × 2 envelope, provisional |
+| Screw stack | 10 mm nominal under-head envelope across the 2 mm backing plate, 3 mm assumed panel and 5 mm insert envelope. Confirm length against the physical stack and insert pocket. |

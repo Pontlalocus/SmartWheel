@@ -228,6 +228,59 @@ add(stationary, "MotorClampCap", "Removable PETG motor clamp and rear stops",
 add(stationary, "MotorClampPad", "Compliant motor clamp pad (installed envelope)",
     box((clamp_x, -motor_half_width, motor_top),
         (clamp_width, motor_width, mount["pad_installed_thickness"])), (0.24, 0.28, 0.25))
+mounting = config["chassis_mount"]
+flange_start, flange_end = mounting["flange_x"]
+flange_length = flange_end - flange_start
+flange_width = mounting["flange_width"]
+interface_z = mounting["interface_z"]
+flange_top = interface_z + mounting["flange_thickness"]
+panel_bottom = interface_z - mounting["panel_thickness_assumed"]
+backing_bottom = panel_bottom - mounting["backing_thickness"]
+edge_margin = mounting["reference_edge_margin"]
+flange = box((flange_start, -flange_width / 2, interface_z),
+             (flange_length, flange_width, mounting["flange_thickness"]))
+support_width = mounting["support_width"]
+for x in mounting["support_x"]:
+    support = box((x, -support_width / 2, flange_top),
+                  (mounting["support_length"], support_width, -half - flange_top + 1))
+    flange = flange.fuse(support)
+panel = box((flange_start - edge_margin, -flange_width / 2 - edge_margin, panel_bottom),
+            (flange_length + 2 * edge_margin, flange_width + 2 * edge_margin,
+             mounting["panel_thickness_assumed"]))
+backing = box((flange_start, -flange_width / 2, backing_bottom),
+              (flange_length, flange_width, mounting["backing_thickness"]))
+bolt_axes = [(x, sign * mounting["bolt_offset_y"])
+             for x in mounting["bolt_x"] for sign in (-1, 1)]
+for index, (x, y) in enumerate(bolt_axes, 1):
+    boss = Part.makeCylinder(mounting["insert_boss_diameter"] / 2,
+                              insert_length + 1, App.Vector(x, y, interface_z), vertical)
+    insert = Part.makeCylinder(insert_radius, insert_length,
+                                App.Vector(x, y, interface_z), vertical)
+    threaded = Part.makeCylinder(screw_radius, insert_length,
+                                  App.Vector(x, y, interface_z), vertical)
+    flange = flange.fuse(boss).cut(insert)
+    add(stationary, f"ChassisInsert{index}", f"M3 chassis mount insert {index} (envelope)",
+        insert.cut(threaded), brass)
+    clearance = Part.makeCylinder(hub_fasteners["wheel_clearance_diameter"] / 2,
+                                   interface_z - backing_bottom,
+                                   App.Vector(x, y, backing_bottom), vertical)
+    panel = panel.cut(clearance)
+    backing = backing.cut(clearance)
+    shank = Part.makeCylinder(screw_radius, interface_z + insert_length - backing_bottom,
+                              App.Vector(x, y, backing_bottom), vertical)
+    head = Part.makeCylinder(hub_fasteners["head_diameter"] / 2, head_height,
+                             App.Vector(x, y, backing_bottom - head_height), vertical)
+    add(stationary, f"ChassisBolt{index}", f"M3 chassis bolt {index} (envelope)",
+        shank.fuse(head).removeSplitter(), steel)
+
+housing = housing.fuse(flange)
+chassis_reference = group("ChassisReference", "Chassis-side parts and assumed panel")
+panel_feature = add(chassis_reference, "ChassisPanelReference", "Assumed chassis panel thickness",
+                    panel.removeSplitter(), (0.73, 0.54, 0.33))
+add(chassis_reference, "ChassisBacking", "Chassis load-spreading backing plate",
+    backing.removeSplitter(), (0.46, 0.51, 0.65))
+if App.GuiUp:
+    panel_feature.ViewObject.Transparency = 65
 add(stationary, "Carrier", "PETG bearing carrier and electronics shelves",
     housing.removeSplitter(), (0.15, 0.53, 0.65))
 
@@ -361,6 +414,14 @@ check(f"Motor withdrawal clearance over {withdrawal:.2f} mm"
       + (f": {', '.join(withdrawal_hits)}" if withdrawal_hits else ""),
       not withdrawal_hits)
 
+driver_end = backing_bottom - head_height
+for index, (x, y) in enumerate(bolt_axes, 1):
+    driver = Part.makeCylinder(service["driver_diameter"] / 2, mounting["driver_reach"],
+                               App.Vector(x, y, driver_end - mounting["driver_reach"]), vertical)
+    hits = [obj.Name for obj in objects.values() if driver.common(obj.Shape).Volume > tolerance]
+    check(f"Chassis bolt {index} driver path from inside body"
+          + (f": {', '.join(hits)}" if hits else ""), not hits)
+
 # Conservative continuous rotor envelopes, including eccentric arm and boss.
 sweeps = {
     "Wheel rim": ring(rim_inner, radius, 0, wheel["width"]),
@@ -377,7 +438,7 @@ sweeps = {
     "Front axial shim": objects["AxialShim2"].Shape,
 }
 for sweep_name, sweep in sweeps.items():
-    hits = [obj.Name for obj in stationary.Group + electronics.Group
+    hits = [obj.Name for obj in stationary.Group + electronics.Group + chassis_reference.Group
             if sweep.common(obj.Shape).Volume > tolerance]
     check(f"Full rotation clearance for {sweep_name}" + (f": {', '.join(hits)}" if hits else ""),
           not hits)

@@ -18,6 +18,16 @@ PASS  MotorClampInsert2 is one valid solid
 PASS  MotorClampScrew2 is one valid solid
 PASS  MotorClampCap is one valid solid
 PASS  MotorClampPad is one valid solid
+PASS  ChassisInsert1 is one valid solid
+PASS  ChassisBolt1 is one valid solid
+PASS  ChassisInsert2 is one valid solid
+PASS  ChassisBolt2 is one valid solid
+PASS  ChassisInsert3 is one valid solid
+PASS  ChassisBolt3 is one valid solid
+PASS  ChassisInsert4 is one valid solid
+PASS  ChassisBolt4 is one valid solid
+PASS  ChassisPanelReference is one valid solid
+PASS  ChassisBacking is one valid solid
 PASS  Carrier is one valid solid
 PASS  WheelInsert1 is one valid solid
 PASS  WheelScrew1 is one valid solid
@@ -44,6 +54,10 @@ PASS  Motor-side coupling screw tool path at X = -49.00 mm
 PASS  Output-side coupling screw tool path at X = -41.00 mm
 PASS  Rear collar screw tool path at X = -35.40 mm
 PASS  Motor withdrawal clearance over 9.00 mm
+PASS  Chassis bolt 1 driver path from inside body
+PASS  Chassis bolt 2 driver path from inside body
+PASS  Chassis bolt 3 driver path from inside body
+PASS  Chassis bolt 4 driver path from inside body
 PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm

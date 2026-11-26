@@ -98,7 +98,10 @@ def start_simulation():
     rotor = model.addObject("App::Part", "Rotor")
     rotor.Label = "Rotor about X"
     try:
-        for name in ("Stationary", "Electronics", "Rotating"):
+        group_names = ("Stationary", "Electronics", "Rotating")
+        if source.getObject("ChassisReference") is not None:
+            group_names += ("ChassisReference",)
+        for name in group_names:
             source_group = source.getObject(name)
             if source_group is None:
                 raise ValueError(f"Assembly does not contain the {name} group.")
@@ -112,6 +115,7 @@ def start_simulation():
                 copy.Label = part.Label
                 copy.Shape = part.Shape.copy()
                 copy.ViewObject.ShapeColor = part.ViewObject.ShapeColor
+                copy.ViewObject.Transparency = part.ViewObject.Transparency
                 parent.addObject(copy)
         model.recompute()
     except Exception:
