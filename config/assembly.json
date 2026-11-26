@@ -13,9 +13,10 @@
   "service_access": {"port_diameter": 4, "rear_collar_port_diameter": 3.4, "driver_diameter": 3, "external_reach": 30, "coupling_offsets_x": [4, 12]},
   "boards": {
     "DRV8871": {"origin": [-39, -28, -5], "size": [25, 17, 6]},
-    "MT3608": {"origin": [-40, 11, -13], "size": [36, 17, 6]},
-    "Connector5Pin": {"origin": [-51, -27, 0], "size": [10, 12, 8]}
+    "MT3608": {"origin": [-40, 11, -13], "size": [36, 17, 6]}
   },
+  "header": {"positions": 5, "pitch": 2.54, "center": [-48, -21], "adapter_origin": [-56, -26, 0], "adapter_size": [16, 10, 1.6], "body_width": 2.54, "installed_height": 8, "shelf_origin": [-56, -27, -7], "shelf_size": [17, 12, 7], "solder_window_width": 6, "solder_tail_depth": 3, "wire_exit_depth": 7, "mating_access_height": 15},
+  "board_solder_windows": {"DRV8871": {"origin": [-37, -26, -11], "size": [21, 13, 6]}, "MT3608": {"origin": [-38, 13, -7], "size": [28, 13, 6]}},
   "hall": {"origin": [-7, 21, -2], "size": [2, 6, 4]},
   "magnet": {"diameter": 5, "thickness": 2, "x": -4, "radial_offset": 24, "boss_radius": 4},
   "hardware": {"M2_diameter": 2, "M3_diameter": 3, "insert_diameter": 4.6, "insert_length": 5},

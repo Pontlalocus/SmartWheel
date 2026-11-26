@@ -35,7 +35,7 @@ The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial
 | DRV8871 module | 25 × 17 × 6 |
 | MT3608 module | 36 × 17 × 6 |
 | A3144 package envelope | 2 × 6 × 4, excludes leads |
-| Five-pin connector | 10 × 12 × 8, excludes mating plug and cable |
+| Five-pin interface | Five positions at 2.54 pitch. Header and wiring assumptions are listed below. |
 | Magnet | 24 radial offset, 1 nominal package gap at alignment |
 | Rim and web | 2.4 rim wall and six 7-wide spokes, 4 axial web thickness |
 | Hub | 20 OD × 12 long main body, integral inboard magnet arm |
@@ -98,4 +98,14 @@ The motor envelope, pad compression, as-printed latch fit and clearances to term
 | MT3608 boost board | [AITRIP USB-C, B0C6KHYJJN](https://www.amazon.com/dp/B0C6KHYJJN) | PCB mounting holes are unverified. A printed edge cradle is the provisional option if the board has no dedicated mounting holes. Measure the PCB and reserve access to the USB-C port and trimmer. |
 | A3144 Hall assembly | [HiLetgo 3144E breakout, B01NBE2XIR](https://www.amazon.com/dp/B01NBE2XIR) | The selected part is a breakout board. The CAD currently shows a sensor package envelope. Measure the PCB, mounting hole and the sensing face location before setting the carrier mount and magnet gap. |
 
-The selected [FFVRVSS heat-set brass insert kit, B0FH4JQ3VB](https://www.amazon.com/dp/B0FH4JQ3VB) is listed with M2, M2.5, M3, M4 and M5 threads. A raised PETG boss provides the board standoff height. The measured insert body diameter, length and usable thread depth will determine the pocket and screw length. M2 × 5 remains provisional for boards that clear an M2 screw. The five-pin connector style remains open.
+The selected [FFVRVSS heat-set brass insert kit, B0FH4JQ3VB](https://www.amazon.com/dp/B0FH4JQ3VB) is listed with M2, M2.5, M3, M4 and M5 threads. A raised PETG boss provides the board standoff height. The measured insert body diameter, length and usable thread depth will determine the pocket and screw length. M2 × 5 remains provisional for boards that clear an M2 screw. The five-pin interface uses the selected OCR breakaway headers.
+
+## Header and soldering clearances
+
+The selected [OCR breakaway header kit](https://www.amazon.com/dp/B01MQ48T2V) uses 2.54 mm pitch. Five positions span 10.16 mm between the first and last pin centers. The CAD assumes a 12.7 × 2.54 mm header body footprint and a 16 × 10 × 1.6 mm adapter PCB.
+
+| Space | Provisional allowance |
+| --- | --- |
+| Header solder and wire exit | 10 mm below the adapter, including 3 mm for pins and solder and 7 mm for initial wire routing. The slot is 6 mm wide. |
+| Header mating access | 15 mm above the adapter, measured from the board surface and including the installed header. |
+| DRV8871 and MT3608 solder sides | 6 mm deep over the modeled shelf relief windows. Actual pad locations, pin protrusion, solder-side orientation and wire exits need measurement. |

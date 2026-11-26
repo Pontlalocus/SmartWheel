@@ -99,3 +99,9 @@ The snap arms have 0.8 mm root fillets and ramped entry faces. The hooks engage 
 A rectangular cantilever estimate gives 1.94% strain for 1.00 mm deflection, including a 0.25 mm fit allowance and 0.15 mm release margin. The 2% threshold is a provisional geometry screen. Printed PETG strength, fatigue and creep require physical checks. [BASF Snap-Fit Design Manual](https://s3.amazonaws.com/gc-p/files/128687/Snap-Fit%20Design%20Manual.pdf)
 
 After mechanical approval, print the cap with CAD X perpendicular to the bed so the arm lengths lie within the layer plane. Check the slicer preview for continuous toolpaths and a solid section through each arm and fillet. Print a cap and matching catch sample with the intended PETG and settings. Repeat installation and release and inspect for cracking or permanent spread. Confirm both hooks stay engaged after a warm loaded run and repeated drive reversals.
+
+## Header wiring clearance
+
+The external interface uses five positions from a straight 2.54 mm breakaway strip. CAD places the header on a small provisional adapter supported along its edges, with an opening through the shelf for solder tails and wires. The DRV8871 and MT3608 shelves also have solder-side relief windows. Toggle the **Provisional wiring clearance envelopes** group contents to inspect the reserved spaces. The geometry report checks those spaces against the nominal solids.
+
+Before detailing the harness, measure the actual soldered pin protrusion, mated connector stack, and insulated wire diameter and bend radius. Check the board mounting orientation, pad locations and wire routing through the chassis. Add strain relief to the carrier to protect the solder joints when the harness is pulled or unplugged. Adapter retention and PCB mounting details remain pending measured parts.

@@ -39,6 +39,7 @@ PASS  Magnet is one valid solid
 PASS  DRV8871 is one valid solid
 PASS  MT3608 is one valid solid
 PASS  Connector5Pin is one valid solid
+PASS  HeaderAdapter is one valid solid
 PASS  Hall is one valid solid
 PASS  No positive-volume intersections at assembly position
 PASS  Minimum driver radial clearance in service ports: 0.20 mm
@@ -60,6 +61,10 @@ PASS  Chassis bolt 1 driver path from inside body
 PASS  Chassis bolt 2 driver path from inside body
 PASS  Chassis bolt 3 driver path from inside body
 PASS  Chassis bolt 4 driver path from inside body
+PASS  Header solder tails and wire exit clearance
+PASS  Header mating and unplugging clearance
+PASS  DRV8871 solder-side relief clearance
+PASS  MT3608 solder-side relief clearance
 PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm

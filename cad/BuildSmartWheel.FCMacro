@@ -142,9 +142,23 @@ for start, size in [
     ((-40, -29, -7), (27, 29 - half, 2)),
     ((-40, half, -7), (34, 29 - half, 2)),
     ((-9, half, -2), (2, 27 - half, 4)),
-    ((-51, -27, -7), (12, 12, 7)),
 ]:
     housing = housing.fuse(box(start, size))
+header = config["header"]
+header_x, header_y = header["center"]
+adapter_x, adapter_y, adapter_z = header["adapter_origin"]
+adapter_length, adapter_width, adapter_thickness = header["adapter_size"]
+header_z = adapter_z + adapter_thickness
+solder_depth = header["solder_tail_depth"] + header["wire_exit_depth"]
+header_solder_space = box((adapter_x, header_y - header["solder_window_width"] / 2,
+                           adapter_z - solder_depth),
+                          (adapter_length, header["solder_window_width"], solder_depth))
+board_solder_spaces = {name: box(window["origin"], window["size"])
+                       for name, window in config["board_solder_windows"].items()}
+header_shelf = box(header["shelf_origin"], header["shelf_size"]).cut(header_solder_space)
+housing = housing.fuse(header_shelf)
+for space in board_solder_spaces.values():
+    housing = housing.cut(space)
 service = config["service_access"]
 port_radius = service["port_diameter"] / 2
 collar_port_radius = service["rear_collar_port_diameter"] / 2
@@ -349,10 +363,31 @@ add(rotating, "Hub", "PETG hub and magnet carrier", hub.removeSplitter(), (0.78,
 add(rotating, "Magnet", "5 x 2 mm neodymium magnet",
     cylinder(magnet_radius, magnet_x, magnet["thickness"], offset), (0.76, 0.20, 0.29))
 
-board_colors = {"DRV8871": (0.61, 0.19, 0.50), "MT3608": (0.23, 0.61, 0.29),
-                "Connector5Pin": (0.82, 0.75, 0.57)}
+board_colors = {"DRV8871": (0.61, 0.19, 0.50), "MT3608": (0.23, 0.61, 0.29)}
 for name, board in config["boards"].items():
     add(electronics, name, name + " envelope", box(board["origin"], board["size"]), board_colors[name])
+header_length = header["positions"] * header["pitch"]
+header_shape = box((header_x - header_length / 2, header_y - header["body_width"] / 2, header_z),
+                   (header_length, header["body_width"], header["installed_height"]))
+add(electronics, "Connector5Pin", "5-position 2.54 mm header (installed envelope)",
+    header_shape, (0.23, 0.24, 0.27))
+add(electronics, "HeaderAdapter", "Provisional header breakout PCB",
+    box(header["adapter_origin"], header["adapter_size"]), (0.24, 0.56, 0.37))
+mating_space = box((adapter_x, adapter_y, header_z),
+                   (adapter_length, adapter_width, header["mating_access_height"]))
+clearance_spaces = [
+    ("HeaderSolderAndWires", "Header solder tails and wire exit", header_solder_space, set()),
+    ("HeaderPlugAccess", "Header mating and unplugging", mating_space, {"Connector5Pin"}),
+]
+clearance_spaces.extend((name + "SolderWindow", name + " solder-side relief", space, set())
+                        for name, space in board_solder_spaces.items())
+wiring = group("WiringClearance", "Provisional wiring clearance envelopes")
+for name, label, space, _ in clearance_spaces:
+    reference = add(wiring, name, label, space, (0.83, 0.46, 0.17))
+    objects.pop(name)
+    if App.GuiUp:
+        reference.ViewObject.Transparency = 75
+        reference.ViewObject.Visibility = False
 hall = config["hall"]
 add(electronics, "Hall", "A3144 Hall sensor envelope", box(hall["origin"], hall["size"]),
     (0.93, 0.75, 0.19))
@@ -447,6 +482,11 @@ for index, (x, y) in enumerate(bolt_axes, 1):
     hits = [obj.Name for obj in objects.values() if driver.common(obj.Shape).Volume > tolerance]
     check(f"Chassis bolt {index} driver path from inside body"
           + (f": {', '.join(hits)}" if hits else ""), not hits)
+
+for _, label, space, allowed in clearance_spaces:
+    hits = [obj.Name for obj in objects.values()
+            if obj.Name not in allowed and space.common(obj.Shape).Volume > tolerance]
+    check(f"{label} clearance" + (f": {', '.join(hits)}" if hits else ""), not hits)
 
 # Conservative continuous rotor envelopes, including eccentric arm and boss.
 sweeps = {
