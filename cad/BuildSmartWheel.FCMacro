@@ -105,17 +105,33 @@ for index, x in enumerate(bearing["starts_x"], 1):
     housing = housing.cut(cylinder(outer, x, bearing["width"]))
     add(stationary, f"Bearing{index}", f"685-2RS bearing {index} (envelope)",
         ring(bearing["bore"] / 2, outer, x, bearing["width"]), (0.23, 0.29, 0.33))
+retainer = config["bearing_retainer"]
+retainer_width = retainer["thickness"]
+retainer_bore = retainer["bore"] / 2
+rear_retainer_x = bearing_rear - retainer_width
+front_retainer_x = bearing_front + bearing["width"]
+housing = housing.cut(cylinder(retainer["front_entry_diameter"] / 2, front_retainer_x,
+                               carrier_end - front_retainer_x))
+for name, x, diameter in [
+    ("RearBearingRetainer", rear_retainer_x, retainer["rear_groove_diameter"]),
+    ("FrontBearingRetainer", front_retainer_x, retainer["front_groove_diameter"]),
+]:
+    housing = housing.cut(cylinder(diameter / 2, x, retainer_width))
+    add(stationary, name, name.replace("BearingRetainer", " bearing retainer (envelope)"),
+        ring(retainer_bore, diameter / 2, x, retainer_width), (0.48, 0.54, 0.61))
 for index, x in enumerate(collar["starts_x"], 1):
     add(rotating, f"Collar{index}", f"5 mm shaft collar {index}",
         ring(collar["bore"] / 2, collar["outside_diameter"] / 2, x, collar["width"]),
         (0.55, 0.58, 0.64))
 shim = config["axial_shim"]
-shim_width = shim["thickness"]
+rear_shim_width = shim["rear_thickness"]
+front_shim_width = shim["front_thickness"]
 rear_shim_x = collar["starts_x"][0] + collar["width"]
-front_shim_x = collar["starts_x"][1] - shim_width
-for index, x in enumerate((rear_shim_x, front_shim_x), 1):
+front_shim_x = collar["starts_x"][1] - front_shim_width
+for index, (x, width) in enumerate(((rear_shim_x, rear_shim_width),
+                                    (front_shim_x, front_shim_width)), 1):
     add(rotating, f"AxialShim{index}", f"Provisional inner-race shim {index}",
-        ring(shim["bore"] / 2, shim["outside_diameter"] / 2, x, shim_width),
+        ring(shim["bore"] / 2, shim["outside_diameter"] / 2, x, width),
         (0.64, 0.68, 0.44))
 for start, size in [
     ((-40, -29, -7), (27, 29 - half, 2)),
@@ -126,17 +142,18 @@ for start, size in [
     housing = housing.fuse(box(start, size))
 service = config["service_access"]
 port_radius = service["port_diameter"] / 2
+collar_port_radius = service["rear_collar_port_diameter"] / 2
 service_axis = App.Vector(0, 0, 1)
 service_targets = [
     ("Motor-side coupling screw", coupling_x + service["coupling_offsets_x"][0],
-     coupling["diameter"] / 2),
+     coupling["diameter"] / 2, port_radius),
     ("Output-side coupling screw", coupling_x + service["coupling_offsets_x"][1],
-     coupling["diameter"] / 2),
+     coupling["diameter"] / 2, port_radius),
     ("Rear collar screw", collar["starts_x"][0] + collar["width"] / 2,
-     collar["outside_diameter"] / 2),
+     collar["outside_diameter"] / 2, collar_port_radius),
 ]
-for _, x, contact_z in service_targets:
-    port = Part.makeCylinder(port_radius, half - contact_z, App.Vector(x, 0, contact_z),
+for _, x, contact_z, radius in service_targets:
+    port = Part.makeCylinder(radius, half - contact_z, App.Vector(x, 0, contact_z),
                              service_axis)
     housing = housing.cut(port)
 add(stationary, "Carrier", "PETG bearing carrier and electronics shelves",
@@ -242,12 +259,20 @@ check("No positive-volume intersections at assembly position",
       not any(" intersects " in item for item in failures))
 
 driver_radius = service["driver_diameter"] / 2
-check(f"Driver radial clearance in service ports: {port_radius - driver_radius:.2f} mm",
-      port_radius > driver_radius)
-port_positions = sorted(x for _, x, _ in service_targets)
-port_web = min(b - a for a, b in zip(port_positions, port_positions[1:])) - 2 * port_radius
+driver_clearance = min(radius - driver_radius for _, _, _, radius in service_targets)
+check(f"Minimum driver radial clearance in service ports: {driver_clearance:.2f} mm",
+      driver_clearance > 0)
+port_spans = sorted((x - radius, x + radius) for _, x, _, radius in service_targets)
+port_web = min(right_start - left_end
+               for (_, left_end), (right_start, _) in zip(port_spans, port_spans[1:]))
 check(f"Minimum axial spacing between service port edges: {port_web:.2f} mm", port_web > 0)
-for label, x, contact_z in service_targets:
+groove_web = rear_retainer_x - max(end for _, end in port_spans)
+check(f"Rear groove-to-port axial separation: {groove_web:.2f} mm", groove_web > 0)
+capture_overlap = bearing["outside_diameter"] / 2 - retainer_bore
+check(f"Retainer radial overlap at bearing face: {capture_overlap:.2f} mm", capture_overlap > 0)
+collar_clearance = retainer_bore - collar["outside_diameter"] / 2
+check(f"Retainer-to-collar radial clearance: {collar_clearance:.2f} mm", collar_clearance > 0)
+for label, x, contact_z, _ in service_targets:
     driver = Part.makeCylinder(driver_radius, half + service["external_reach"] - contact_z,
                                App.Vector(x, 0, contact_z), service_axis)
     hits = [obj.Name for obj in objects.values() if driver.common(obj.Shape).Volume > tolerance]
@@ -276,7 +301,8 @@ for sweep_name, sweep in sweeps.items():
           not hits)
 
 coaxial_names = ("MotorStub", "Coupling", "OutputShaft", "Bearing1", "Bearing2",
-                 "Collar1", "Collar2", "AxialShim1", "AxialShim2")
+                 "Collar1", "Collar2", "AxialShim1", "AxialShim2",
+                 "RearBearingRetainer", "FrontBearingRetainer")
 for name in coaxial_names:
     surfaces = [face.Surface for face in objects[name].Shape.Faces
                 if isinstance(face.Surface, Part.Cylinder)]
@@ -285,7 +311,7 @@ for name in coaxial_names:
                                  and s.Axis.cross(axis).Length < tolerance for s in surfaces))
 gap = magnet_x - (hall["origin"][0] + hall["size"][0])
 check(f"Hall-to-magnet envelope gap: {gap:.2f} mm", gap > 0)
-rear_stop_gap = bearing_rear - (rear_shim_x + shim_width)
+rear_stop_gap = bearing_rear - (rear_shim_x + rear_shim_width)
 front_stop_gap = front_shim_x - (bearing_front + bearing["width"])
 check(f"Rear and front nominal shim-stop gaps: {rear_stop_gap:.2f} / {front_stop_gap:.2f} mm",
       rear_stop_gap > 0 and front_stop_gap > 0)

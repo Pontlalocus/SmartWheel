@@ -6,6 +6,8 @@ PASS  OutputShaft is one valid solid
 PASS  Coupling is one valid solid
 PASS  Bearing1 is one valid solid
 PASS  Bearing2 is one valid solid
+PASS  RearBearingRetainer is one valid solid
+PASS  FrontBearingRetainer is one valid solid
 PASS  Collar1 is one valid solid
 PASS  Collar2 is one valid solid
 PASS  AxialShim1 is one valid solid
@@ -27,11 +29,14 @@ PASS  MT3608 is one valid solid
 PASS  Connector5Pin is one valid solid
 PASS  Hall is one valid solid
 PASS  No positive-volume intersections at assembly position
-PASS  Driver radial clearance in service ports: 0.50 mm
-PASS  Minimum axial spacing between service port edges: 2.40 mm
+PASS  Minimum driver radial clearance in service ports: 0.20 mm
+PASS  Minimum axial spacing between service port edges: 1.90 mm
+PASS  Rear groove-to-port axial separation: 0.90 mm
+PASS  Retainer radial overlap at bearing face: 0.30 mm
+PASS  Retainer-to-collar radial clearance: 0.20 mm
 PASS  Motor-side coupling screw tool path at X = -49.00 mm
 PASS  Output-side coupling screw tool path at X = -41.00 mm
-PASS  Rear collar screw tool path at X = -34.60 mm
+PASS  Rear collar screw tool path at X = -35.40 mm
 PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm
@@ -52,6 +57,8 @@ PASS  Collar1 cylindrical faces coaxial with X
 PASS  Collar2 cylindrical faces coaxial with X
 PASS  AxialShim1 cylindrical faces coaxial with X
 PASS  AxialShim2 cylindrical faces coaxial with X
+PASS  RearBearingRetainer cylindrical faces coaxial with X
+PASS  FrontBearingRetainer cylindrical faces coaxial with X
 PASS  Hall-to-magnet envelope gap: 1.00 mm
 PASS  Rear and front nominal shim-stop gaps: 0.10 / 0.10 mm
 PASS  Hall envelope clearance at nominal inboard shim stop: 0.90 mm

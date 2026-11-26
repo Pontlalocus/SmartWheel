@@ -1,4 +1,4 @@
-﻿# Dimension register
+# Dimension register
 
 All geometry dimensions are in millimeters. The JSON records nominal CAD values.
 
@@ -31,7 +31,7 @@ The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial
 | Output shaft | 55 long, from X = −43 to 12 |
 | Bearings | 21 center spacing, nominal bores and seats, simplified annular envelopes |
 | Collars | 10 OD × 4 long, simplified annular envelopes |
-| Axial shims | Two provisional washers, 5.1 bore × 6.3 OD × 0.5 thick. Check contact diameter against the selected bearing inner race. |
+| Axial shims | Two provisional washers, 5.1 bore × 6.3 OD. Rear thickness 1.3, front thickness 0.5. Check contact diameter against the selected bearing inner race. |
 | DRV8871 module | 25 × 17 × 6 |
 | MT3608 module | 36 × 17 × 6 |
 | A3144 package envelope | 2 × 6 × 4, excludes leads |
@@ -46,7 +46,7 @@ Mounting patterns, headers, connector retention and insertion space, set screws,
 
 ## CAD-derived review measurements
 
-The current layout gives 8 mm of nominal N20 shaft insertion and 5 mm of nominal output shaft insertion into the coupling. The nominal collar-to-bearing face gap is 0.60 mm per side, including a 0.50 mm shim and 0.10 mm clearance. The wheel midplane is 36 mm outboard of the front bearing center. These dimensions follow from the assumed geometry above and await confirmation against the selected hardware.
+The current layout gives 8 mm of nominal N20 shaft insertion and 5 mm of nominal output shaft insertion into the coupling. The nominal collar-to-bearing face gaps are 1.40 mm rear and 0.60 mm front, including the shims and 0.10 mm clearance per side. The wheel midplane is 36 mm outboard of the front bearing center. These dimensions follow from the assumed geometry above and await confirmation against the selected hardware.
 
 ## Provisional hub fasteners
 
@@ -61,4 +61,8 @@ The modeled pockets follow the envelope dimensions. Verify actual hole sizes, sc
 
 ## Provisional drive-side access
 
-The carrier has three 4 mm service ports on its +Z face. The assumed screw axes are at X = -49 mm and -41 mm for the motor and output sides of the rigid coupling, and X = -34.6 mm for the rear collar. A 3 mm cylindrical driver envelope extends from each target OD to 30 mm above the carrier face. The positions assume radial screws and must be checked on the selected coupling and collar.
+The carrier has two 4 mm coupling ports and one 3.4 mm collar port on its +Z face. The assumed screw axes are at X = -49 mm and -41 mm for the motor and output sides of the rigid coupling, and X = -35.4 mm for the rear collar. A 3 mm cylindrical driver envelope extends from each target OD to 30 mm above the carrier face. The positions assume radial screws and must be checked on the selected coupling and collar.
+
+## Provisional bearing outer-race retainers
+
+The two snap-ring envelopes have a 10.4 mm bore and 0.8 mm thickness. The rear groove is 14.9 mm OD at X = -32.8 to -32.0. The front groove is 12.1 mm OD at X = -6.0 to -5.2. The front entry is 11.2 mm OD and ends at X = -4.5. The dimensions are CAD assumptions for assessing packaging and require a real retaining-ring specification and bearing face measurements.

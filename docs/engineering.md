@@ -1,4 +1,4 @@
-﻿# Engineering decisions and mechanical review
+# Engineering decisions and mechanical review
 
 ## CAD environment
 
@@ -64,4 +64,10 @@ The flange revision brings the three modeled PETG parts to 79.0 cm³, equivalent
 
 Three top access ports let a straight driver reach the nominal coupling and rear collar screw positions. Rotate the shaft by hand until the target screw faces its port. The driver clearance check models the tool down to the target outer surface. The screw recesses and insertion angles are hardware-dependent and remain open.
 
-The ports leave 2.4 mm of axial material between the closest pair at the top face. Review carrier stiffness around the ports and check installed chassis and wiring clearance before freezing their locations. Confirm the actual screw positions and required driver diameter before sizing the openings for a print.
+The original ports left 2.4 mm of axial material between the closest pair at the top face. Review carrier stiffness around the ports and check installed chassis and wiring clearance before freezing their locations. Confirm the actual screw positions and required driver diameter before sizing the openings for a print.
+
+## Bearing outer-race retention
+
+Each bearing now sits between a carrier shoulder and a provisional stationary snap-ring envelope. The retaining rings overlap the bearing face by 0.30 mm radially and leave 0.20 mm nominal radial clearance around the rotating collars. The rear collar moved 0.80 mm toward the motor and its shim grew by the same amount, preserving the nominal shim stops and Hall clearance. The smaller rear collar port leaves 0.90 mm nominal axial separation from the rear groove.
+
+Install and remove the rear bearing retainer from the motor side with the drivetrain withdrawn. The front retainer is accessed with the wheel assembly removed. Both CAD rings are closed envelopes. Select real split rings, check their installed and compressed dimensions and plier access, and verify that their bearing contact stays on the outer race and clears the seal. The shoulder contact, groove strength in printed PETG, and axial bearing fit require physical verification.
