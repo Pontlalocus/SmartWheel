@@ -2,3 +2,6 @@
 *.FCStd.*
 *.FCBak
 __pycache__/
+
+# Private order invoice
+/private/invoices/X3D-invoice-2611136.pdf
