@@ -131,3 +131,15 @@ The uxcell part may be evaluated for dry prototype testing. Its race-face geomet
 ## Carrier reinforcement
 
 The Nano support bridges now have a 3.7 mm base thickness and taper from a 7 mm Z coordinate to the 3 mm bridge top by Y = 32 mm. Two chassis supports flare from 14 mm at the housing to 26 mm at the flange. The rear groove zone has two 4 mm wide support ribs beside the ports. These are provisional reinforcement dimensions. The load assumptions and proof-test setup are in the engineering notes.
+
+## Grass tread geometry
+
+| Feature | Nominal CAD value |
+| --- | --- |
+| Wheel core and width | 120 mm diameter, 55 mm axial width |
+| Tread | 12 interchangeable TPU shoes, 8 mm radial height. Final outer diameter 136 mm. |
+| Shoe footprint | 44 mm axial width, 15° base sector, 1.4 mm base thickness |
+| Attachment | Two 4.40 mm stud shanks per shoe in 4.70 mm sockets. 5.30 mm retention heads give 0.30 mm radial engagement. |
+| Reinforcement | 7.80 mm diameter socket doublers, local nominal radial depth 3.5 mm. |
+
+Measure the printed socket and stud fit before printing twelve shoes per wheel.

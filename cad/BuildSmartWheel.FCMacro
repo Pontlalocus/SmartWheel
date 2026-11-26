@@ -455,6 +455,62 @@ for index in range(wheel["spoke_count"]):
     spoke.rotate(origin, axis, index * 360 / wheel["spoke_count"])
     rim = rim.fuse(spoke)
 
+tread = config["grass_tread"]
+tread_radius = radius + tread["height"]
+tread_start = tread["x_start"]
+tread_width = tread["x_end"] - tread_start
+tread_radial = App.Vector(0, 1, 0)
+base_radius = radius + tread["base_thickness"]
+sector_limit = tread_radius * math.tan(math.radians(tread["sector_degrees"] / 2))
+wedge_points = [App.Vector(tread_start, 0, 0),
+                App.Vector(tread_start, tread_radius, -sector_limit),
+                App.Vector(tread_start, tread_radius, sector_limit)]
+wedge = Part.Face(Part.makePolygon(wedge_points + [wedge_points[0]])).extrude(axis * tread_width)
+shoe = ring(radius, base_radius, tread_start, tread_width).common(wedge)
+mid_x = tread_start + tread_width / 2
+sweep = tread["chevron_sweep"] / 2
+rib_half_width = tread["chevron_thickness"] / 2
+rib_layout = [(tread_start, -sweep - rib_half_width), (mid_x, sweep - rib_half_width),
+              (tread["x_end"], -sweep - rib_half_width), (tread["x_end"], -sweep + rib_half_width),
+              (mid_x, sweep + rib_half_width), (tread_start, -sweep + rib_half_width)]
+rib_points = [App.Vector(x, radius, z) for x, z in rib_layout]
+rib = Part.Face(Part.makePolygon(rib_points + [rib_points[0]])).extrude(tread_radial * tread["height"])
+rib_edges = [edge for edge in rib.Edges if edge.BoundBox.YLength > tread["height"] - 1e-6]
+rib = rib.makeFillet(corner_radius, rib_edges)
+shoe = shoe.fuse(rib.common(cylinder(tread_radius, tread_start, tread_width)))
+socket_inner = radius - tread["socket_inner_depth"]
+shoulder_y = socket_inner - tread["shoulder_gap"]
+tip_y = shoulder_y - tread["tip_length"]
+doublers = []
+bores = []
+for x in tread["stud_x"]:
+    shank = Part.makeCylinder(tread["stud_radius"], base_radius - shoulder_y,
+                              App.Vector(x, shoulder_y, 0), tread_radial)
+    head = Part.makeCone(tread["tip_radius"], tread["lock_radius"], tread["tip_length"],
+                         App.Vector(x, tip_y, 0), tread_radial)
+    shoe = shoe.fuse(shank).fuse(head)
+    # Reinforce the rim locally around each socket.
+    doubler = Part.makeCylinder(tread["doubler_radius"], radius - socket_inner,
+                                App.Vector(x, socket_inner, 0), tread_radial)
+    doubler = doubler.common(cylinder(radius, 0, wheel["width"]))
+    bore = Part.makeCylinder(tread["socket_radius"], radius - socket_inner + 0.4,
+                             App.Vector(x, socket_inner - 0.2, 0), tread_radial)
+    for index in range(tread["modules"]):
+        angle = 360 * index / tread["modules"]
+        backing_copy, bore_copy = doubler.copy(), bore.copy()
+        backing_copy.rotate(origin, axis, angle)
+        bore_copy.rotate(origin, axis, angle)
+        doublers.append(backing_copy)
+        bores.append(bore_copy)
+rim = rim.fuse(doublers).cut(bores)
+shoe = shoe.removeSplitter()
+for index in range(tread["modules"]):
+    angle = 360 * index / tread["modules"]
+    segment = shoe.copy()
+    segment.rotate(origin, axis, angle)
+    name = f"GrassTread{index + 1:02d}"
+    add(rotating, name, f"TPU grass tread {index + 1:02d}", segment, (0.29, 0.48, 0.26))
+
 hub = ring(shaft_radius, hub_radius, 0, wheel["hub_length"])
 offset = magnet["radial_offset"]
 boss_radius = magnet["boss_radius"]
@@ -657,8 +713,21 @@ for name, (_, direction, _, _) in pcb_frames.items():
     interference = board_lift.common(objects["Carrier"].Shape)
     check(f"{name} captured by both snap hooks", len(interference.Solids) == 2)
 
+tread_vertices, _ = shoe.tessellate(0.05)
+measured_tread_radius = max(math.hypot(point.y, point.z) for point in tread_vertices)
+check(f"Grass tread outside diameter: {2 * measured_tread_radius:.2f} mm",
+      abs(measured_tread_radius - tread_radius) < 0.05)
+lock_overlap = tread["lock_radius"] - tread["socket_radius"]
+check(f"TPU snap stud shoulder engagement: {lock_overlap:.2f} mm radial",
+      lock_overlap > 0 and tread["socket_radius"] > tread["stud_radius"])
+pulled_shoe = shoe.copy()
+pulled_shoe.translate(tread_radial * tread["pull_check_travel"])
+check("Both studs block nominal rigid outward withdrawal",
+      len(pulled_shoe.common(objects["Wheel"].Shape).Solids) == len(tread["stud_x"]))
+
 # Conservative continuous rotor envelopes, including eccentric arm and boss.
 sweeps = {
+    "Grass tread envelope": ring(tip_y, tread_radius, tread_start, tread_width),
     "Wheel rim": ring(rim_inner, radius, 0, wheel["width"]),
     "Wheel web": ring(hub_radius, radius, 0, web),
     "Hub and magnet arm": cylinder(offset + boss_radius + 1, -2, 2),

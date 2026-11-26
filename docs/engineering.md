@@ -140,3 +140,13 @@ The rear groove-to-port axial ligament remains 0.90 mm in the nominal CAD. The n
 The four structural PETG features now total 97.0 cm³ of solid CAD, about 123 g at 1.27 g/cm³. The reinforcements add about 2.9 g of solid PETG equivalent. Weigh the assembled module against the 150 g target.
 
 Use the intended PETG, print orientation, perimeter count and infill for the test carrier. Record those settings with the load and deflection results, and inspect the bearing groove, layer lines around the ribs, and insert bosses under bright light after unloading.
+
+## Grass tread prototype
+
+The wheel keeps its 120 mm PETG core and 55 mm axial width. Twelve separate TPU shoes give a measured nominal outside diameter of 136 mm. Each shoe starts 5.5 mm inboard from the wheel ends and uses a rounded V rib. Two tapered TPU studs per shoe pass through reinforced rim sockets. For removal, squeeze the tapered heads from inside the rim and push them outward through their sockets. The shoes are retained mechanically without screws or adhesive.
+
+The geometry checks confirm the 136 mm envelope, no nominal interference during a full turn, and that both stud shoulders block a rigid outward pull. Real TPU deforms and creeps. Measure insertion force, release force and pull-out resistance on a single socket-and-shoe sample. Inspect the support-off slicer view of the radial sockets and stud shoulders in the selected print orientations. Print approval and full-set traction testing are pending.
+
+Compared with the 120 mm bare wheel, the 136 mm tread diameter gives about 41 mm nominal clearance below the lowest modeled chassis fastener on a hard surface. The larger lever requires 13.3% more axle torque for the same ground force. The estimated 15 N lateral tread test now applies 1.02 N m at the hub. Test starts, straight travel, and turns on short dry grass first, then repeat on damp or taller grass. Check sustained motor current, drive temperature, and whether either stud has started to withdraw.
+
+CAD gives 96.7 cm³ of solid PETG and 24.8 cm³ of solid TPU per module. At the assumed densities of 1.27 and 1.20 g/cm³, the fully solid equivalent is about 153 g before hardware. Weigh the assembled prototype with the chosen print settings against the 150 g target. The tread inspiration is the separately retained TPU surface and rounded shoulders from the Cornell rover example. [Rover Wheels by David Stone](https://www.davidlahrenstone.com/portfolio/rover-wheels)

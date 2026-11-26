@@ -25,6 +25,18 @@ PASS  ChassisBolt4 is one valid solid
 PASS  ChassisPanelReference is one valid solid
 PASS  ChassisBacking is one valid solid
 PASS  Carrier is one valid solid
+PASS  GrassTread01 is one valid solid
+PASS  GrassTread02 is one valid solid
+PASS  GrassTread03 is one valid solid
+PASS  GrassTread04 is one valid solid
+PASS  GrassTread05 is one valid solid
+PASS  GrassTread06 is one valid solid
+PASS  GrassTread07 is one valid solid
+PASS  GrassTread08 is one valid solid
+PASS  GrassTread09 is one valid solid
+PASS  GrassTread10 is one valid solid
+PASS  GrassTread11 is one valid solid
+PASS  GrassTread12 is one valid solid
 PASS  WheelInsert1 is one valid solid
 PASS  WheelScrew1 is one valid solid
 PASS  WheelInsert2 is one valid solid
@@ -91,6 +103,10 @@ PASS  MT3608 captured by both snap hooks
 PASS  ArduinoNano captured by both snap hooks
 PASS  HallBreakout captured by both snap hooks
 PASS  HeaderAdapter captured by both snap hooks
+PASS  Grass tread outside diameter: 136.00 mm
+PASS  TPU snap stud shoulder engagement: 0.30 mm radial
+PASS  Both studs block nominal rigid outward withdrawal
+PASS  Full rotation clearance for Grass tread envelope
 PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm
