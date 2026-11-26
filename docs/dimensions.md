@@ -109,3 +109,9 @@ The selected [OCR breakaway header kit](https://www.amazon.com/dp/B01MQ48T2V) us
 | Header solder and wire exit | 10 mm below the adapter, including 3 mm for pins and solder and 7 mm for initial wire routing. The slot is 6 mm wide. |
 | Header mating access | 15 mm above the adapter, measured from the board surface and including the installed header. |
 | DRV8871 and MT3608 solder sides | 6 mm deep over the modeled shelf relief windows. Actual pad locations, pin protrusion, solder-side orientation and wire exits need measurement. |
+
+## Alternate shielded bearing under review
+
+The [uxcell 685ZZ / 685-2Z listing, B07FW26QBV](https://www.amazon.com/dp/B07FW26QBV) specifies a 5 mm bore, 11 mm OD and 5 mm width. This matches the nominal shaft and seat envelope. The 685-2RS remains the specified bearing for wet or dirty grass because rubber contact seals provide better contamination protection than double metal shields. [NSK bearing catalog, seal and shield comparison](https://www.nsk.com/content/dam/nsk/am/en_us/documents/bearings-americas/Rolling-Bearings-for-Industrial-Machinery.pdf)
+
+The uxcell part may be evaluated for dry prototype testing. Its race-face geometry, shield recess, tolerances and load rating remain unverified. Confirm that the 6.3 mm OD shims touch the inner races only, that the carrier shoulders and snap rings seat on the outer races without touching the shields, and that the shaft spins freely in the assembled carrier.
