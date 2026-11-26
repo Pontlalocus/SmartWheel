@@ -124,6 +124,21 @@ for start, size in [
     ((-51, -27, -7), (12, 12, 7)),
 ]:
     housing = housing.fuse(box(start, size))
+service = config["service_access"]
+port_radius = service["port_diameter"] / 2
+service_axis = App.Vector(0, 0, 1)
+service_targets = [
+    ("Motor-side coupling screw", coupling_x + service["coupling_offsets_x"][0],
+     coupling["diameter"] / 2),
+    ("Output-side coupling screw", coupling_x + service["coupling_offsets_x"][1],
+     coupling["diameter"] / 2),
+    ("Rear collar screw", collar["starts_x"][0] + collar["width"] / 2,
+     collar["outside_diameter"] / 2),
+]
+for _, x, contact_z in service_targets:
+    port = Part.makeCylinder(port_radius, half - contact_z, App.Vector(x, 0, contact_z),
+                             service_axis)
+    housing = housing.cut(port)
 add(stationary, "Carrier", "PETG bearing carrier and electronics shelves",
     housing.removeSplitter(), (0.15, 0.53, 0.65))
 
@@ -225,6 +240,19 @@ for (name_a, obj_a), (name_b, obj_b) in combinations(objects.items(), 2):
         check(f"{name_a} intersects {name_b}: {volume:.4f} mm^3", False)
 check("No positive-volume intersections at assembly position",
       not any(" intersects " in item for item in failures))
+
+driver_radius = service["driver_diameter"] / 2
+check(f"Driver radial clearance in service ports: {port_radius - driver_radius:.2f} mm",
+      port_radius > driver_radius)
+port_positions = sorted(x for _, x, _ in service_targets)
+port_web = min(b - a for a, b in zip(port_positions, port_positions[1:])) - 2 * port_radius
+check(f"Minimum axial spacing between service port edges: {port_web:.2f} mm", port_web > 0)
+for label, x, contact_z in service_targets:
+    driver = Part.makeCylinder(driver_radius, half + service["external_reach"] - contact_z,
+                               App.Vector(x, 0, contact_z), service_axis)
+    hits = [obj.Name for obj in objects.values() if driver.common(obj.Shape).Volume > tolerance]
+    check(f"{label} tool path at X = {x:.2f} mm" + (f": {', '.join(hits)}" if hits else ""),
+          not hits)
 
 # Conservative continuous rotor envelopes, including eccentric arm and boss.
 sweeps = {

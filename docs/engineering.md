@@ -59,3 +59,9 @@ A hub flange behind the wheel web carries three M3 inserts on alternating spokes
 The geometry report covers the fastener envelopes and screw-head sweep. Verify heat-set insert pocket dimensions and surrounding PETG strength, screw engagement, hub runout and torque retention on actual parts. The set screw concept depends on clamping and the machined flat. Test it under reversing drive loads before approving the hub. Motor, bearing outer-race and electronics attachment details remain open.
 
 The flange revision brings the three modeled PETG parts to 79.0 cm³, equivalent to about 100 g of solid PETG at 1.27 g/cm³. The assembled mass remains open pending print settings and measured hardware.
+
+## Drive-side service access
+
+Three top access ports let a straight driver reach the nominal coupling and rear collar screw positions. Rotate the shaft by hand until the target screw faces its port. The driver clearance check models the tool down to the target outer surface. The screw recesses and insertion angles are hardware-dependent and remain open.
+
+The ports leave 2.4 mm of axial material between the closest pair at the top face. Review carrier stiffness around the ports and check installed chassis and wiring clearance before freezing their locations. Confirm the actual screw positions and required driver diameter before sizing the openings for a print.

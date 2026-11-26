@@ -27,6 +27,11 @@ PASS  MT3608 is one valid solid
 PASS  Connector5Pin is one valid solid
 PASS  Hall is one valid solid
 PASS  No positive-volume intersections at assembly position
+PASS  Driver radial clearance in service ports: 0.50 mm
+PASS  Minimum axial spacing between service port edges: 2.40 mm
+PASS  Motor-side coupling screw tool path at X = -49.00 mm
+PASS  Output-side coupling screw tool path at X = -41.00 mm
+PASS  Rear collar screw tool path at X = -34.60 mm
 PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm

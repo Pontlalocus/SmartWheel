@@ -58,3 +58,7 @@ The current layout gives 8 mm of nominal N20 shaft insertion and 5 mm of nominal
 | Shaft flat and screw | Flat spans X = 5 to 9 at Z = 2.2, nominal depth 0.3. Radial screw is centered at X = 7 and has a 15.5 nominal tip-to-end envelope. |
 
 The modeled pockets follow the envelope dimensions. Verify actual hole sizes, screw lengths, engagement and installation tools with the selected hardware.
+
+## Provisional drive-side access
+
+The carrier has three 4 mm service ports on its +Z face. The assumed screw axes are at X = -49 mm and -41 mm for the motor and output sides of the rigid coupling, and X = -34.6 mm for the rear collar. A 3 mm cylindrical driver envelope extends from each target OD to 30 mm above the carrier face. The positions assume radial screws and must be checked on the selected coupling and collar.
