@@ -1,0 +1,134 @@
+"""Play a prescribed-speed rotation of the saved Smart Wheel assembly."""
+import json
+from pathlib import Path
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+
+HERE = Path(__file__).resolve().parent
+ASSEMBLY = HERE / "SmartWheelV3.FCStd"
+X_AXIS = App.Vector(1, 0, 0)
+ORIGIN = App.Vector(0, 0, 0)
+
+
+class RotationControls(QtWidgets.QDialog):
+    def __init__(self, model, rotor, rpm):
+        super().__init__(Gui.getMainWindow())
+        self.setAttribute(QtCore.Qt.WA_DeleteOnClose)
+        self.setWindowTitle("Smart Wheel rotation")
+        self.model_name = model.Name
+        self.rotor = rotor
+        self.angle_deg = 0.0
+
+        self.speed = QtWidgets.QDoubleSpinBox()
+        self.speed.setRange(1.0, rpm)
+        self.speed.setValue(rpm)
+        self.speed.setSuffix(" RPM")
+        self.speed.valueChanged.connect(self.change_speed)
+
+        self.angle = QtWidgets.QLabel("0.0 degrees")
+        self.play = QtWidgets.QPushButton("Play")
+        self.play.clicked.connect(self.toggle)
+        self.reset = QtWidgets.QPushButton("Reset")
+        self.reset.clicked.connect(self.reset_angle)
+
+        layout = QtWidgets.QFormLayout(self)
+        layout.addRow("Prescribed speed", self.speed)
+        layout.addRow("Rotor angle", self.angle)
+        buttons = QtWidgets.QHBoxLayout()
+        buttons.addWidget(self.play)
+        buttons.addWidget(self.reset)
+        layout.addRow(buttons)
+
+        self.clock = QtCore.QElapsedTimer()
+        self.timer = QtCore.QTimer(self)
+        self.timer.setInterval(25)
+        self.timer.timeout.connect(self.update_angle)
+        self.rpm = rpm
+
+    def set_angle(self, angle):
+        if self.model_name not in App.listDocuments():
+            self.close()
+            return
+        self.angle_deg = angle % 360.0
+        self.rotor.Placement = App.Placement(ORIGIN, App.Rotation(X_AXIS, self.angle_deg))
+        self.angle.setText(f"{self.angle_deg:.1f} degrees")
+
+    def update_angle(self):
+        elapsed_s = self.clock.restart() / 1000.0
+        self.set_angle(self.angle_deg + self.rpm * 6.0 * elapsed_s)
+
+    def change_speed(self, rpm):
+        if self.timer.isActive():
+            self.update_angle()
+        self.rpm = rpm
+
+    def toggle(self):
+        if self.timer.isActive():
+            self.timer.stop()
+            self.play.setText("Play")
+        else:
+            self.clock.start()
+            self.timer.start()
+            self.play.setText("Pause")
+
+    def reset_angle(self):
+        if self.timer.isActive():
+            self.toggle()
+        self.set_angle(0.0)
+
+    def closeEvent(self, event):
+        self.timer.stop()
+        super().closeEvent(event)
+
+
+def start_simulation():
+    config = json.loads((HERE.parent / "config" / "assembly.json").read_text(encoding="utf-8-sig"))
+    rpm = config["motor"]["speed_rpm"]
+    source = next((d for d in App.listDocuments().values()
+                   if d.FileName and Path(d.FileName).resolve() == ASSEMBLY), None)
+    opened_source = source is None
+    if opened_source:
+        source = App.openDocument(str(ASSEMBLY))
+
+    model = App.newDocument("SmartWheelRotation")
+    model.Label = "Smart Wheel V3.0 - Rotation simulation"
+    rotor = model.addObject("App::Part", "Rotor")
+    rotor.Label = "Rotor about X"
+    try:
+        for name in ("Stationary", "Electronics", "Rotating"):
+            source_group = source.getObject(name)
+            if source_group is None:
+                raise ValueError(f"Assembly does not contain the {name} group.")
+            if name == "Rotating":
+                parent = rotor
+            else:
+                parent = model.addObject("App::DocumentObjectGroup", name)
+                parent.Label = source_group.Label
+            for part in source_group.Group:
+                copy = model.addObject("Part::Feature", part.Name)
+                copy.Label = part.Label
+                copy.Shape = part.Shape.copy()
+                copy.ViewObject.ShapeColor = part.ViewObject.ShapeColor
+                parent.addObject(copy)
+        model.recompute()
+    except Exception:
+        App.closeDocument(model.Name)
+        raise
+    finally:
+        if opened_source:
+            App.closeDocument(source.Name)
+
+    App.setActiveDocument(model.Name)
+    view = Gui.activeDocument().activeView()
+    view.viewAxonometric()
+    view.fitAll()
+    controls = RotationControls(model, rotor, rpm)
+    controls.show()
+    controls.toggle()
+    return controls
+
+
+rotation_controls = start_simulation()

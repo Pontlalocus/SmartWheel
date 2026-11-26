@@ -11,3 +11,9 @@ In FreeCAD, choose **Macro → Macros**, select [BuildSmartWheel.FCMacro](cad/Bu
 - [Generated geometry report](cad/geometry-report.txt)
 
 This is a preliminary assembly. Wait for mechanical review and approval before generating manufacturing STL files.
+
+## Rotation simulation
+
+Run [SimulateRotation.FCMacro](cad/SimulateRotation.FCMacro) in FreeCAD to animate the wheel, driveline and magnet about the X axis. It creates a separate, unsaved simulation document and starts playback at 100 RPM. Use the speed control for slow motion, **Pause** to inspect the pose, or **Reset** to return to 0 degrees. Closing the controls stops playback.
+
+This kinematic preview prescribes rotation speed and holds the carrier, motor housing and electronics fixed. Torque, acceleration under load, bearing friction, tire contact and grass traction are outside the model.
