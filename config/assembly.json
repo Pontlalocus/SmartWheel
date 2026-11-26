@@ -2,6 +2,7 @@
   "units": "mm",
   "wheel": {"diameter": 120, "width": 55, "rim_wall": 2.4, "spoke_count": 6, "spoke_width": 7, "web_thickness": 4, "hub_radius": 10, "hub_length": 12},
   "motor": {"voltage_v": 6, "speed_rpm": 100, "shaft_diameter": 3, "face_x": -55, "body": [26, 12, 10], "shaft_length": 10, "shaft_flat_height": 2.5},
+  "motor_mount": {"saddle_length": 22, "saddle_floor": 3, "side_clearance": 0.2, "wall": 2.3, "clamp_offset_x": 15, "clamp_width": 8, "bolt_offset_y": 9.5, "boss_width": 6, "boss_top_z": 1, "pad_installed_thickness": 1, "cap_thickness": 2.5, "rear_stop_thickness": 2, "rear_stop_clearance": 0.3, "rear_stop_inset": 1.5, "front_stop_thickness": 1, "front_stop_bore": 9, "withdrawal_margin": 1},
   "coupling": {"x": -53, "length": 15, "diameter": 10, "small_bore_depth": 9, "large_bore_depth": 6},
   "output_shaft": {"diameter": 5, "start_x": -43, "end_x": 12},
   "bearing": {"bore": 5, "outside_diameter": 11, "width": 5, "starts_x": [-32, -11]},

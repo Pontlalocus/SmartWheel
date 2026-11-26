@@ -62,6 +62,10 @@ collar = config["collar"]
 carrier = config["carrier"]
 wheel = config["wheel"]
 hardware = config["hardware"]
+screw_radius = hardware["M3_diameter"] / 2
+insert_radius = hardware["insert_diameter"] / 2
+insert_length = hardware["insert_length"]
+brass = (0.82, 0.64, 0.25)
 hub_fasteners = config["hub_fasteners"]
 magnet = config["magnet"]
 
@@ -156,6 +160,74 @@ for _, x, contact_z, radius in service_targets:
     port = Part.makeCylinder(radius, half - contact_z, App.Vector(x, 0, contact_z),
                              service_axis)
     housing = housing.cut(port)
+mount = config["motor_mount"]
+motor_rear = face - motor_length
+motor_half_width = motor_width / 2
+motor_top = motor_height / 2
+saddle_x = face - mount["saddle_length"]
+saddle_floor_z = -motor_top - mount["saddle_floor"]
+rail_inner_y = motor_half_width + mount["side_clearance"]
+bolt_y = mount["bolt_offset_y"]
+boss_width = mount["boss_width"]
+base_half_width = bolt_y + boss_width / 2
+clamp_width = mount["clamp_width"]
+clamp_center = face - mount["clamp_offset_x"]
+clamp_x = clamp_center - clamp_width / 2
+boss_top = mount["boss_top_z"]
+insert_bottom = boss_top - insert_length
+cap_underside = motor_top + mount["pad_installed_thickness"]
+cap_top = cap_underside + mount["cap_thickness"]
+rear_stop_front = motor_rear - mount["rear_stop_clearance"]
+rear_stop_x = rear_stop_front - mount["rear_stop_thickness"]
+
+saddle = box((saddle_x, -base_half_width, saddle_floor_z),
+             (mount["saddle_length"], 2 * base_half_width, mount["saddle_floor"]))
+housing = housing.fuse(saddle)
+housing = housing.fuse(ring(mount["front_stop_bore"] / 2, carrier["service_bore_radius"],
+                            face, mount["front_stop_thickness"]))
+cap = box((clamp_x, -base_half_width, cap_underside),
+          (clamp_width, 2 * base_half_width, mount["cap_thickness"]))
+vertical = App.Vector(0, 0, 1)
+for index, side in enumerate((-1, 1), 1):
+    rail_y = rail_inner_y if side > 0 else -rail_inner_y - mount["wall"]
+    rail = box((saddle_x, rail_y, -motor_top),
+               (mount["saddle_length"], mount["wall"], boss_top + motor_top))
+    boss_y = side * bolt_y - boss_width / 2
+    boss = box((clamp_x, boss_y, -motor_top),
+               (clamp_width, boss_width, boss_top + motor_top))
+    pocket = Part.makeCylinder(insert_radius, insert_length,
+                               App.Vector(clamp_center, side * bolt_y, insert_bottom), vertical)
+    thread = Part.makeCylinder(screw_radius, insert_length,
+                               App.Vector(clamp_center, side * bolt_y, insert_bottom), vertical)
+    housing = housing.fuse(rail).fuse(boss).cut(pocket)
+    add(stationary, f"MotorClampInsert{index}", f"M3 motor clamp insert {index} (envelope)",
+        pocket.cut(thread), brass)
+
+    leg = box((clamp_x, boss_y, boss_top), (clamp_width, boss_width, cap_underside - boss_top))
+    ear_y = motor_half_width - mount["rear_stop_inset"] if side > 0 else -rail_inner_y
+    ear_width = mount["rear_stop_inset"] + mount["side_clearance"]
+    stop_arm = box((rear_stop_x, ear_y, cap_underside),
+                   (clamp_x - rear_stop_x, ear_width, mount["cap_thickness"]))
+    stop_tip = box((rear_stop_x, ear_y, motor_top - mount["rear_stop_inset"]),
+                   (mount["rear_stop_thickness"], ear_width,
+                    cap_underside - motor_top + mount["rear_stop_inset"]))
+    head_height = hub_fasteners["head_height"]
+    fastener_origin = App.Vector(clamp_center, side * bolt_y, insert_bottom)
+    cap_hole = Part.makeCylinder(hub_fasteners["wheel_clearance_diameter"] / 2,
+                                 cap_top - boss_top,
+                                 App.Vector(clamp_center, side * bolt_y, boss_top), vertical)
+    cap = cap.fuse(leg).fuse(stop_arm).fuse(stop_tip).cut(cap_hole)
+    shank = Part.makeCylinder(screw_radius, cap_top - insert_bottom, fastener_origin, vertical)
+    head = Part.makeCylinder(hub_fasteners["head_diameter"] / 2, head_height,
+                             App.Vector(clamp_center, side * bolt_y, cap_top), vertical)
+    add(stationary, f"MotorClampScrew{index}", f"M3 motor clamp screw {index} (envelope)",
+        shank.fuse(head).removeSplitter(), steel)
+
+add(stationary, "MotorClampCap", "Removable PETG motor clamp and rear stops",
+    cap.removeSplitter(), (0.15, 0.53, 0.65))
+add(stationary, "MotorClampPad", "Compliant motor clamp pad (installed envelope)",
+    box((clamp_x, -motor_half_width, motor_top),
+        (clamp_width, motor_width, mount["pad_installed_thickness"])), (0.24, 0.28, 0.25))
 add(stationary, "Carrier", "PETG bearing carrier and electronics shelves",
     housing.removeSplitter(), (0.15, 0.53, 0.65))
 
@@ -190,10 +262,6 @@ hub = hub.fuse(ring(shaft_radius, flange_radius, web, flange_thickness))
 bolt_radius = hub_fasteners["bolt_radius"]
 head_radius = hub_fasteners["head_diameter"] / 2
 head_height = hub_fasteners["head_height"]
-screw_radius = hardware["M3_diameter"] / 2
-insert_radius = hardware["insert_diameter"] / 2
-insert_length = hardware["insert_length"]
-brass = (0.82, 0.64, 0.25)
 for index, spoke_index in enumerate(hub_fasteners["bolt_spokes"], 1):
     angle = math.tau * spoke_index / wheel["spoke_count"]
     y, z = bolt_radius * math.cos(angle), bolt_radius * math.sin(angle)
@@ -278,6 +346,20 @@ for label, x, contact_z, _ in service_targets:
     hits = [obj.Name for obj in objects.values() if driver.common(obj.Shape).Volume > tolerance]
     check(f"{label} tool path at X = {x:.2f} mm" + (f": {', '.join(hits)}" if hits else ""),
           not hits)
+
+# Withdraw the motor after lifting off the clamp and releasing the coupling screw.
+withdrawal = face + motor["shaft_length"] - coupling_x + mount["withdrawal_margin"]
+body_sweep = box((motor_rear - withdrawal, -motor_half_width, -motor_top),
+                 (motor_length + withdrawal, motor_width, motor_height))
+stub_sweep = cylinder(motor_radius, face - withdrawal, motor["shaft_length"] + withdrawal)
+removed_for_service = {"MotorHousing", "MotorStub", "MotorClampCap", "MotorClampPad",
+                       "MotorClampScrew1", "MotorClampScrew2"}
+withdrawal_hits = [name for name, obj in objects.items() if name not in removed_for_service
+                   and any(sweep.common(obj.Shape).Volume > tolerance
+                           for sweep in (body_sweep, stub_sweep))]
+check(f"Motor withdrawal clearance over {withdrawal:.2f} mm"
+      + (f": {', '.join(withdrawal_hits)}" if withdrawal_hits else ""),
+      not withdrawal_hits)
 
 # Conservative continuous rotor envelopes, including eccentric arm and boss.
 sweeps = {

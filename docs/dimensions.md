@@ -66,3 +66,15 @@ The carrier has two 4 mm coupling ports and one 3.4 mm collar port on its +Z fac
 ## Provisional bearing outer-race retainers
 
 The two snap-ring envelopes have a 10.4 mm bore and 0.8 mm thickness. The rear groove is 14.9 mm OD at X = -32.8 to -32.0. The front groove is 12.1 mm OD at X = -6.0 to -5.2. The front entry is 11.2 mm OD and ends at X = -4.5. The dimensions are CAD assumptions for assessing packaging and require a real retaining-ring specification and bearing face measurements.
+
+## Holeless motor saddle and clamp
+
+| Item | Nominal CAD dimensions |
+| --- | --- |
+| PETG saddle | Extends 22 behind the gearbox face. Floor thickness 3, rail clearance 0.20 per side against the assumed 12 mm motor width. |
+| Cap and pad | Cap 8 wide axially and 2.5 thick across the top. Installed pad 1 thick, measured between the cap and the assumed 10 mm-high motor. |
+| Clamp hardware | Two M3 screws on 19 mm transverse centers, with 4.6 OD × 5 insert envelopes. |
+| Axial location | 1 thick front shoulder with 9 opening. Two rear corner tabs have 0.30 clearance to the motor end face. |
+| Service | 9 rearward motor travel, including 1 margin beyond nominal shaft disengagement. |
+
+The motor envelope, pad compression, fastener lengths and clearances to terminals and wires need to be checked against the physical motor.

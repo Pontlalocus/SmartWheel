@@ -12,6 +12,12 @@ PASS  Collar1 is one valid solid
 PASS  Collar2 is one valid solid
 PASS  AxialShim1 is one valid solid
 PASS  AxialShim2 is one valid solid
+PASS  MotorClampInsert1 is one valid solid
+PASS  MotorClampScrew1 is one valid solid
+PASS  MotorClampInsert2 is one valid solid
+PASS  MotorClampScrew2 is one valid solid
+PASS  MotorClampCap is one valid solid
+PASS  MotorClampPad is one valid solid
 PASS  Carrier is one valid solid
 PASS  WheelInsert1 is one valid solid
 PASS  WheelScrew1 is one valid solid
@@ -37,6 +43,7 @@ PASS  Retainer-to-collar radial clearance: 0.20 mm
 PASS  Motor-side coupling screw tool path at X = -49.00 mm
 PASS  Output-side coupling screw tool path at X = -41.00 mm
 PASS  Rear collar screw tool path at X = -35.40 mm
+PASS  Motor withdrawal clearance over 9.00 mm
 PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm

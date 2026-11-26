@@ -14,7 +14,7 @@ Windows FreeCAD 1.1.4, revision 4fd3bf320, was detected and its version confirme
 - The wheel, hub, independent shaft, coupling, magnet and two shaft collars turn together. The integral motor output stub turns inside the fixed motor housing. Bearing envelopes represent the fixed outer mounting surfaces and leave the internal race motion implicit.
 - The wheel width parameter extends the rim outboard from the web at X = 0. The inboard stack and Hall sensor remain in place.
 - The single magnet is recessed into the rotating hub arm and crosses the stationary Hall package once per turn. The nominal package gap is 1 mm. Magnet polarity, sensor switching distance and alignment with the sensing element require a bench check.
-- M2 hardware is planned for motor retention. M3 screws with brass heat-set inserts are planned for removable module attachments and modeled provisionally at the hub. Shelf features show placement only. Module attachment details, strain relief and optional TPU traction require mechanical review.
+- The holeless motor uses a removable PETG clamp with M3 screws and brass heat-set inserts. M3 hardware is also modeled at the hub and planned for removable module attachments. Shelf features show placement only. Module attachment details, strain relief and optional TPU traction require mechanical review.
 - Before adding the hub flange, the three PETG features totaled approximately 75.3 cm³, or 96 g at an assumed density of 1.27 g/cm³. The 150 g assembled target remains unverified pending print settings and weighed hardware.
 - A positive-volume overlap check covers the displayed position. Continuous conservative swept envelopes check stationary interference with the wheel, hub arm, magnet boss, coupling and collars. The nominal drawing includes 2 mm coupling radial clearance and 2 mm between shaft ends. These checks use ideal envelopes and omit tolerance, cable routing and deformation.
 
@@ -56,7 +56,7 @@ The shim diameters are provisional. Measure the accessible inner-race face and s
 
 A hub flange behind the wheel web carries three M3 inserts on alternating spokes. Three screws enter from the inboard face of the wheel. Install the wheel screws while the rotor is off the stationary carrier. The radial M3 set screw bears on a local flat on the 5 mm output shaft to locate the hub and resist slip. The set screw is accessed from within the outboard rim opening. Confirm tool clearance with the chosen screw and driver.
 
-The geometry report covers the fastener envelopes and screw-head sweep. Verify heat-set insert pocket dimensions and surrounding PETG strength, screw engagement, hub runout and torque retention on actual parts. The set screw concept depends on clamping and the machined flat. Test it under reversing drive loads before approving the hub. Motor, bearing outer-race and electronics attachment details remain open.
+The geometry report covers the fastener envelopes and screw-head sweep. Verify heat-set insert pocket dimensions and surrounding PETG strength, screw engagement, hub runout and torque retention on actual parts. The set screw concept depends on clamping and the machined flat. Test it under reversing drive loads before approving the hub. Electronics and chassis attachment details remain open.
 
 The flange revision brings the three modeled PETG parts to 79.0 cm³, equivalent to about 100 g of solid PETG at 1.27 g/cm³. The assembled mass remains open pending print settings and measured hardware.
 
@@ -71,3 +71,13 @@ The original ports left 2.4 mm of axial material between the closest pair at the
 Each bearing now sits between a carrier shoulder and a provisional stationary snap-ring envelope. The retaining rings overlap the bearing face by 0.30 mm radially and leave 0.20 mm nominal radial clearance around the rotating collars. The rear collar moved 0.80 mm toward the motor and its shim grew by the same amount, preserving the nominal shim stops and Hall clearance. The smaller rear collar port leaves 0.90 mm nominal axial separation from the rear groove.
 
 Install and remove the rear bearing retainer from the motor side with the drivetrain withdrawn. The front retainer is accessed with the wheel assembly removed. Both CAD rings are closed envelopes. Select real split rings, check their installed and compressed dimensions and plier access, and verify that their bearing contact stays on the outer race and clears the seal. The shoulder contact, groove strength in printed PETG, and axial bearing fit require physical verification.
+
+## Holeless N20 motor mount
+
+The PETG carrier extends under the motor as a saddle. Side rails react motor torque through the rectangular housing. A removable cap uses two M3 screws and heat-set inserts in the carrier. A compliant pad installed between the cap and motor takes up body variation. A front shoulder and two rear corner tabs on the cap limit axial movement, so motor retention does not rely on pad friction alone.
+
+This mount was chosen for a motor with no threaded holes. It avoids modifying the housing, provides a repeatable seat and can be serviced from above. The rear tabs leave the middle of the terminal end open. Verify the specific terminal and wire exit geometry, make sure the cap bears on the metal housing, and choose a pad whose free thickness gives light compression in the modeled gap. Bench-check clamp retention, screw and insert engagement, and PETG temperature during a loaded run.
+
+For service, disconnect the wires, loosen the motor-side coupling screw through its port, remove the two cap screws, and lift off the cap and pad. Pull the motor straight rearward until its shaft clears the coupling. Reserve at least 9 mm of rearward travel in the chassis, plus room for the wires and hands. The geometry check covers the nominal motor and shaft withdrawal envelope after the cap is removed and coupling released.
+
+The wheel, hub, extended carrier and cap total 82.7 cm³ of modeled PETG. At 1.27 g/cm³, the solid PETG equivalent is approximately 105 g. The assembled mass target still requires measured parts and print settings.
