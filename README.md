@@ -1,4 +1,4 @@
-﻿# Smart Wheel V3.0
+# Smart Wheel V3.0
 
 Smart Wheel V3.0 is a modular, low-cost, 3D-printable drive wheel for a four-wheel-drive STEM robot intended to run on grass. This repository is independent of David's cardboard rover.
 
@@ -10,7 +10,7 @@ In FreeCAD, choose **Macro → Macros**, select [BuildSmartWheel.FCMacro](cad/Bu
 - [Engineering decisions and review items](docs/engineering.md)
 - [Generated geometry report](cad/geometry-report.txt)
 
-This is a preliminary assembly. Wait for mechanical review and approval before generating manufacturing STL files.
+The [v0.1 prototype print package](release/v0.1/README.md) contains the oriented STL files, exploded and printed-parts views, and the Novi Library compatibility check. Physical fit and load testing remain pending.
 
 ## Rotation simulation
 
