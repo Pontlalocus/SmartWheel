@@ -127,3 +127,7 @@ The uxcell part may be evaluated for dry prototype testing. Its race-face geomet
 | Printed corner radius | 0.50 on the exterior details identified in the geometry report. 0.80 at the motor cap snap roots. |
 
 [Arduino Nano hardware documentation](https://docs.arduino.cc/hardware/nano/)
+
+## Carrier reinforcement
+
+The Nano support bridges now have a 3.7 mm base thickness and taper from a 7 mm Z coordinate to the 3 mm bridge top by Y = 32 mm. Two chassis supports flare from 14 mm at the housing to 26 mm at the flange. The rear groove zone has two 4 mm wide support ribs beside the ports. These are provisional reinforcement dimensions. The load assumptions and proof-test setup are in the engineering notes.

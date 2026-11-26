@@ -113,3 +113,30 @@ Two ribs extend the positive-Y side of the carrier to support the Arduino Nano a
 Each PCB hook has 0.40 mm nominal engagement, a ramped entry and a 0.50 mm root radius. The screening estimate is 1.72% beam strain at 0.65 mm deflection. This is a CAD design check. Confirm solder tails, long-edge strip clearance and actual PCB thickness with the populated boards. Check clip retention and fatigue on an approved PETG test print, and inspect the slicer for layer paths along the beams and support around the overhangs. Keep harness strain off the boards. The Nano is modeled once in this wheel module. The vehicle-level controller arrangement remains an integration decision.
 
 The wheel rim and spokes, hub, carrier, motor cap, pad and chassis backing have 0.50 mm corner rounds. The motor cap snap roots retain their 0.80 mm fillets. Fit-critical edges at bearing seats, insert pockets, mounting faces and retaining ledges retain their nominal geometry. The wheel, hub, carrier and cap total about 94.7 cm³ of PETG geometry, or about 120 g at the assumed 1.27 g/cm³ density. The assembled mass still requires verification.
+
+## Carrier robustness review
+
+The most vulnerable features in the previous CAD were the long Nano bridges, abrupt transitions from the bearing housing to the chassis flange, and material around the rear bearing groove and driver ports. The updated carrier uses two deeper, tapered Nano gussets, flared chassis supports, and two reinforcing ribs beside the rear service ports. The ribs keep the driver path open. Thin snap arms remain flexible by design and need their own retention tests.
+
+### Loads for the first bench test
+
+Assume a 2.0 kg fully loaded rover, a short-duration wheel load three times static weight, and one wheel taking half that load over a bump. The resulting radial target is 2.0 × 9.81 × 3 × 0.5 = 29.4 N, rounded to 30 N. At the wheel midplane, the 36 mm overhang and 21 mm bearing span make the front and rear reaction magnitudes about 81 N and 51 N at 30 N. At a 50 N radial proof load, those reactions rise to about 136 N and 86 N. They are static lever estimates. They do not establish the bearing ratings, printed groove strength or impact life.
+
+| Check | Starting load and setup | Provisional acceptance |
+| --- | --- | --- |
+| Radial running load | 30 N at the wheel midplane on an unpowered module, with the flange bolted through its backing plate to a rigid fixture. Ramp up gradually. | Track carrier movement relative to the fixture. Use 0.3 mm at the front bearing housing as a preliminary deflection target. Check that the shaft still turns freely. |
+| Radial proof | 50 N at the same point for 10 seconds, then unload. This is about 5.1 kg-force and 1.7 times the assumed working load. | No crack, layer split, loose insert or bearing movement. Check for permanent set and binding after unloading. |
+| Side load | 15 N parallel to the axle at the bottom of the tread, tested in both directions separately. The 60 mm lever gives 0.90 N·m about the hub. | The retainers stay seated, the shaft turns freely after test, and the carrier returns to its starting position. |
+| Electronics extension | 5 N downward at the Nano cradle near the board center using a soft tip. Finish with repeated snap and release cycles using the actual PCB or a thickness-matched coupon. | Hooks retain the board, and the bridges and snap roots show no cracks or permanent spread. |
+
+Use the fixture to isolate the carrier first. Repeat at the working load on the actual square body and backing plate to check for cardboard crushing or tear-out. If the loaded rover weighs more than 2.0 kg, rescale the 30 N working target in proportion to the mass and review the proof load before testing. Drops and impacts from running into obstacles are outside this static check.
+
+### Screening estimates and limits
+
+For a 5 N Nano cradle load shared equally between two 5 × 3 mm bridges at a 33 mm lever, a simple beam model of the original rectangular root gives about 11 MPa nominal bending stress. For the revised shape, the taller root and 3.7 mm bridge with the gusset taper give roughly 2–3 MPa at the screened sections under the same load. These are solid-section estimates. Unequal load sharing, stress concentrations and printed layer orientation can raise local stress. For deflection estimates use 1.5 GPa as an initial modulus, based on one published PETG print dataset. It is a planning input. [Prusament PETG technical data sheet](https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf)
+
+The rear groove-to-port axial ligament remains 0.90 mm in the nominal CAD. The new side ribs add material around it, and the groove needs inspection during proof testing. Geometry checks cover interference, snap motion and alignment. A printed load test is required to confirm strength, layer adhesion and the assembled load path.
+
+The four structural PETG features now total 97.0 cm³ of solid CAD, about 123 g at 1.27 g/cm³. The reinforcements add about 2.9 g of solid PETG equivalent. Weigh the assembled module against the 150 g target.
+
+Use the intended PETG, print orientation, perimeter count and infill for the test carrier. Record those settings with the load and deflection results, and inspect the bearing groove, layer lines around the ribs, and insert bosses under bright light after unloading.

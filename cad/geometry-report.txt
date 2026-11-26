@@ -1,5 +1,5 @@
 FreeCAD runtime: 1.1.4
-GUI macro execution: True
+GUI macro execution: False
 PASS  MotorHousing is one valid solid
 PASS  MotorStub is one valid solid
 PASS  OutputShaft is one valid solid

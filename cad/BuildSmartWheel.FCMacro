@@ -191,6 +191,13 @@ for _, x, contact_z, radius in service_targets:
     port = Part.makeCylinder(radius, half - contact_z, App.Vector(x, 0, contact_z),
                              service_axis)
     housing = housing.cut(port)
+reinforcement = config["carrier_reinforcement"]
+rib_inner_y = reinforcement["rear_rib_inner_y"]
+rib_width = reinforcement["rear_rib_width"]
+for rib_y in (-rib_inner_y - rib_width, rib_inner_y):
+    rib = rounded_box((reinforcement["rear_rib_x"], rib_y, reinforcement["rear_rib_base_z"]),
+                      (reinforcement["rear_rib_length"], rib_width, reinforcement["rear_rib_height"]))
+    housing = housing.fuse(rib)
 mount = config["motor_mount"]
 motor_rear = face - motor_length
 motor_half_width = motor_width / 2
@@ -279,10 +286,17 @@ edge_margin = mounting["reference_edge_margin"]
 flange = rounded_box((flange_start, -flange_width / 2, interface_z),
              (flange_length, flange_width, mounting["flange_thickness"]))
 support_width = mounting["support_width"]
+support_foot_width = mounting["support_foot_width"]
+support_top = -half + 1
 for x in mounting["support_x"]:
-    support = box((x, -support_width / 2, flange_top),
-                  (mounting["support_length"], support_width, -half - flange_top + 1))
-    flange = flange.fuse(support)
+    profile = [App.Vector(x, y, z) for y, z in
+               ((-support_foot_width / 2, flange_top),
+                (support_foot_width / 2, flange_top),
+                (support_width / 2, support_top), (-support_width / 2, support_top))]
+    support_length = mounting["support_length"]
+    support = Part.Face(Part.makePolygon(profile + [profile[0]])).extrude(axis * support_length)
+    edges = [edge for edge in support.Edges if edge.BoundBox.XLength > support_length - 1e-6]
+    flange = flange.fuse(support.makeFillet(corner_radius, edges))
 panel = box((flange_start - edge_margin, -flange_width / 2 - edge_margin, panel_bottom),
             (flange_length + 2 * edge_margin, flange_width + 2 * edge_margin,
              mounting["panel_thickness_assumed"]))
@@ -326,6 +340,16 @@ for x in nano["bridge_x"]:
                          (nano["bridge_width"], nano_y + nano_width + 2 - nano["bridge_start_y"],
                           nano["bridge_thickness"]))
     housing = housing.fuse(bridge)
+    gusset_start = nano["bridge_start_y"]
+    gusset_bottom = nano_bridge_top - corner_radius
+    vertices = [App.Vector(x, y, z) for y, z in
+                ((gusset_start, gusset_bottom), (nano["gusset_end_y"], gusset_bottom),
+                 (nano["gusset_end_y"], nano_bridge_top),
+                 (gusset_start, nano["gusset_top_z"]))]
+    gusset = Part.Face(Part.makePolygon(vertices + [vertices[0]])).extrude(axis * nano["bridge_width"])
+    upper_edges = [edge for edge in gusset.Edges if edge.CenterOfMass.z > nano_bridge_top + corner_radius
+                   and edge.BoundBox.XLength < 1e-6]
+    housing = housing.fuse(gusset.makeFillet(corner_radius, upper_edges))
 for y in (nano_y - 1.7, nano_y + nano_width - 0.8):
     rail = rounded_box((nano_x, y, nano_bridge_top), (nano_length, 2.5, nano_z - nano_bridge_top))
     housing = housing.fuse(rail)
