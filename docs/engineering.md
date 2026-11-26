@@ -160,3 +160,7 @@ At the measured spoke section 38 mm from the axis along its radial station, the 
 After prototype approval, apply the existing 50 N radial proof load at the tread midplane and the 15 N side load at the tread in each direction. Repeat the radial proof once with load clocked at a spoke and once between spokes. After unloading, inspect the spoke roots, rim junctions, and hub screw seats for cracking, whitening, or permanent set. Check that the wheel still turns without rubbing.
 
 The wheel core grew from 56.3 to 65.8 cm³ of solid PETG geometry, adding about 12 g of solid PETG equivalent. With 106.3 cm³ of total modeled structural PETG and 24.8 cm³ of TPU, the fully solid equivalent is about 165 g before hardware. The sub-150 g assembled target requires a measured print and hardware weight.
+
+## Provisional electrical routing
+
+The single-module wiring design and its separate FreeCAD overlay are in [electronics](../electronics/README.md). The layout assumes a regulated 5 V vehicle supply, a Nano Classic, and a provisional 7.2 V driver rail. Board terminal locations and insulation diameters are modeling assumptions. Confirm the actual host logic levels, connector and motor currents, and the boost and driver behavior before field use.

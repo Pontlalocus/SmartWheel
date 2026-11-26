@@ -12,6 +12,10 @@ In FreeCAD, choose **Macro → Macros**, select [BuildSmartWheel.FCMacro](cad/Bu
 
 The [v0.1 prototype print package](release/v0.1/README.md) contains the oriented STL files, exploded and printed-parts views, and the Novi Library compatibility check. Physical fit and load testing remain pending. The [next-release print guide](docs/print-guide.md) adds part descriptions and copy-ready Novi form notes.
 
+## Electronics
+
+The [wiring guide](electronics/README.md) includes the board-to-board diagram, provisional vehicle-header pinout, and a separate FreeCAD harness model.
+
 ## Rotation simulation
 
 Run [SimulateRotation.FCMacro](cad/SimulateRotation.FCMacro) in FreeCAD to animate the wheel, driveline and magnet about the X axis. It creates a separate, unsaved simulation document and starts playback at 100 RPM. Use the speed control for slow motion, **Pause** to inspect the pose, or **Reset** to return to 0 degrees. Closing the controls stops playback.

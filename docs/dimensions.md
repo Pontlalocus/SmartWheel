@@ -147,3 +147,7 @@ Measure the printed socket and stud fit before printing twelve shoes per wheel.
 ## Reinforced wheel core
 
 The continuous mounting ring is 39 mm OD with the existing 20 mm hub opening and 4 mm mounting-face thickness. The six curved spokes increase to 6 mm axial depth outside the flange. Spoke junction blends are nominally 1 mm. A CAD section at Y = 38 mm measures 9.91 mm across the swept spoke and 6 mm axially. These are nominal design dimensions and have not been verified on a printed part.
+
+## Wiring overlay assumptions
+
+Harness endpoints are provisional landing zones derived from the model and the board devices. The schematic uses the labeled terminals. Route cylinders model 1.05 mm outside diameter for signal and logic branches and 1.60 mm for the power and motor runs. Select actual wire gauges from tested current, length, and connector specifications. [Wiring configuration](../config/wiring.json)

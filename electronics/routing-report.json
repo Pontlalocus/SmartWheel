@@ -1,0 +1,238 @@
+{
+  "status": "Routing review only",
+  "wire_routes": [
+    {
+      "name": "HarnessWire01",
+      "net": "+5V",
+      "from": "J1.1",
+      "to": "P5",
+      "length_mm": 15.7,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire02",
+      "net": "GND",
+      "from": "J1.2",
+      "to": "G0",
+      "length_mm": 18.3,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire03",
+      "net": "UART_RX",
+      "from": "J1.3",
+      "to": "Nano.D10",
+      "length_mm": 135.3,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire04",
+      "net": "UART_TX",
+      "from": "J1.4",
+      "to": "Nano.D11",
+      "length_mm": 167.2,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire05",
+      "net": "+5V",
+      "from": "P5",
+      "to": "Nano.5V",
+      "length_mm": 89.9,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire06",
+      "net": "GND",
+      "from": "G0",
+      "to": "Nano.GND",
+      "length_mm": 102.9,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire07",
+      "net": "+5V",
+      "from": "P5",
+      "to": "Hall.VCC",
+      "length_mm": 137.1,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire08",
+      "net": "GND",
+      "from": "G0",
+      "to": "Hall.GND",
+      "length_mm": 150.2,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire09",
+      "net": "+5V",
+      "from": "P5",
+      "to": "Boost.IN+",
+      "length_mm": 124.2,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire10",
+      "net": "GND",
+      "from": "G0",
+      "to": "Boost.IN-",
+      "length_mm": 137.8,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire11",
+      "net": "VM",
+      "from": "Boost.OUT+",
+      "to": "Driver.VM",
+      "length_mm": 106.3,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire12",
+      "net": "VM_RETURN",
+      "from": "Boost.OUT-",
+      "to": "Driver.GND",
+      "length_mm": 118.8,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire13",
+      "net": "PWM_A",
+      "from": "Nano.D5",
+      "to": "Driver.IN1",
+      "length_mm": 69.4,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire14",
+      "net": "PWM_B",
+      "from": "Nano.D6",
+      "to": "Driver.IN2",
+      "length_mm": 70.4,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire15",
+      "net": "HALL",
+      "from": "Hall.S",
+      "to": "Nano.D2",
+      "length_mm": 28.7,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire16",
+      "net": "MOTOR_A",
+      "from": "Driver.OUT1",
+      "to": "Motor.A",
+      "length_mm": 98.6,
+      "solid_intersections": [],
+      "access_intersections": []
+    },
+    {
+      "name": "HarnessWire17",
+      "net": "MOTOR_B",
+      "from": "Driver.OUT2",
+      "to": "Motor.B",
+      "length_mm": 103.9,
+      "solid_intersections": [],
+      "access_intersections": []
+    }
+  ],
+  "wire_crossings": [
+    {
+      "wires": [
+        "HarnessWire01",
+        "HarnessWire03"
+      ],
+      "overlap_mm3": 1.432
+    },
+    {
+      "wires": [
+        "HarnessWire03",
+        "HarnessWire05"
+      ],
+      "overlap_mm3": 0.469
+    },
+    {
+      "wires": [
+        "HarnessWire03",
+        "HarnessWire07"
+      ],
+      "overlap_mm3": 0.437
+    },
+    {
+      "wires": [
+        "HarnessWire03",
+        "HarnessWire08"
+      ],
+      "overlap_mm3": 0.078
+    },
+    {
+      "wires": [
+        "HarnessWire03",
+        "HarnessWire09"
+      ],
+      "overlap_mm3": 0.902
+    },
+    {
+      "wires": [
+        "HarnessWire05",
+        "HarnessWire08"
+      ],
+      "overlap_mm3": 0.295
+    },
+    {
+      "wires": [
+        "HarnessWire05",
+        "HarnessWire10"
+      ],
+      "overlap_mm3": 1.305
+    },
+    {
+      "wires": [
+        "HarnessWire07",
+        "HarnessWire10"
+      ],
+      "overlap_mm3": 0.117
+    },
+    {
+      "wires": [
+        "HarnessWire08",
+        "HarnessWire13"
+      ],
+      "overlap_mm3": 0.29
+    },
+    {
+      "wires": [
+        "HarnessWire10",
+        "HarnessWire11"
+      ],
+      "overlap_mm3": 0.027
+    },
+    {
+      "wires": [
+        "HarnessWire11",
+        "HarnessWire12"
+      ],
+      "overlap_mm3": 2.247
+    }
+  ],
+  "scope": "Nominal static solids and selected tool/plug access envelopes. Shared-endpoint wire intersections are excluded. Bend radius, flex, actual terminals, rotating dynamics and slack require physical review."
+}
