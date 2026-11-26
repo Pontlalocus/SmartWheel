@@ -1,2 +1,19 @@
-# SmartWheel
-this is a smart wheel for a robot that can be 4WD the wheel includes his Adruino micro, UART communication, Boost converter, Motor and Motor Driver and magnetic sensor for turns conuting
+# Smart Wheel V3.0
+
+Smart Wheel V3.0 is a modular, low-cost, 3D-printable drive wheel for a four-wheel-drive STEM robot intended to run on grass. This repository is independent of David's cardboard rover.
+
+Open [SmartWheelV3.FCStd](cad/SmartWheelV3.FCStd) in FreeCAD for mechanical review. The native document contains named, editable solid features grouped by subsystem. Edit [assembly.json](config/assembly.json) and rerun the macro to regenerate the assembly from its centralized dimensions.
+
+In FreeCAD, choose **Macro → Macros**, select [BuildSmartWheel.FCMacro](cad/BuildSmartWheel.FCMacro), and execute it. Close any open copy of the assembly first. The macro writes the FCStd and a geometry report next to itself. The X axis is the drive axis, with the inboard wheel face at X = 0. Set the wheel width in the JSON to change the rim's outboard extent.
+
+- [Dimension register](docs/dimensions.md)
+- [Engineering decisions and review items](docs/engineering.md)
+- [Generated geometry report](cad/geometry-report.txt)
+
+The [v0.1 prototype print package](release/v0.1/README.md) contains the oriented STL files, exploded and printed-parts views, and the Novi Library compatibility check. Physical fit and load testing remain pending.
+
+## Rotation simulation
+
+Run [SimulateRotation.FCMacro](cad/SimulateRotation.FCMacro) in FreeCAD to animate the wheel, driveline and magnet about the X axis. It creates a separate, unsaved simulation document and starts playback at 100 RPM. Use the speed control for slow motion, **Pause** to inspect the pose, or **Reset** to return to 0 degrees. Closing the controls stops playback.
+
+This kinematic preview prescribes rotation speed and holds the carrier, motor housing and electronics fixed. Torque, acceleration under load, bearing friction, tire contact and grass traction are outside the model.

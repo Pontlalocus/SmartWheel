@@ -1,0 +1,125 @@
+{
+  "slicer": "PrusaSlicer 2.9.5",
+  "profile": "Generic FFF screening profile",
+  "bed_mm": [
+    254,
+    254,
+    254
+  ],
+  "nozzle_mm": 0.4,
+  "layer_mm": 0.2,
+  "perimeters": 4,
+  "infill_percent": 20,
+  "parts": [
+    {
+      "file": "models/carrier.stl",
+      "sha256": "91d879602b0c481668f218cbe5ee5288d389e63d28b1b19092cf90cbfbc29cbc",
+      "material_profile": "PLA",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "4h 22m 7s",
+      "estimated_filament_g": 48.38,
+      "warnings": []
+    },
+    {
+      "file": "models/carrier.stl",
+      "sha256": "91d879602b0c481668f218cbe5ee5288d389e63d28b1b19092cf90cbfbc29cbc",
+      "material_profile": "PETG",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "4h 33m 50s",
+      "estimated_filament_g": 49.55,
+      "warnings": []
+    },
+    {
+      "file": "models/wheel-core.stl",
+      "sha256": "9b218985e43caf4299e2938773159cb8ffa46d643c11ba84dfed5284e366cae0",
+      "material_profile": "PLA",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "6h 26m 59s",
+      "estimated_filament_g": 81.44,
+      "warnings": []
+    },
+    {
+      "file": "models/wheel-core.stl",
+      "sha256": "9b218985e43caf4299e2938773159cb8ffa46d643c11ba84dfed5284e366cae0",
+      "material_profile": "PETG",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "7h 14m 51s",
+      "estimated_filament_g": 83.41,
+      "warnings": []
+    },
+    {
+      "file": "models/hub-magnet-arm.stl",
+      "sha256": "0d075fbd1a69e2fde8231a27c10f51fc49c4735f35a0089f8a899e01dc32cc02",
+      "material_profile": "PLA",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "45m 52s",
+      "estimated_filament_g": 8.11,
+      "warnings": []
+    },
+    {
+      "file": "models/hub-magnet-arm.stl",
+      "sha256": "0d075fbd1a69e2fde8231a27c10f51fc49c4735f35a0089f8a899e01dc32cc02",
+      "material_profile": "PETG",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "48m 9s",
+      "estimated_filament_g": 8.31,
+      "warnings": []
+    },
+    {
+      "file": "models/motor-snap-cap.stl",
+      "sha256": "bba903a8865590103098a1e04681b86f5b8199f63ae9ef87f02fe9f1bbd5df5c",
+      "material_profile": "PLA",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "11m 47s",
+      "estimated_filament_g": 1.61,
+      "warnings": []
+    },
+    {
+      "file": "models/motor-snap-cap.stl",
+      "sha256": "bba903a8865590103098a1e04681b86f5b8199f63ae9ef87f02fe9f1bbd5df5c",
+      "material_profile": "PETG",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "12m 22s",
+      "estimated_filament_g": 1.65,
+      "warnings": []
+    },
+    {
+      "file": "models/tpu-v-tread.stl",
+      "sha256": "47a18ef1ce7b50c17d6d35bfca0fb2adc0d0a9109ef69fe5f1d5d668a464fb4e",
+      "material_profile": "TPU",
+      "supports_enabled": true,
+      "support_toolpaths_present": true,
+      "estimated_print_time": "32m 24s",
+      "estimated_filament_g": 3.08,
+      "warnings": []
+    },
+    {
+      "file": "models/optional-compliant-motor-pad.stl",
+      "sha256": "433f076be3e1da551ae13be542fb92557fce6a21c109954f010fb02e6bc06b86",
+      "material_profile": "TPU",
+      "supports_enabled": false,
+      "support_toolpaths_present": false,
+      "estimated_print_time": "1m 21s",
+      "estimated_filament_g": 0.12,
+      "warnings": []
+    },
+    {
+      "file": "models/optional-chassis-backing-plate.stl",
+      "sha256": "1d1e2b4ada76b0c1ca1620335401becec90afbd33ef54d4e2cc6fa1d0de62793",
+      "material_profile": "PLA",
+      "supports_enabled": false,
+      "support_toolpaths_present": false,
+      "estimated_print_time": "27m 50s",
+      "estimated_filament_g": 4.07,
+      "warnings": []
+    }
+  ]
+}
