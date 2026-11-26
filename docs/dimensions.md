@@ -73,11 +73,12 @@ The two snap-ring envelopes have a 10.4 mm bore and 0.8 mm thickness. The rear g
 | --- | --- |
 | PETG saddle | Extends 22 behind the gearbox face. Floor thickness 3, rail clearance 0.20 per side against the assumed 12 mm motor width. |
 | Cap and pad | Cap 8 wide axially and 2.5 thick across the top. Installed pad 1 thick, measured between the cap and the assumed 10 mm-high motor. |
-| Clamp hardware | Two M3 screws on 19 mm transverse centers, with 4.6 OD × 5 insert envelopes. |
+| Integral snap arms | Two PETG cantilevers, 8 wide × 1.4 thick, with 0.8 root fillets and 1.8 entry ramps. |
+| Snap fit | 0.60 nominal hook engagement, 0.20 transverse gap and 0.20 vertical overtravel. Pad gap 1.0 at the press stop and 1.2 at the latched height. |
 | Axial location | 1 thick front shoulder with 9 opening. Two rear corner tabs have 0.30 clearance to the motor end face. |
 | Service | 9 rearward motor travel, including 1 margin beyond nominal shaft disengagement. |
 
-The motor envelope, pad compression, fastener lengths and clearances to terminals and wires need to be checked against the physical motor.
+The motor envelope, pad compression, as-printed latch fit and clearances to terminals and wires need to be checked against the physical motor.
 
 ## Chassis interface
 

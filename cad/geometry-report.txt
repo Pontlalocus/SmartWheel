@@ -12,10 +12,6 @@ PASS  Collar1 is one valid solid
 PASS  Collar2 is one valid solid
 PASS  AxialShim1 is one valid solid
 PASS  AxialShim2 is one valid solid
-PASS  MotorClampInsert1 is one valid solid
-PASS  MotorClampScrew1 is one valid solid
-PASS  MotorClampInsert2 is one valid solid
-PASS  MotorClampScrew2 is one valid solid
 PASS  MotorClampCap is one valid solid
 PASS  MotorClampPad is one valid solid
 PASS  ChassisInsert1 is one valid solid
@@ -53,6 +49,12 @@ PASS  Retainer-to-collar radial clearance: 0.20 mm
 PASS  Motor-side coupling screw tool path at X = -49.00 mm
 PASS  Output-side coupling screw tool path at X = -41.00 mm
 PASS  Rear collar screw tool path at X = -35.40 mm
+PASS  Motor snap hook engagement: 0.60 mm per side
+PASS  Motor snap beam strain estimate at 1.00 mm deflection: 1.94%
+PASS  Motor snap outward flex clearance (left)
+PASS  Motor snap outward flex clearance (right)
+PASS  Motor snap cap seats at its latched height without overlap
+PASS  Both motor snap hooks block straight pull-off
 PASS  Motor withdrawal clearance over 9.00 mm
 PASS  Chassis bolt 1 driver path from inside body
 PASS  Chassis bolt 2 driver path from inside body

@@ -67,6 +67,7 @@ insert_radius = hardware["insert_diameter"] / 2
 insert_length = hardware["insert_length"]
 brass = (0.82, 0.64, 0.25)
 hub_fasteners = config["hub_fasteners"]
+head_height = hub_fasteners["head_height"]
 magnet = config["magnet"]
 
 face = motor["face_x"]
@@ -167,43 +168,47 @@ motor_top = motor_height / 2
 saddle_x = face - mount["saddle_length"]
 saddle_floor_z = -motor_top - mount["saddle_floor"]
 rail_inner_y = motor_half_width + mount["side_clearance"]
-bolt_y = mount["bolt_offset_y"]
-boss_width = mount["boss_width"]
-base_half_width = bolt_y + boss_width / 2
+rail_outer_y = rail_inner_y + mount["wall"]
 clamp_width = mount["clamp_width"]
-clamp_center = face - mount["clamp_offset_x"]
-clamp_x = clamp_center - clamp_width / 2
-boss_top = mount["boss_top_z"]
-insert_bottom = boss_top - insert_length
+clamp_x = face - mount["clamp_offset_x"] - clamp_width / 2
 cap_underside = motor_top + mount["pad_installed_thickness"]
 cap_top = cap_underside + mount["cap_thickness"]
 rear_stop_front = motor_rear - mount["rear_stop_clearance"]
 rear_stop_x = rear_stop_front - mount["rear_stop_thickness"]
+snap = mount["snap"]
+catch_outer_y = snap["catch_outer_y"]
+arm_inner_y = catch_outer_y + snap["side_gap"]
+arm_outer_y = arm_inner_y + snap["arm_thickness"]
+catch_bottom = snap["catch_bottom_z"]
+hook_top = catch_bottom - snap["latch_overtravel"]
+hook_bottom = hook_top - snap["ramp_height"]
+hook_inner_y = arm_inner_y - snap["hook_projection"]
 
-saddle = box((saddle_x, -base_half_width, saddle_floor_z),
-             (mount["saddle_length"], 2 * base_half_width, mount["saddle_floor"]))
+saddle = box((saddle_x, -rail_outer_y, saddle_floor_z),
+             (mount["saddle_length"], 2 * rail_outer_y, mount["saddle_floor"]))
 housing = housing.fuse(saddle)
 housing = housing.fuse(ring(mount["front_stop_bore"] / 2, carrier["service_bore_radius"],
                             face, mount["front_stop_thickness"]))
-cap = box((clamp_x, -base_half_width, cap_underside),
-          (clamp_width, 2 * base_half_width, mount["cap_thickness"]))
+cap = box((clamp_x, -arm_outer_y, cap_underside),
+          (clamp_width, 2 * arm_outer_y, mount["cap_thickness"]))
 vertical = App.Vector(0, 0, 1)
-for index, side in enumerate((-1, 1), 1):
-    rail_y = rail_inner_y if side > 0 else -rail_inner_y - mount["wall"]
+for side in (-1, 1):
+    rail_y = rail_inner_y if side > 0 else -rail_outer_y
     rail = box((saddle_x, rail_y, -motor_top),
-               (mount["saddle_length"], mount["wall"], boss_top + motor_top))
-    boss_y = side * bolt_y - boss_width / 2
-    boss = box((clamp_x, boss_y, -motor_top),
-               (clamp_width, boss_width, boss_top + motor_top))
-    pocket = Part.makeCylinder(insert_radius, insert_length,
-                               App.Vector(clamp_center, side * bolt_y, insert_bottom), vertical)
-    thread = Part.makeCylinder(screw_radius, insert_length,
-                               App.Vector(clamp_center, side * bolt_y, insert_bottom), vertical)
-    housing = housing.fuse(rail).fuse(boss).cut(pocket)
-    add(stationary, f"MotorClampInsert{index}", f"M3 motor clamp insert {index} (envelope)",
-        pocket.cut(thread), brass)
+               (mount["saddle_length"], mount["wall"], mount["rail_top_z"] + motor_top))
+    catch_inner_y = rail_outer_y - snap["catch_inner_overlap"]
+    catch_y = catch_inner_y if side > 0 else -catch_outer_y
+    catch = box((clamp_x, catch_y, catch_bottom),
+                (clamp_width, catch_outer_y - catch_inner_y, mount["rail_top_z"] - catch_bottom))
+    seat = box((clamp_x, rail_y, mount["rail_top_z"]),
+               (clamp_width, mount["wall"], cap_underside - mount["rail_top_z"]))
+    housing = housing.fuse(rail).fuse(catch).fuse(seat)
 
-    leg = box((clamp_x, boss_y, boss_top), (clamp_width, boss_width, cap_underside - boss_top))
+    profile = [(arm_inner_y, hook_bottom), (arm_outer_y, hook_bottom),
+               (arm_outer_y, cap_top), (arm_inner_y, cap_top),
+               (arm_inner_y, hook_top), (hook_inner_y, hook_top)]
+    vertices = [App.Vector(clamp_x, side * y, z) for y, z in profile]
+    arm = Part.Face(Part.makePolygon(vertices + [vertices[0]])).extrude(axis * clamp_width)
     ear_y = motor_half_width - mount["rear_stop_inset"] if side > 0 else -rail_inner_y
     ear_width = mount["rear_stop_inset"] + mount["side_clearance"]
     stop_arm = box((rear_stop_x, ear_y, cap_underside),
@@ -211,19 +216,18 @@ for index, side in enumerate((-1, 1), 1):
     stop_tip = box((rear_stop_x, ear_y, motor_top - mount["rear_stop_inset"]),
                    (mount["rear_stop_thickness"], ear_width,
                     cap_underside - motor_top + mount["rear_stop_inset"]))
-    head_height = hub_fasteners["head_height"]
-    fastener_origin = App.Vector(clamp_center, side * bolt_y, insert_bottom)
-    cap_hole = Part.makeCylinder(hub_fasteners["wheel_clearance_diameter"] / 2,
-                                 cap_top - boss_top,
-                                 App.Vector(clamp_center, side * bolt_y, boss_top), vertical)
-    cap = cap.fuse(leg).fuse(stop_arm).fuse(stop_tip).cut(cap_hole)
-    shank = Part.makeCylinder(screw_radius, cap_top - insert_bottom, fastener_origin, vertical)
-    head = Part.makeCylinder(hub_fasteners["head_diameter"] / 2, head_height,
-                             App.Vector(clamp_center, side * bolt_y, cap_top), vertical)
-    add(stationary, f"MotorClampScrew{index}", f"M3 motor clamp screw {index} (envelope)",
-        shank.fuse(head).removeSplitter(), steel)
+    cap = cap.fuse(arm).fuse(stop_arm).fuse(stop_tip)
 
-add(stationary, "MotorClampCap", "Removable PETG motor clamp and rear stops",
+cap = cap.removeSplitter()
+root_edges = [edge for edge in cap.Edges
+              if abs(abs(edge.CenterOfMass.y) - arm_inner_y) < 1e-6
+              and abs(edge.CenterOfMass.z - cap_underside) < 1e-6
+              and abs(edge.Length - clamp_width) < 1e-6]
+if len(root_edges) != 2:
+    raise ValueError("Expected an inside root edge for each snap arm.")
+cap = cap.makeFillet(snap["root_radius"], root_edges)
+
+add(stationary, "MotorClampCap", "Removable PETG snap cap and rear stops",
     cap.removeSplitter(), (0.15, 0.53, 0.65))
 add(stationary, "MotorClampPad", "Compliant motor clamp pad (installed envelope)",
     box((clamp_x, -motor_half_width, motor_top),
@@ -314,7 +318,6 @@ flange_thickness = hub_fasteners["flange_thickness"]
 hub = hub.fuse(ring(shaft_radius, flange_radius, web, flange_thickness))
 bolt_radius = hub_fasteners["bolt_radius"]
 head_radius = hub_fasteners["head_diameter"] / 2
-head_height = hub_fasteners["head_height"]
 for index, spoke_index in enumerate(hub_fasteners["bolt_spokes"], 1):
     angle = math.tau * spoke_index / wheel["spoke_count"]
     y, z = bolt_radius * math.cos(angle), bolt_radius * math.sin(angle)
@@ -400,13 +403,36 @@ for label, x, contact_z, _ in service_targets:
     check(f"{label} tool path at X = {x:.2f} mm" + (f": {', '.join(hits)}" if hits else ""),
           not hits)
 
+hook_overlap = catch_outer_y - hook_inner_y
+check(f"Motor snap hook engagement: {hook_overlap:.2f} mm per side", hook_overlap > 0)
+effective_length = cap_underside - hook_top - snap["root_radius"]
+deflection = hook_overlap + snap["release_margin"] + snap["fit_allowance"]
+strain_percent = 100 * 1.5 * snap["arm_thickness"] * deflection / effective_length ** 2
+check(f"Motor snap beam strain estimate at {deflection:.2f} mm deflection: {strain_percent:.2f}%",
+      strain_percent <= snap["strain_screen_percent"])
+for side in (-1, 1):
+    y = arm_outer_y if side > 0 else -arm_outer_y - deflection
+    flex_space = box((clamp_x, y, hook_bottom),
+                     (clamp_width, deflection, cap_underside - hook_bottom))
+    hits = [name for name, obj in objects.items()
+            if name != "MotorClampCap" and flex_space.common(obj.Shape).Volume > tolerance]
+    check(f"Motor snap outward flex clearance ({'right' if side > 0 else 'left'})"
+          + (f": {', '.join(hits)}" if hits else ""), not hits)
+
+settled_cap = cap.copy()
+settled_cap.translate(vertical * snap["latch_overtravel"])
+check("Motor snap cap seats at its latched height without overlap",
+      settled_cap.common(objects["Carrier"].Shape).Volume <= tolerance)
+settled_cap.translate(vertical * snap["latch_overtravel"])
+check("Both motor snap hooks block straight pull-off",
+      len(settled_cap.common(objects["Carrier"].Shape).Solids) == 2)
+
 # Withdraw the motor after lifting off the clamp and releasing the coupling screw.
 withdrawal = face + motor["shaft_length"] - coupling_x + mount["withdrawal_margin"]
 body_sweep = box((motor_rear - withdrawal, -motor_half_width, -motor_top),
                  (motor_length + withdrawal, motor_width, motor_height))
 stub_sweep = cylinder(motor_radius, face - withdrawal, motor["shaft_length"] + withdrawal)
-removed_for_service = {"MotorHousing", "MotorStub", "MotorClampCap", "MotorClampPad",
-                       "MotorClampScrew1", "MotorClampScrew2"}
+removed_for_service = {"MotorHousing", "MotorStub", "MotorClampCap", "MotorClampPad"}
 withdrawal_hits = [name for name, obj in objects.items() if name not in removed_for_service
                    and any(sweep.common(obj.Shape).Volume > tolerance
                            for sweep in (body_sweep, stub_sweep))]

@@ -14,7 +14,7 @@ Windows FreeCAD 1.1.4, revision 4fd3bf320, was detected and its version confirme
 - The wheel, hub, independent shaft, coupling, magnet and two shaft collars turn together. The integral motor output stub turns inside the fixed motor housing. Bearing envelopes represent the fixed outer mounting surfaces and leave the internal race motion implicit.
 - The wheel width parameter extends the rim outboard from the web at X = 0. The inboard stack and Hall sensor remain in place.
 - The single magnet is recessed into the rotating hub arm and crosses the stationary Hall package once per turn. The nominal package gap is 1 mm. Magnet polarity, sensor switching distance and alignment with the sensing element require a bench check.
-- The holeless motor uses a removable PETG clamp with M3 screws and brass heat-set inserts. M3 hardware is also modeled at the hub and planned for removable module attachments. Shelf features show placement only. Module attachment details, strain relief and optional TPU traction require mechanical review.
+- The holeless motor uses a removable PETG snap cap. M3 hardware secures the hub and chassis. Shelf features show placement only. Module attachment details, strain relief and optional TPU traction require mechanical review.
 - Before adding the hub flange, the three PETG features totaled approximately 75.3 cm³, or 96 g at an assumed density of 1.27 g/cm³. The 150 g assembled target remains unverified pending print settings and weighed hardware.
 - A positive-volume overlap check covers the displayed position. Continuous conservative swept envelopes check stationary interference with the wheel, hub arm, magnet boss, coupling and collars. The nominal drawing includes 2 mm coupling radial clearance and 2 mm between shaft ends. These checks use ideal envelopes and omit tolerance, cable routing and deformation.
 
@@ -74,11 +74,11 @@ Install and remove the rear bearing retainer from the motor side with the drivet
 
 ## Holeless N20 motor mount
 
-The PETG carrier extends under the motor as a saddle. Side rails react motor torque through the rectangular housing. A removable cap uses two M3 screws and heat-set inserts in the carrier. A compliant pad installed between the cap and motor takes up body variation. A front shoulder and two rear corner tabs on the cap limit axial movement, so motor retention does not rely on pad friction alone.
+The PETG carrier extends under the motor as a saddle. Side rails react motor torque through the rectangular housing. A removable cap uses two integral cantilever hooks that engage catches in the carrier. A compliant pad installed between the cap and motor takes up body variation. A front shoulder and two rear corner tabs on the cap limit axial movement, so motor retention does not rely on pad friction alone.
 
-This mount was chosen for a motor with no threaded holes. It avoids modifying the housing, provides a repeatable seat and can be serviced from above. The rear tabs leave the middle of the terminal end open. Verify the specific terminal and wire exit geometry, make sure the cap bears on the metal housing, and choose a pad whose free thickness gives light compression in the modeled gap. Bench-check clamp retention, screw and insert engagement, and PETG temperature during a loaded run.
+This mount was chosen for a motor with no threaded holes. It avoids modifying the housing, provides a repeatable seat and can be serviced from above. The rear tabs leave the middle of the terminal end open. Verify the specific terminal and wire exit geometry, make sure the cap bears on the metal housing, and choose a pad whose free thickness gives light compression in the modeled gap. Bench-check snap retention and PETG temperature during a loaded run.
 
-For service, disconnect the wires, loosen the motor-side coupling screw through its port, remove the two cap screws, and lift off the cap and pad. Pull the motor straight rearward until its shaft clears the coupling. Reserve at least 9 mm of rearward travel in the chassis, plus room for the wires and hands. The geometry check covers the nominal motor and shaft withdrawal envelope after the cap is removed and coupling released.
+For service, disconnect the wires, loosen the motor-side coupling screw through its port, flex both latch tips outward just enough to clear the catches, and lift off the cap and pad. Pull the motor straight rearward until its shaft clears the coupling. Reserve at least 9 mm of rearward travel in the chassis, plus room for the wires and hands. The geometry check covers the nominal motor and shaft withdrawal envelope after the cap is removed and coupling released.
 
 The wheel, hub, extended carrier and cap total 82.7 cm³ of modeled PETG. At 1.27 g/cm³, the solid PETG equivalent is approximately 105 g. The assembled mass target still requires measured parts and print settings.
 
@@ -90,4 +90,12 @@ The carrier extends downward into a flat, four-point mounting flange. Two ribs t
 
 Use the flange as the drilling template only after verifying the panel thickness, usable flat area, edge distances, internal access and wheel-to-body clearance at all four corners. Check that the body has a load path from the backing plate to its walls or frame and test the joint for tear-out and loosening under drive reversals and wheel impacts. A weak or damaged panel needs reinforcement tied into the frame before testing. Match screw length to the measured stack and leave bottoming clearance in the inserts. The transparent chassis panel is a fit reference, and the backing plate is on its inner face.
 
-FreeCAD checks all four drive-tool paths from inside the nominal panel stack and includes the panel and backing plate in the stationary interference checks. The wheel module now contains about 92.4 cm³ of modeled PETG (117 g at an assumed 1.27 g/cm³). This excludes the chassis backing and actual purchased hardware. Weigh the complete wheel module before accepting the 150 g target.
+FreeCAD checks all four drive-tool paths from inside the nominal panel stack and includes the panel and backing plate in the stationary interference checks. The wheel module now contains about 92.0 cm³ of modeled PETG (117 g at an assumed 1.27 g/cm³). This excludes the chassis backing and actual purchased hardware. Weigh the complete wheel module before accepting the 150 g target.
+
+## Printing and validating the snap cap
+
+The snap arms have 0.8 mm root fillets and ramped entry faces. The hooks engage by 0.6 mm per side. The cap can rebound 0.2 mm from the press stop to the latched height. Choose a compliant pad that remains lightly compressed across the nominal 1.0 to 1.2 mm gap.
+
+A rectangular cantilever estimate gives 1.94% strain for 1.00 mm deflection, including a 0.25 mm fit allowance and 0.15 mm release margin. The 2% threshold is a provisional geometry screen. Printed PETG strength, fatigue and creep require physical checks. [BASF Snap-Fit Design Manual](https://s3.amazonaws.com/gc-p/files/128687/Snap-Fit%20Design%20Manual.pdf)
+
+After mechanical approval, print the cap with CAD X perpendicular to the bed so the arm lengths lie within the layer plane. Check the slicer preview for continuous toolpaths and a solid section through each arm and fillet. Print a cap and matching catch sample with the intended PETG and settings. Repeat installation and release and inspect for cracking or permanent spread. Confirm both hooks stay engaged after a warm loaded run and repeated drive reversals.
