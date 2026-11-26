@@ -115,3 +115,15 @@ The selected [OCR breakaway header kit](https://www.amazon.com/dp/B01MQ48T2V) us
 The [uxcell 685ZZ / 685-2Z listing, B07FW26QBV](https://www.amazon.com/dp/B07FW26QBV) specifies a 5 mm bore, 11 mm OD and 5 mm width. This matches the nominal shaft and seat envelope. The 685-2RS remains the specified bearing for wet or dirty grass because rubber contact seals provide better contamination protection than double metal shields. [NSK bearing catalog, seal and shield comparison](https://www.nsk.com/content/dam/nsk/am/en_us/documents/bearings-americas/Rolling-Bearings-for-Industrial-Machinery.pdf)
 
 The uxcell part may be evaluated for dry prototype testing. Its race-face geometry, shield recess, tolerances and load rating remain unverified. Confirm that the 6.3 mm OD shims touch the inner races only, that the carrier shoulders and snap rings seat on the outer races without touching the shields, and that the shaft spins freely in the assembled carrier.
+
+## Nano and snap-mounted electronics
+
+| Item | Nominal CAD dimensions |
+| --- | --- |
+| Arduino Nano | 45 × 18 planning footprint from Arduino. The selected board version, installed header height and exact PCB edges remain open. |
+| Nano clearances | 6 solder-side clearance within the opening and 15 rearward USB plug access. |
+| Hall breakout | 18 × 8 × 1.6 provisional PCB envelope. Measure the actual board and sensing face. |
+| PCB snap geometry | Assumed 1.6 PCB thickness. 0.30 transverse gap per edge, 0.40 hook engagement and 0.20 vertical clearance. |
+| Printed corner radius | 0.50 on the exterior details identified in the geometry report. 0.80 at the motor cap snap roots. |
+
+[Arduino Nano hardware documentation](https://docs.arduino.cc/hardware/nano/)

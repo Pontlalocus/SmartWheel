@@ -38,9 +38,17 @@ PASS  Hub is one valid solid
 PASS  Magnet is one valid solid
 PASS  DRV8871 is one valid solid
 PASS  MT3608 is one valid solid
-PASS  Connector5Pin is one valid solid
+PASS  ArduinoNano is one valid solid
+PASS  HallBreakout is one valid solid
 PASS  HeaderAdapter is one valid solid
+PASS  Connector5Pin is one valid solid
 PASS  Hall is one valid solid
+PASS  Carrier includes 0.50 mm corner rounds
+PASS  Wheel includes 0.50 mm corner rounds
+PASS  Hub includes 0.50 mm corner rounds
+PASS  MotorClampCap includes 0.50 mm corner rounds
+PASS  MotorClampPad includes 0.50 mm corner rounds
+PASS  ChassisBacking includes 0.50 mm corner rounds
 PASS  No positive-volume intersections at assembly position
 PASS  Minimum driver radial clearance in service ports: 0.20 mm
 PASS  Minimum axial spacing between service port edges: 1.90 mm
@@ -62,9 +70,27 @@ PASS  Chassis bolt 2 driver path from inside body
 PASS  Chassis bolt 3 driver path from inside body
 PASS  Chassis bolt 4 driver path from inside body
 PASS  Header solder tails and wire exit clearance
+PASS  Arduino Nano solder-side clearance clearance
+PASS  Arduino Nano rear USB access clearance
 PASS  Header mating and unplugging clearance
 PASS  DRV8871 solder-side relief clearance
 PASS  MT3608 solder-side relief clearance
+PASS  PCB snap strain screen at 0.65 mm deflection: 1.72%
+PASS  DRV8871 snap release clearance (side A)
+PASS  DRV8871 snap release clearance (side B)
+PASS  MT3608 snap release clearance (side A)
+PASS  MT3608 snap release clearance (side B)
+PASS  ArduinoNano snap release clearance (side A)
+PASS  ArduinoNano snap release clearance (side B)
+PASS  HallBreakout snap release clearance (side A)
+PASS  HallBreakout snap release clearance (side B)
+PASS  HeaderAdapter snap release clearance (side A)
+PASS  HeaderAdapter snap release clearance (side B)
+PASS  DRV8871 captured by both snap hooks
+PASS  MT3608 captured by both snap hooks
+PASS  ArduinoNano captured by both snap hooks
+PASS  HallBreakout captured by both snap hooks
+PASS  HeaderAdapter captured by both snap hooks
 PASS  Full rotation clearance for Wheel rim
 PASS  Full rotation clearance for Wheel web
 PASS  Full rotation clearance for Hub and magnet arm

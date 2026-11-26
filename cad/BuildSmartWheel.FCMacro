@@ -50,6 +50,22 @@ def ring(inner, outer, x, length, y=0, z=0):
     return cylinder(outer, x, length, y, z).cut(cylinder(inner, x, length, y, z))
 
 
+corner_radius = config["printed_corner_radius"]
+
+
+def rounded_box(start, size, direction="Z"):
+    shape = box(start, size)
+    edges = [edge for edge in shape.Edges if getattr(edge.BoundBox, direction + "Length")
+             > edge.Length - 1e-6]
+    return shape.makeFillet(corner_radius, edges)
+
+
+def round_outer_circles(shape, radius):
+    edges = [edge for edge in shape.Edges if isinstance(edge.Curve, Part.Circle)
+             and abs(edge.Curve.Radius - radius) < 1e-6]
+    return shape.makeFillet(corner_radius, edges)
+
+
 stationary = group("Stationary", "Stationary structure")
 rotating = group("Rotating", "Rotating assembly")
 electronics = group("Electronics", "Stationary electronics")
@@ -101,7 +117,7 @@ bearing_rear, bearing_front = bearing["starts_x"]
 carrier_x = carrier["start_x"]
 carrier_end = carrier["end_x"]
 half = carrier["half_width"]
-housing = box((carrier_x, -half, -half), (carrier_end - carrier_x, 2 * half, 2 * half))
+housing = rounded_box((carrier_x, -half, -half), (carrier_end - carrier_x, 2 * half, 2 * half))
 housing = housing.cut(cylinder(carrier["service_bore_radius"], carrier_x, bearing_rear - carrier_x))
 housing = housing.cut(cylinder(carrier["shoulder_bore_radius"], bearing_rear,
                                carrier_end - bearing_rear))
@@ -140,10 +156,10 @@ for index, (x, width) in enumerate(((rear_shim_x, rear_shim_width),
         (0.64, 0.68, 0.44))
 for start, size in [
     ((-40, -29, -7), (27, 29 - half, 2)),
-    ((-40, half, -7), (34, 29 - half, 2)),
-    ((-9, half, -2), (2, 27 - half, 4)),
+    ((-42, half, -7), (36, 29 - half, 2)),
+    ((-10.6, half, -4), (2, 39 - half, 8)),
 ]:
-    housing = housing.fuse(box(start, size))
+    housing = housing.fuse(rounded_box(start, size))
 header = config["header"]
 header_x, header_y = header["center"]
 adapter_x, adapter_y, adapter_z = header["adapter_origin"]
@@ -155,7 +171,7 @@ header_solder_space = box((adapter_x, header_y - header["solder_window_width"] /
                           (adapter_length, header["solder_window_width"], solder_depth))
 board_solder_spaces = {name: box(window["origin"], window["size"])
                        for name, window in config["board_solder_windows"].items()}
-header_shelf = box(header["shelf_origin"], header["shelf_size"]).cut(header_solder_space)
+header_shelf = rounded_box(header["shelf_origin"], header["shelf_size"]).cut(header_solder_space)
 housing = housing.fuse(header_shelf)
 for space in board_solder_spaces.values():
     housing = housing.cut(space)
@@ -240,11 +256,16 @@ root_edges = [edge for edge in cap.Edges
 if len(root_edges) != 2:
     raise ValueError("Expected an inside root edge for each snap arm.")
 cap = cap.makeFillet(snap["root_radius"], root_edges)
+outer_cap_edges = [edge for edge in cap.Edges
+                   if abs(abs(edge.CenterOfMass.y) - arm_outer_y) < 1e-6
+                   and abs(edge.CenterOfMass.z - cap_top) < 1e-6
+                   and abs(edge.BoundBox.XLength - clamp_width) < 1e-6]
+cap = cap.makeFillet(corner_radius, outer_cap_edges)
 
 add(stationary, "MotorClampCap", "Removable PETG snap cap and rear stops",
     cap.removeSplitter(), (0.15, 0.53, 0.65))
 add(stationary, "MotorClampPad", "Compliant motor clamp pad (installed envelope)",
-    box((clamp_x, -motor_half_width, motor_top),
+    rounded_box((clamp_x, -motor_half_width, motor_top),
         (clamp_width, motor_width, mount["pad_installed_thickness"])), (0.24, 0.28, 0.25))
 mounting = config["chassis_mount"]
 flange_start, flange_end = mounting["flange_x"]
@@ -255,7 +276,7 @@ flange_top = interface_z + mounting["flange_thickness"]
 panel_bottom = interface_z - mounting["panel_thickness_assumed"]
 backing_bottom = panel_bottom - mounting["backing_thickness"]
 edge_margin = mounting["reference_edge_margin"]
-flange = box((flange_start, -flange_width / 2, interface_z),
+flange = rounded_box((flange_start, -flange_width / 2, interface_z),
              (flange_length, flange_width, mounting["flange_thickness"]))
 support_width = mounting["support_width"]
 for x in mounting["support_x"]:
@@ -265,7 +286,7 @@ for x in mounting["support_x"]:
 panel = box((flange_start - edge_margin, -flange_width / 2 - edge_margin, panel_bottom),
             (flange_length + 2 * edge_margin, flange_width + 2 * edge_margin,
              mounting["panel_thickness_assumed"]))
-backing = box((flange_start, -flange_width / 2, backing_bottom),
+backing = rounded_box((flange_start, -flange_width / 2, backing_bottom),
               (flange_length, flange_width, mounting["backing_thickness"]))
 bolt_axes = [(x, sign * mounting["bolt_offset_y"])
              for x in mounting["bolt_x"] for sign in (-1, 1)]
@@ -292,6 +313,100 @@ for index, (x, y) in enumerate(bolt_axes, 1):
         shank.fuse(head).removeSplitter(), steel)
 
 housing = housing.fuse(flange)
+snap_board = config["pcb_snaps"]
+pcb_thickness = snap_board["pcb_thickness"]
+board_specs = config["boards"]
+hall = config["hall"]
+nano = config["nano_mount"]
+nano_x, nano_y, nano_z = board_specs["ArduinoNano"]["origin"]
+nano_length, nano_width, nano_height = board_specs["ArduinoNano"]["size"]
+nano_bridge_top = nano["bridge_z"] + nano["bridge_thickness"]
+for x in nano["bridge_x"]:
+    bridge = rounded_box((x, nano["bridge_start_y"], nano["bridge_z"]),
+                         (nano["bridge_width"], nano_y + nano_width + 2 - nano["bridge_start_y"],
+                          nano["bridge_thickness"]))
+    housing = housing.fuse(bridge)
+for y in (nano_y - 1.7, nano_y + nano_width - 0.8):
+    rail = rounded_box((nano_x, y, nano_bridge_top), (nano_length, 2.5, nano_z - nano_bridge_top))
+    housing = housing.fuse(rail)
+
+identity = App.Rotation()
+flipped = App.Rotation(axis, 180)
+hall_orientation = App.Rotation(App.Vector(0, 1, 0), App.Vector(0, 0, 1), axis, "ZXY")
+mt_x, mt_y, mt_z = board_specs["MT3608"]["origin"]
+mt_length, mt_width, mt_height = board_specs["MT3608"]["size"]
+pcb_frames = {
+    "DRV8871": (App.Vector(*board_specs["DRV8871"]["origin"]), identity,
+                board_specs["DRV8871"]["size"][:2], board_specs["DRV8871"]["size"][2]),
+    "MT3608": (App.Vector(mt_x, mt_y + mt_width, mt_z + mt_height), flipped, (mt_length, mt_width),
+               mt_height),
+    "ArduinoNano": (App.Vector(nano_x, nano_y, nano_z), identity, (nano_length, nano_width), nano_height),
+    "HallBreakout": (App.Vector(*hall["breakout_origin"]), hall_orientation, hall["breakout_size"][:2],
+                     hall["breakout_size"][2]),
+    "HeaderAdapter": (App.Vector(*header["adapter_origin"]), identity, (adapter_length, adapter_width),
+                      adapter_thickness),
+}
+def mount_boards(carrier_shape):
+    pcb_shapes = {}
+    snap_flex = {}
+    for name, (base, orientation, (length, width), height) in pcb_frames.items():
+        placement = App.Placement(base, orientation)
+        substrate = box((0, 0, 0), (length, width, pcb_thickness))
+        if height > pcb_thickness:
+            components = box((0, 1, pcb_thickness), (length, width - 2, height - pcb_thickness))
+            substrate = substrate.fuse(components)
+        substrate.Placement = placement
+        pcb_shapes[name] = substrate.removeSplitter()
+        beam_length = snap_board["beam_length"]
+        root_length = snap_board["root_length"]
+        beam_start = (length - beam_length) / 2
+        gap = snap_board["side_gap"]
+        thickness = snap_board["beam_thickness"]
+        hook_top = pcb_thickness + snap_board["vertical_gap"]
+        arm_top = hook_top + snap_board["ramp_height"]
+        arm_bottom = snap_board["beam_separation"]
+        stop_gap = snap_board["end_clearance"]
+        stop_width = snap_board["end_stop_width"]
+        hook_projection = snap_board["hook_projection"]
+        for side in (-1, 1):
+            edge_y = 0 if side < 0 else width
+            arm_y = edge_y - gap - thickness if side < 0 else edge_y + gap
+            rail_y = edge_y - gap - thickness if side < 0 else edge_y - 0.8
+            rail = rounded_box((-stop_gap - 1.5, rail_y, -2),
+                               (length + 2 * (stop_gap + 1.5), gap + thickness + 0.8, 2))
+            root = box((beam_start - root_length, arm_y, -1),
+                               (root_length + 0.6, thickness, arm_top + 1))
+            beam = box((beam_start, arm_y, arm_bottom),
+                               (beam_length, thickness, arm_top - arm_bottom))
+            tip_x = beam_start + beam_length - 2
+            tip_inside = edge_y + side * gap
+            vertices = [App.Vector(tip_x, tip_inside, hook_top),
+                        App.Vector(tip_x, tip_inside - side * hook_projection, hook_top),
+                        App.Vector(tip_x, tip_inside, arm_top)]
+            hook = Part.Face(Part.makePolygon(vertices + [vertices[0]])).extrude(axis * 1.3)
+            # The flat hook face captures the board. The beam remains above the rail.
+            arm = root.fuse(beam).removeSplitter()
+            root_edges = [edge for edge in arm.Edges
+                          if abs(edge.CenterOfMass.x - beam_start - 0.6) < 1e-6
+                          and abs(edge.CenterOfMass.z - arm_bottom) < 1e-6
+                          and abs(edge.BoundBox.YLength - thickness) < 1e-6]
+            arm = arm.makeFillet(corner_radius, root_edges)
+            clip = rail.fuse(arm).fuse(hook)
+            for stop_x in (-stop_gap - 1.5, length + stop_gap):
+                stop_y = edge_y if side < 0 else edge_y - stop_width
+                stop = rounded_box((stop_x, stop_y, -1), (1.5, stop_width, pcb_thickness + 1))
+                clip = clip.fuse(stop)
+            clip.Placement = placement
+            carrier_shape = carrier_shape.fuse(clip)
+            delta = hook_projection - gap + snap_board["fit_allowance"]
+            flex_y = arm_y - delta if side < 0 else arm_y + thickness
+            flex = box((tip_x, flex_y, arm_bottom), (2, delta, arm_top - arm_bottom))
+            flex.Placement = placement
+            snap_flex[(name, side)] = flex
+    return carrier_shape, pcb_shapes, snap_flex
+
+
+housing, pcb_shapes, snap_flex = mount_boards(housing)
 chassis_reference = group("ChassisReference", "Chassis-side parts and assumed panel")
 panel_feature = add(chassis_reference, "ChassisPanelReference", "Assumed chassis panel thickness",
                     panel.removeSplitter(), (0.73, 0.54, 0.33))
@@ -307,10 +422,11 @@ rim_inner = radius - wheel["rim_wall"]
 hub_radius = wheel["hub_radius"]
 spoke_width = wheel["spoke_width"]
 web = wheel["web_thickness"]
-rim = ring(rim_inner, radius, 0, wheel["width"])
+rim = round_outer_circles(ring(rim_inner, radius, 0, wheel["width"]), radius)
 spoke_start = math.sqrt(hub_radius ** 2 - (spoke_width / 2) ** 2) - 1
 for index in range(wheel["spoke_count"]):
-    spoke = box((0, spoke_start, -spoke_width / 2), (web, rim_inner - spoke_start + 1, spoke_width))
+    spoke = rounded_box((0, spoke_start, -spoke_width / 2),
+                        (web, rim_inner - spoke_start + 1, spoke_width), "Y")
     spoke = spoke.cut(cylinder(hub_radius, 0, web))
     spoke.rotate(origin, axis, index * 360 / wheel["spoke_count"])
     rim = rim.fuse(spoke)
@@ -321,7 +437,7 @@ boss_radius = magnet["boss_radius"]
 magnet_x = magnet["x"]
 arm_length = offset + boss_radius - hub_radius + 1
 # Place the arm on the inboard side of the spoke plane.
-arm = box((-2, hub_radius - 1, -boss_radius / 2), (2, arm_length, boss_radius))
+arm = rounded_box((-2, hub_radius - 1, -boss_radius / 2), (2, arm_length, boss_radius), "Y")
 hub_pickup = ring(shaft_radius, hub_radius, -1, 1)
 boss = cylinder(boss_radius, magnet_x, -magnet_x, offset)
 magnet_radius = magnet["diameter"] / 2
@@ -329,7 +445,8 @@ boss = boss.cut(cylinder(magnet_radius, magnet_x, magnet["thickness"], offset))
 hub = hub.fuse(hub_pickup).fuse(arm).fuse(boss)
 flange_radius = hub_fasteners["flange_radius"]
 flange_thickness = hub_fasteners["flange_thickness"]
-hub = hub.fuse(ring(shaft_radius, flange_radius, web, flange_thickness))
+hub = hub.fuse(round_outer_circles(ring(shaft_radius, flange_radius, web, flange_thickness),
+                                   flange_radius))
 bolt_radius = hub_fasteners["bolt_radius"]
 head_radius = hub_fasteners["head_diameter"] / 2
 for index, spoke_index in enumerate(hub_fasteners["bolt_spokes"], 1):
@@ -363,20 +480,26 @@ add(rotating, "Hub", "PETG hub and magnet carrier", hub.removeSplitter(), (0.78,
 add(rotating, "Magnet", "5 x 2 mm neodymium magnet",
     cylinder(magnet_radius, magnet_x, magnet["thickness"], offset), (0.76, 0.20, 0.29))
 
-board_colors = {"DRV8871": (0.61, 0.19, 0.50), "MT3608": (0.23, 0.61, 0.29)}
-for name, board in config["boards"].items():
-    add(electronics, name, name + " envelope", box(board["origin"], board["size"]), board_colors[name])
+board_colors = {"DRV8871": (0.61, 0.19, 0.50), "MT3608": (0.23, 0.61, 0.29),
+                "ArduinoNano": (0.11, 0.45, 0.65), "HallBreakout": (0.26, 0.47, 0.29),
+                "HeaderAdapter": (0.24, 0.56, 0.37)}
+for name, shape in pcb_shapes.items():
+    add(electronics, name, name + " (snap-in PCB envelope)", shape, board_colors[name])
 header_length = header["positions"] * header["pitch"]
 header_shape = box((header_x - header_length / 2, header_y - header["body_width"] / 2, header_z),
                    (header_length, header["body_width"], header["installed_height"]))
 add(electronics, "Connector5Pin", "5-position 2.54 mm header (installed envelope)",
     header_shape, (0.23, 0.24, 0.27))
-add(electronics, "HeaderAdapter", "Provisional header breakout PCB",
-    box(header["adapter_origin"], header["adapter_size"]), (0.24, 0.56, 0.37))
-mating_space = box((adapter_x, adapter_y, header_z),
-                   (adapter_length, adapter_width, header["mating_access_height"]))
+mating_space = box((adapter_x, header_y - header["solder_window_width"] / 2, header_z),
+                   (adapter_length, header["solder_window_width"], header["mating_access_height"]))
+nano_solder = box((nano_x, nano_y + 1, nano_z - nano["solder_depth"]),
+                  (nano_length, nano_width - 2, nano["solder_depth"]))
+nano_usb = box((nano_x - nano["usb_access"], nano_y + 4, nano_z),
+               (nano["usb_access"], nano_width - 8, nano_height))
 clearance_spaces = [
     ("HeaderSolderAndWires", "Header solder tails and wire exit", header_solder_space, set()),
+    ("NanoSolderSpace", "Arduino Nano solder-side clearance", nano_solder, set()),
+    ("NanoUsbAccess", "Arduino Nano rear USB access", nano_usb, set()),
     ("HeaderPlugAccess", "Header mating and unplugging", mating_space, {"Connector5Pin"}),
 ]
 clearance_spaces.extend((name + "SolderWindow", name + " solder-side relief", space, set())
@@ -409,6 +532,12 @@ checks.append(f"GUI macro execution: {bool(App.GuiUp)}")
 tolerance = 1e-4
 for name, obj in objects.items():
     check(f"{name} is one valid solid", obj.Shape.isValid() and len(obj.Shape.Solids) == 1)
+
+for name in ("Carrier", "Wheel", "Hub", "MotorClampCap", "MotorClampPad", "ChassisBacking"):
+    surfaces = [face.Surface for face in objects[name].Shape.Faces]
+    has_round = any(abs(getattr(surface, "MinorRadius", getattr(surface, "Radius", 0))
+                        - corner_radius) < tolerance for surface in surfaces)
+    check(f"{name} includes {corner_radius:.2f} mm corner rounds", has_round)
 
 for (name_a, obj_a), (name_b, obj_b) in combinations(objects.items(), 2):
     volume = obj_a.Shape.common(obj_b.Shape).Volume
@@ -487,6 +616,22 @@ for _, label, space, allowed in clearance_spaces:
     hits = [obj.Name for obj in objects.values()
             if obj.Name not in allowed and space.common(obj.Shape).Volume > tolerance]
     check(f"{label} clearance" + (f": {', '.join(hits)}" if hits else ""), not hits)
+
+board_deflection = snap_board["hook_projection"] - snap_board["side_gap"] + snap_board["fit_allowance"]
+board_beam_length = snap_board["beam_length"] - 2 - 0.6 - corner_radius
+board_strain = 150 * snap_board["beam_thickness"] * board_deflection / board_beam_length ** 2
+check(f"PCB snap strain screen at {board_deflection:.2f} mm deflection: {board_strain:.2f}%",
+      board_strain <= snap_board["strain_screen_percent"])
+for (name, side), flex in snap_flex.items():
+    hits = [obj.Name for obj in objects.values()
+            if flex.common(obj.Shape).Volume > tolerance]
+    check(f"{name} snap release clearance ({'side A' if side < 0 else 'side B'})"
+          + (f": {', '.join(hits)}" if hits else ""), not hits)
+for name, (_, direction, _, _) in pcb_frames.items():
+    board_lift = pcb_shapes[name].copy()
+    board_lift.translate(direction.multVec(App.Vector(0, 0, 2 * snap_board["vertical_gap"])))
+    interference = board_lift.common(objects["Carrier"].Shape)
+    check(f"{name} captured by both snap hooks", len(interference.Solids) == 2)
 
 # Conservative continuous rotor envelopes, including eccentric arm and boss.
 sweeps = {
