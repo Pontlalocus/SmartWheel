@@ -89,3 +89,13 @@ The motor envelope, pad compression, as-printed latch fit and clearances to term
 | Chassis panel | Local 58 × 54 reference coupon, assumed 3 thick. Actual body dimensions and construction pending. |
 | Interior backing plate | 48 × 44 × 2 envelope, provisional |
 | Screw stack | 10 mm nominal under-head envelope across the 2 mm backing plate, 3 mm assumed panel and 5 mm insert envelope. Confirm length against the physical stack and insert pocket. |
+
+## Selected electronics for mounting review
+
+| Item | Selected listing | Mounting evidence |
+| --- | --- | --- |
+| DRV8871 driver | [Amazon B0G4C4KKTB](https://www.amazon.com/dp/B0G4C4KKTB) | Hole diameter, spacing and head clearance remain unverified. M2 × 5 is a provisional candidate with a 1.6 mm PCB and direct seating against the boss. |
+| MT3608 boost board | [AITRIP USB-C, B0C6KHYJJN](https://www.amazon.com/dp/B0C6KHYJJN) | PCB mounting holes are unverified. A printed edge cradle is the provisional option if the board has no dedicated mounting holes. Measure the PCB and reserve access to the USB-C port and trimmer. |
+| A3144 Hall assembly | [HiLetgo 3144E breakout, B01NBE2XIR](https://www.amazon.com/dp/B01NBE2XIR) | The selected part is a breakout board. The CAD currently shows a sensor package envelope. Measure the PCB, mounting hole and the sensing face location before setting the carrier mount and magnet gap. |
+
+The five-pin connector style and snap-off brass insert thread, body diameter and length remain open.
