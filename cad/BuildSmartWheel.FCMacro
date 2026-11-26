@@ -444,16 +444,43 @@ add(stationary, "Carrier", "PETG bearing carrier and electronics shelves",
 radius = wheel["diameter"] / 2
 rim_inner = radius - wheel["rim_wall"]
 hub_radius = wheel["hub_radius"]
-spoke_width = wheel["spoke_width"]
 web = wheel["web_thickness"]
+spokes = config["wheel_spokes"]
+spoke_depth = spokes["axial_depth"]
+mounting_radius = spokes["mounting_ring_radius"]
 rim = round_outer_circles(ring(rim_inner, radius, 0, wheel["width"]), radius)
-spoke_start = math.sqrt(hub_radius ** 2 - (spoke_width / 2) ** 2) - 1
+rim = rim.fuse(ring(hub_radius, mounting_radius, 0, web))
+stations = list(zip(spokes["radial_stations"], spokes["curve_offsets"], spokes["widths"]))
+left = [App.Vector(0, r, center - width / 2) for r, center, width in stations]
+right = [App.Vector(0, r, center + width / 2) for r, center, width in reversed(stations)]
+spoke_edges = []
+for side, next_side in ((left, right), (right, left)):
+    curve = Part.BezierCurve()
+    curve.setPoles(side)
+    spoke_edges.extend((curve.toShape(), Part.LineSegment(side[-1], next_side[0]).toShape()))
+spoke = Part.Face(Part.Wire(spoke_edges)).extrude(axis * spoke_depth)
+spoke = spoke.common(cylinder(rim_inner + spokes["inside_rim_overlap"], 0, spoke_depth))
+# The flange seats on the original plane. Spoke depth increases outside its footprint.
+transition = Part.makeCone(mounting_radius, spokes["axial_transition_radius"],
+                           spoke_depth - web, App.Vector(web, 0, 0), axis)
+spoke = spoke.cut(transition)
+core_spoke = spoke.common(cylinder(radius, 0, web))
+core_spokes = []
+swept_spokes = []
 for index in range(wheel["spoke_count"]):
-    spoke = rounded_box((0, spoke_start, -spoke_width / 2),
-                        (web, rim_inner - spoke_start + 1, spoke_width), "Y")
-    spoke = spoke.cut(cylinder(hub_radius, 0, web))
-    spoke.rotate(origin, axis, index * 360 / wheel["spoke_count"])
-    rim = rim.fuse(spoke)
+    angle = index * 360 / wheel["spoke_count"]
+    core_copy = core_spoke.copy()
+    core_copy.rotate(origin, axis, angle)
+    core_spokes.append(core_copy)
+    arm_copy = spoke.copy()
+    arm_copy.rotate(origin, axis, angle)
+    swept_spokes.append(arm_copy)
+rim = rim.fuse(core_spokes).removeSplitter()
+junctions = [edge for edge in rim.Edges if abs(edge.BoundBox.XLength - web) < 1e-6
+             and min(abs(math.hypot(edge.CenterOfMass.y, edge.CenterOfMass.z) - r)
+                     for r in (mounting_radius, rim_inner)) < 1e-6]
+rim = rim.makeFillet(spokes["junction_radius"], junctions)
+rim = rim.fuse(swept_spokes).removeSplitter()
 
 tread = config["grass_tread"]
 tread_radius = radius + tread["height"]
@@ -555,7 +582,7 @@ set_screw = Part.makeCylinder(screw_radius, insert_outer_z - flat_z,
 hub = hub.cut(insert_access).cut(set_screw)
 add(rotating, "ShaftInsert", "M3 radial shaft insert (envelope)", radial_insert.cut(set_screw), brass)
 add(rotating, "ShaftSetScrew", "M3 shaft set screw against flat (envelope)", set_screw, steel)
-add(rotating, "Wheel", "PETG rim and spokes", rim.removeSplitter(), (0.19, 0.25, 0.40))
+add(rotating, "Wheel", "PETG rim and reinforced swept spokes", rim.removeSplitter(), (0.19, 0.25, 0.40))
 add(rotating, "Hub", "PETG hub and magnet carrier", hub.removeSplitter(), (0.78, 0.41, 0.16))
 add(rotating, "Magnet", "5 x 2 mm neodymium magnet",
     cylinder(magnet_radius, magnet_x, magnet["thickness"], offset), (0.76, 0.20, 0.29))
@@ -729,7 +756,7 @@ check("Both studs block nominal rigid outward withdrawal",
 sweeps = {
     "Grass tread envelope": ring(tip_y, tread_radius, tread_start, tread_width),
     "Wheel rim": ring(rim_inner, radius, 0, wheel["width"]),
-    "Wheel web": ring(hub_radius, radius, 0, web),
+    "Wheel spokes and mounting ring": ring(hub_radius, radius, 0, spoke_depth),
     "Hub and magnet arm": cylinder(offset + boss_radius + 1, -2, 2),
     "Magnet boss": ring(offset - boss_radius, offset + boss_radius, magnet_x, -2 - magnet_x),
     "Wheel screw heads": ring(bolt_radius - head_radius, bolt_radius + head_radius,

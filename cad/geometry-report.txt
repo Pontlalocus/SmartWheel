@@ -108,7 +108,7 @@ PASS  TPU snap stud shoulder engagement: 0.30 mm radial
 PASS  Both studs block nominal rigid outward withdrawal
 PASS  Full rotation clearance for Grass tread envelope
 PASS  Full rotation clearance for Wheel rim
-PASS  Full rotation clearance for Wheel web
+PASS  Full rotation clearance for Wheel spokes and mounting ring
 PASS  Full rotation clearance for Hub and magnet arm
 PASS  Full rotation clearance for Magnet boss
 PASS  Full rotation clearance for Wheel screw heads

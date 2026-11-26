@@ -143,3 +143,7 @@ The Nano support bridges now have a 3.7 mm base thickness and taper from a 7 mm 
 | Reinforcement | 7.80 mm diameter socket doublers, local nominal radial depth 3.5 mm. |
 
 Measure the printed socket and stud fit before printing twelve shoes per wheel.
+
+## Reinforced wheel core
+
+The continuous mounting ring is 39 mm OD with the existing 20 mm hub opening and 4 mm mounting-face thickness. The six curved spokes increase to 6 mm axial depth outside the flange. Spoke junction blends are nominally 1 mm. A CAD section at Y = 38 mm measures 9.91 mm across the swept spoke and 6 mm axially. These are nominal design dimensions and have not been verified on a printed part.
