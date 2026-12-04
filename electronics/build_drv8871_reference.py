@@ -16,6 +16,8 @@ def reference_geometry(measured, assumed):
     pcb = measured["pcb_thickness"]
     upper = measured["without_green_terminals_z"]
     solder = round(measured["with_green_terminal_solder_z"] - upper, 3)
+    header_height = measured["female_header_height_above_pcb"]
+    header_tails = round(measured["female_header_total_height"] - header_height - pcb, 3)
     return {
         "PCB": ("PCB | huella exterior provisional", (0, 0, 0), (x, y, pcb), "#327c71"),
         "GreenTerminal": ("Bornera verde | planta provisional",
@@ -26,7 +28,10 @@ def reference_geometry(measured, assumed):
                        (*assumed["green_solder_zone_xy"], solder), "#8998a6"),
         "FemaleHeader": ("Header hembra | posición y huella provisionales",
                          (*assumed["female_header_origin_xy"], pcb),
-                         (*assumed["female_header_xy"], measured["female_header_height"]), "#425373"),
+                         (*assumed["female_header_xy"], header_height), "#425373"),
+        "FemaleHeaderTails": ("Terminales del header bajo el PCB | volumen de referencia",
+                              (*assumed["female_header_origin_xy"], -header_tails),
+                              (*assumed["female_header_xy"], header_tails), "#8998a6"),
     }
 
 
@@ -44,7 +49,8 @@ def build_model(geometry, measured, hole_y_offsets):
         "with_green_terminal_solder_z": "HeightWithSolder",
         "without_green_terminals_z": "HeightWithoutGreenTerminals",
         "pcb_thickness": "PCBThickness",
-        "female_header_height": "FemaleHeaderHeight",
+        "female_header_total_height": "FemaleHeaderTotalHeight",
+        "female_header_height_above_pcb": "FemaleHeaderHeightAbovePCB",
         "mounting_hole_diameter": "MountingHoleDiameter",
         "mounting_hole_edge_gap": "MountingHoleEdgeGap",
     }.items():
@@ -65,8 +71,13 @@ def build_model(geometry, measured, hole_y_offsets):
     solid_objects["GreenTerminal"].setExpression("Placement.Base.z", "Dimensions.PCBThickness")
     solid_objects["SolderZone"].setExpression("Height", "Dimensions.HeightWithSolder - Dimensions.HeightWithoutGreenTerminals")
     solid_objects["SolderZone"].setExpression("Placement.Base.z", "-Height")
-    solid_objects["FemaleHeader"].setExpression("Height", "Dimensions.FemaleHeaderHeight")
+    solid_objects["FemaleHeader"].setExpression("Height", "Dimensions.FemaleHeaderHeightAbovePCB")
     solid_objects["FemaleHeader"].setExpression("Placement.Base.z", "Dimensions.PCBThickness")
+    tails = solid_objects["FemaleHeaderTails"]
+    for prop in ("Length", "Width", "Placement.Base.x", "Placement.Base.y"):
+        tails.setExpression(prop, f"FemaleHeader.{prop}")
+    tails.setExpression("Height", "Dimensions.FemaleHeaderTotalHeight - Dimensions.FemaleHeaderHeightAbovePCB - Dimensions.PCBThickness")
+    tails.setExpression("Placement.Base.z", "-Height")
     pcb = solid_objects["PCB"]
     pcb.Label = "PCB | placa bruta"
     for index, (edge, offset) in enumerate(zip(("inferior", "superior"), hole_y_offsets), start=1):
@@ -134,7 +145,10 @@ def draw(geometry, measured, hole_y_offsets):
     pcb = measured["pcb_thickness"]
     upper = measured["without_green_terminals_z"]
     total = measured["with_green_terminal_solder_z"]
-    header = measured["female_header_height"]
+    header = measured["female_header_height_above_pcb"]
+    header_total = measured["female_header_total_height"]
+    header_top = pcb + header
+    header_tip_z = geometry["FemaleHeaderTails"][1][2]
     low = upper - total
 
     for ax, title in ((top, "Vista superior · X/Y"), (side, "Vista lateral · X/Z")):
@@ -172,16 +186,19 @@ def draw(geometry, measured, hole_y_offsets):
     terminal_x = geometry["GreenTerminal"][1][0]
     header_right = geometry["FemaleHeader"][1][0] + geometry["FemaleHeader"][2][0]
     for level, start_x, end_x in ((low, -8, solder_x), (upper, -8, terminal_x), (pcb, x, x + 4.5),
-                                   (pcb + header, header_right, x + 4.5)):
+                                   (header_top, header_right, x + 8), (header_tip_z, header_right, x + 8)):
         side.hlines(level, start_x, end_x, colors=muted, linewidth=.55)
     dimension(side, (-7, low), (-7, upper), total, (-10, 0), True)
     dimension(side, (-3.4, 0), (-3.4, upper), upper, (-9, 0), True)
-    dimension(side, (x + 3.8, pcb), (x + 3.8, pcb + header), header, (10, 0), True)
+    dimension(side, (x + 3.8, pcb), (x + 3.8, header_top), header, (10, 0), True)
+    dimension(side, (x + 7.5, header_tip_z), (x + 7.5, header_top), header_total, (10, 0), True)
     side.annotate(f"{pcb:g} PCB", xy=(x, pcb / 2), xytext=(17.5, -5.2), ha="center", fontsize=9,
                   color=ink, arrowprops={"arrowstyle": "->", "color": ink, "linewidth": .7})
-    side.set(xlim=(-10, 32), ylim=(-7, 17))
+    side.set(xlim=(-10, x + 10.5), ylim=(-7, 17))
 
-    fig.text(.065, .135, "14.4 incluye la soldadura de la bornera · 11.6 sin las terminales verdes · 11.7 es la altura del header.",
+    fig.text(.065, .165, "Bornera: 14.4 incluye la soldadura · 11.6 sin las terminales verdes.",
+             fontsize=10, color=ink)
+    fig.text(.065, .127, f"Header: {header:g} sobre el PCB · {header_total:g} total con terminales · {-header_tip_z:.2f} bajo el PCB (calculado).",
              fontsize=10, color=ink)
     fig.text(.065, .09, f"Centros a {center_from_right:.2f} mm del canto derecho · Separación ≈ {hole_y[1] - hole_y[0]:.1f} mm estimada de la foto.",
              fontsize=10, color=muted)

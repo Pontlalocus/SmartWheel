@@ -163,10 +163,11 @@ Owner measurements supplied December 4, 2026, in millimeters.
 | Overall Z including the solder of the green terminals | 14.4 |
 | Height reported without the green terminals | 11.6 |
 | PCB thickness | 1.26 |
-| Soldered female header height | 11.7 |
+| Female header total height, including terminals | 11.7 |
+| Female header height above the PCB top face | 9.0 |
 | Two PCB through-hole diameters | Ø3.20 each |
 | PCB edge to the nearest edge of each hole | 1.47 |
 
 The owner's top-view photograph shows one hole at each right-hand corner, with the female header between them and the green terminals on the left. The model applies the 1.47 mm gap to the right edge, placing both centers 3.07 mm inboard. The photo gives an approximate 2.3 mm center offset from the lower and upper edges respectively, or 16.6 mm between centers at the reported overall Y dimension. The vertical offsets are estimates pending measurement.
 
-The standalone reference provisionally uses the overall X/Y dimensions as the PCB outline. It places the 11.6 mm height between the underside of the PCB and the top of the green terminal body, and allocates the remaining 2.8 mm below the PCB to the green terminal solder zone. The 2.8 mm is a derived value. It models the 11.7 mm female header from its seating face on the component side of the PCB. Confirm those reference faces and measure overall Z with the installed header. Connector outlines, offsets, PCB outline, and header solder protrusion need photos or measurements. The current assembly still uses the earlier electronics placeholder.
+The standalone reference provisionally uses the overall X/Y dimensions as the PCB outline. It places the 11.6 mm height between the underside of the PCB and the top of the green terminal body, and allocates the remaining 2.8 mm below the PCB to the green terminal solder zone. The 2.8 mm is a derived value. The female header body rises 9.0 mm above the PCB. Its pins extend 2.7 mm below the top face by subtraction, leaving 1.44 mm below the 1.26 mm PCB. The model represents that 1.44 mm with a simplified envelope. Solder bulge and connector footprints and offsets need physical measurements. The current assembly still uses the earlier electronics placeholder.

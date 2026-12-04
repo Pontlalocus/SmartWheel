@@ -21,7 +21,7 @@
   },
   "board_references": {
     "DRV8871": {
-      "measured": {"overall_xy": [24.62, 21.2], "with_green_terminal_solder_z": 14.4, "without_green_terminals_z": 11.6, "pcb_thickness": 1.26, "female_header_height": 11.7, "mounting_hole_diameter": 3.20, "mounting_hole_edge_gap": 1.47},
+      "measured": {"overall_xy": [24.62, 21.2], "with_green_terminal_solder_z": 14.4, "without_green_terminals_z": 11.6, "pcb_thickness": 1.26, "female_header_total_height": 11.7, "female_header_height_above_pcb": 9.0, "mounting_hole_diameter": 3.20, "mounting_hole_edge_gap": 1.47},
       "assumed": {"green_terminal_xy": [8.0, 18.0], "green_terminal_origin_xy": [0.5, 1.6], "green_solder_zone_xy": [3.2, 16.0], "green_solder_origin_xy": [2.8, 2.6], "female_header_xy": [2.54, 12.7], "female_header_origin_xy": [21.5, 4.25], "mounting_hole_center_from_lower_edge": 2.3, "mounting_hole_center_from_upper_edge": 2.3}
     }
   },
