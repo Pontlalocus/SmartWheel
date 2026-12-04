@@ -28,6 +28,10 @@
       "measured": {"pcb_xy": [30.15, 17.06], "pcb_thickness": 1.2, "overall_x_with_usb": 31.4, "usb_height_from_pcb_bottom_axis_to_confirm": 4.31, "inductor_height_from_pcb_bottom": 6.16, "trimmer_height_from_pcb_bottom": 6.35},
       "terminal_height_reference": "DRV8871",
       "assumed": {"usb_xy": [7.4, 8.6], "inductor_xy": [7, 7], "inductor_origin_xy": [14, 5.03], "trimmer_xy": [6.5, 5], "trimmer_origin_xy": [5, 6.03], "terminal_xy": [2.54, 2.54], "terminal_edge_margin_xy": [0.7, 0.7]}
+    },
+    "A3144": {
+      "measured": {"pcb_xyz": [19.2, 15, 1.4], "connector_center_x": 2.3, "connector_total_height": 7.25, "connector_horizontal_run": 8, "sensor_total_height": 4.04, "sensor_horizontal_run": 14},
+      "assumed": {"solder_protrusion_below_pcb": 0.6, "connector_body_xyz": [2.54, 7.62, 2.5], "connector_pin_pitch": 2.54, "connector_pin_width": 0.64, "sensor_bend_x": 11.7, "sensor_body_xyz": [3.5, 4.4, 1.6], "sensor_pin_pitch": 1.6, "sensor_pin_width": 0.45, "mounting_hole_diameter": 2.4, "mounting_hole_center_from_right": 2, "mounting_hole_center_from_top_and_bottom": 1.9}
     }
   },
   "header": {"positions": 5, "pitch": 2.54, "center": [-49.5, -21], "adapter_origin": [-57.5, -26, 0], "adapter_size": [16, 10, 1.6], "body_width": 2.54, "installed_height": 8, "shelf_origin": [-58, -27, -7], "shelf_size": [19, 12, 7], "solder_window_width": 6, "solder_tail_depth": 3, "wire_exit_depth": 7, "mating_access_height": 15},

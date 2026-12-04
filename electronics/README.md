@@ -7,6 +7,7 @@ This is a provisional wiring plan for **one module** with a 5 V Arduino Nano Cla
 - [Pin assignments and route waypoints](../config/wiring.json)
 - DRV8871 dimensional reference for the received board · [Dimensioned drawing](DRV8871-Dimensions.png) · [Standalone editable FreeCAD model](DRV8871-Reference.FCStd) · [Measurements and assumptions](../docs/dimensions.md#received-drv8871-dimensional-reference)
 - MT3608 boost converter dimensional reference · [Dimensioned drawing](MT3608-Dimensions.png) · [Standalone editable FreeCAD model](MT3608-Reference.FCStd) · [Measurements and assumptions](../docs/dimensions.md#received-mt3608-dimensional-reference)
+- A3144 Hall module dimensional reference · [Dimensioned drawing](A3144-Dimensions.png) · [Standalone editable FreeCAD model](A3144-Reference.FCStd) · [Measurements and assumptions](../docs/dimensions.md#received-a3144-dimensional-reference)
 
 ## Vehicle connector J1
 
