@@ -182,6 +182,6 @@ The standalone reference provisionally uses the overall X/Y dimensions as the PC
 | Inductor height including PCB | 6.16 | Owner measurement |
 | Precision trimmer height including PCB | 6.35 | Owner measurement |
 | Female terminals, one per corner | 9.0 above PCB, 11.7 total including pins | Owner identifies the same heights as the DRV8871 |
-| PCB thickness | 1.60 | Provisional |
+| PCB thickness | 1.20 | Owner measurement |
 
-The model places the 1.25 mm USB overhang at the positive X end and centers the connector across Y as a provisional layout. The component footprints, terminal offsets and solder protrusions need physical verification. The modeled 1.10 mm below the PCB is calculated from the terminal dimensions and the assumed PCB thickness. The standalone CAD does not set the mount geometry in the wheel assembly.
+The model places the 1.25 mm USB overhang at the positive X end and centers the connector across Y as a provisional layout. The component footprints, terminal offsets and solder protrusions need physical verification. The modeled 1.50 mm below the PCB is calculated from the terminal dimensions and the measured PCB thickness. The standalone CAD does not set the mount geometry in the wheel assembly.

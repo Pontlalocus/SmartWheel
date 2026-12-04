@@ -175,4 +175,4 @@ The model separates the 9.0 mm female header body above the board from its termi
 
 ## Received MT3608 boost converter review
 
-The standalone model and drawing use `board_references.MT3608` from `config/assembly.json`. Regenerate both with `electronics/build_mt3608_reference.py` under the bundled FreeCAD Python. The geometry uses individual envelopes for the USB, inductor, precision trimmer, four female terminals and the portions of their pins below the board. Use the measured PCB outline for the enclosure study and confirm the USB orientation, PCB thickness, footprints and solder clearances before fitting the carrier or routing the harness.
+The standalone model and drawing use `board_references.MT3608` from `config/assembly.json`. Regenerate both with `electronics/build_mt3608_reference.py` under the bundled FreeCAD Python. The geometry uses individual envelopes for the USB, inductor, precision trimmer, four female terminals and the portions of their pins below the board. Use the measured PCB outline and 1.20 mm thickness for the enclosure study. Confirm the USB orientation, footprints and solder clearances before fitting the carrier or routing the harness.

@@ -22,6 +22,7 @@ def build(measured, assumed, terminal_reference):
     x, y = measured["pcb_xy"]
     values = {
         "BoardX": x, "BoardY": y, "OverallX": measured["overall_x_with_usb"],
+        "PCBThickness": measured["pcb_thickness"],
         "USBHeight": measured["usb_height_from_pcb_bottom_axis_to_confirm"],
         "InductorHeight": measured["inductor_height_from_pcb_bottom"],
         "TrimmerHeight": measured["trimmer_height_from_pcb_bottom"],
@@ -31,8 +32,6 @@ def build(measured, assumed, terminal_reference):
     for key, value in values.items():
         dimensions.addProperty("App::PropertyLength", key, "Medidas y referencia DRV8871")
         setattr(dimensions, key, value)
-    dimensions.addProperty("App::PropertyLength", "PCBThickness", "Supuestos")
-    dimensions.PCBThickness = assumed["pcb_thickness"]
     module = doc.addObject("App::Part", "Module")
     module.Label = "Convertidor DC/DC boost"
 
@@ -144,7 +143,10 @@ def draw(doc):
     heights.spines[["top", "right", "bottom"]].set_visible(False)
     heights.tick_params(axis="x", length=0)
     fig.text(.055, .12, "* USB: se interpretó como Z la altura de 4.31 mm informada en Y. T = terminal hembra.", fontsize=10, color=ink)
-    fig.text(.055, .076, "Terminales: 9 mm sobre el PCB y 11.7 mm en total. Espesor provisional del PCB: 1.60 mm.", fontsize=10, color=ink)
+    terminal_above = doc.Dimensions.TerminalAbovePCB.Value
+    terminal_total = doc.Dimensions.TerminalTotalHeight.Value
+    fig.text(.055, .076, f"Terminales · {terminal_above:g} mm sobre el PCB y {terminal_total:g} mm en total. Espesor medido del PCB · {thickness:.2f} mm.",
+             fontsize=10, color=ink)
     fig.savefig(OUTPUT / "MT3608-Dimensions.png", dpi=170)
     plt.close(fig)
 

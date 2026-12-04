@@ -25,9 +25,9 @@
       "assumed": {"green_terminal_xy": [8.0, 18.0], "green_terminal_origin_xy": [0.5, 1.6], "green_solder_zone_xy": [3.2, 16.0], "green_solder_origin_xy": [2.8, 2.6], "female_header_xy": [2.54, 12.7], "female_header_origin_xy": [21.5, 4.25], "mounting_hole_center_from_lower_edge": 2.3, "mounting_hole_center_from_upper_edge": 2.3}
     },
     "MT3608": {
-      "measured": {"pcb_xy": [30.15, 17.06], "overall_x_with_usb": 31.4, "usb_height_from_pcb_bottom_axis_to_confirm": 4.31, "inductor_height_from_pcb_bottom": 6.16, "trimmer_height_from_pcb_bottom": 6.35},
+      "measured": {"pcb_xy": [30.15, 17.06], "pcb_thickness": 1.2, "overall_x_with_usb": 31.4, "usb_height_from_pcb_bottom_axis_to_confirm": 4.31, "inductor_height_from_pcb_bottom": 6.16, "trimmer_height_from_pcb_bottom": 6.35},
       "terminal_height_reference": "DRV8871",
-      "assumed": {"pcb_thickness": 1.6, "usb_xy": [7.4, 8.6], "inductor_xy": [7, 7], "inductor_origin_xy": [14, 5.03], "trimmer_xy": [6.5, 5], "trimmer_origin_xy": [5, 6.03], "terminal_xy": [2.54, 2.54], "terminal_edge_margin_xy": [0.7, 0.7]}
+      "assumed": {"usb_xy": [7.4, 8.6], "inductor_xy": [7, 7], "inductor_origin_xy": [14, 5.03], "trimmer_xy": [6.5, 5], "trimmer_origin_xy": [5, 6.03], "terminal_xy": [2.54, 2.54], "terminal_edge_margin_xy": [0.7, 0.7]}
     }
   },
   "header": {"positions": 5, "pitch": 2.54, "center": [-49.5, -21], "adapter_origin": [-57.5, -26, 0], "adapter_size": [16, 10, 1.6], "body_width": 2.54, "installed_height": 8, "shelf_origin": [-58, -27, -7], "shelf_size": [19, 12, 7], "solder_window_width": 6, "solder_tail_depth": 3, "wire_exit_depth": 7, "mating_access_height": 15},
