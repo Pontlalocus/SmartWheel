@@ -171,3 +171,17 @@ Owner measurements supplied December 4, 2026, in millimeters.
 The owner's top-view photograph shows one hole at each right-hand corner, with the female header between them and the green terminals on the left. The model applies the 1.47 mm gap to the right edge, placing both centers 3.07 mm inboard. The photo gives an approximate 2.3 mm center offset from the lower and upper edges respectively, or 16.6 mm between centers at the reported overall Y dimension. The vertical offsets are estimates pending measurement.
 
 The standalone reference provisionally uses the overall X/Y dimensions as the PCB outline. It places the 11.6 mm height between the underside of the PCB and the top of the green terminal body, and allocates the remaining 2.8 mm below the PCB to the green terminal solder zone. The 2.8 mm is a derived value. The female header body rises 9.0 mm above the PCB. Its pins extend 2.7 mm below the top face by subtraction, leaving 1.44 mm below the 1.26 mm PCB. The model represents that 1.44 mm with a simplified envelope. Solder bulge and connector footprints and offsets need physical measurements. The current assembly still uses the earlier electronics placeholder.
+
+## Received MT3608 dimensional reference
+
+| Feature | Dimension (mm) | Evidence |
+| --- | ---: | --- |
+| PCB X × Y | 30.15 × 17.06 | Owner measurement |
+| Overall X with USB | 31.40 | Owner measurement |
+| USB height including PCB | 4.31 | Owner measurement reported in Y, interpreted as Z pending confirmation |
+| Inductor height including PCB | 6.16 | Owner measurement |
+| Precision trimmer height including PCB | 6.35 | Owner measurement |
+| Female terminals, one per corner | 9.0 above PCB, 11.7 total including pins | Owner identifies the same heights as the DRV8871 |
+| PCB thickness | 1.60 | Provisional |
+
+The model places the 1.25 mm USB overhang at the positive X end and centers the connector across Y as a provisional layout. The component footprints, terminal offsets and solder protrusions need physical verification. The modeled 1.10 mm below the PCB is calculated from the terminal dimensions and the assumed PCB thickness. The standalone CAD does not set the mount geometry in the wheel assembly.

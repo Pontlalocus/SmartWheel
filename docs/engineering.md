@@ -172,3 +172,7 @@ The standalone DRV8871 reference uses editable FreeCAD boxes for the PCB, green 
 The PCB has two parametric through-cuts along the right edge, one above and one below the female header as shown in the owner's top-view photo. The holes follow the measured diameter and edge gap. Confirm the vertical offsets before using the pattern to locate features on the carrier.
 
 The model separates the 9.0 mm female header body above the board from its terminal envelope below the PCB. The latter derives from the 11.7 mm overall header height and the PCB thickness. Check the actual solder bulge when sizing the carrier opening.
+
+## Received MT3608 boost converter review
+
+The standalone model and drawing use `board_references.MT3608` from `config/assembly.json`. Regenerate both with `electronics/build_mt3608_reference.py` under the bundled FreeCAD Python. The geometry uses individual envelopes for the USB, inductor, precision trimmer, four female terminals and the portions of their pins below the board. Use the measured PCB outline for the enclosure study and confirm the USB orientation, PCB thickness, footprints and solder clearances before fitting the carrier or routing the harness.
