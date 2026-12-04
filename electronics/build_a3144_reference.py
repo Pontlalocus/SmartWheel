@@ -24,7 +24,7 @@ def build(measured, assumed):
     for name, value in {
         "BoardX": x, "BoardY": y, "BoardThickness": thickness,
         "HeaderCenterX": measured["connector_center_x"], "HeaderHeight": measured["connector_total_height"],
-        "HeaderRun": measured["connector_horizontal_run"], "SensorHeight": measured["sensor_total_height"],
+        "HeaderRun": measured["connector_solder_axis_to_tip_x"], "SensorHeight": measured["sensor_total_height"],
         "SensorRun": measured["sensor_horizontal_run"],
     }.items():
         dimensions.addProperty("App::PropertyLength", name, "Medidas")
@@ -86,9 +86,9 @@ def build(measured, assumed):
     ):
         for i, offset in enumerate((-pitch, 0, pitch), 1):
             row = f"(Dimensions.BoardY - Width) / 2 + ({offset:g} mm)"
-            length = "Dimensions.HeaderRun" if prefix == "HeaderPin" else "Dimensions.SensorRun - Sensor.Length"
+            length = "Dimensions.HeaderRun + Width / 2" if prefix == "HeaderPin" else "Dimensions.SensorRun - Sensor.Length"
             pin = box(f"{prefix}{i}", f"{prefix} {i} | tramo horizontal", (length, width, width), (start, row, z))
-            vertical_x = f"{bend} - Length" if prefix == "HeaderPin" else bend
+            vertical_x = f"{bend} - Length / 2" if prefix == "HeaderPin" else bend
             leg = box(f"{prefix}Riser{i}", f"{prefix} {i} | tramo vertical",
                       (width, width, f"{pin.Name}.Placement.Base.z - ({top})"), (vertical_x, row, top))
             solder = box(f"{prefix}Solder{i}", f"{prefix} {i} | soldadura bajo el PCB",
@@ -154,8 +154,11 @@ def draw(doc, visible):
                  ha="left", color=ink, fontsize=9, arrowprops={"arrowstyle": "-", "linewidth": .55, "color": ink})
 
     side.set_ylim(-4.7, zh + 4)
+    side.vlines(hx, low - .4, zh + 2.3, color=ink, linewidth=.55, linestyles="dashdot")
     for start, end, elevation, value in ((ht, hx, zh, d.HeaderRun.Value), (sx, st, zs, d.SensorRun.Value)):
-        side.vlines((start, end), elevation, elevation + 2.3, color=ink, linewidth=.5)
+        side.vlines(start, elevation, elevation + 2.3, color=ink, linewidth=.5)
+        if end != hx:
+            side.vlines(end, elevation, elevation + 2.3, color=ink, linewidth=.5)
         dim(side, (start, elevation + 1.9), (end, elevation + 1.9), f"{value:g}", (0, 8))
     for x_dim, feature_x, solder_x, top_z, height in ((ht - 2.5, ht, hx, zh, d.HeaderHeight.Value),
                                                       (st + 2.5, st, sx, zs, d.SensorHeight.Value)):
@@ -164,7 +167,8 @@ def draw(doc, visible):
         dim(side, (x_dim, low), (x_dim, top_z), f"{height:g}", (-9 if x_dim < 0 else 9, 0), True)
     side.annotate(f"PCB {t:g}", xy=(x / 2, t / 2), xytext=(x / 2 + 1.8, -3.1), fontsize=9, color=ink,
                   arrowprops={"arrowstyle": "->", "linewidth": .6, "color": ink})
-    fig.text(.08, .093, "8 y 14 en X desde cada doblez hasta el extremo. Origen de esas cotas por confirmar.", fontsize=10, color=ink)
+    fig.text(.08, .093, "Conector: 8 mm en X desde el eje de las terminales soldadas hasta las puntas.", fontsize=10, color=ink)
+    fig.text(.08, .071, "Sensor: 14 mm en X desde el doblez hasta el extremo, origen por confirmar.", fontsize=9, color=ink)
     fig.text(.08, .052, "Posición del doblez del sensor, agujeros, huellas y reparto de altura de soldadura estimados.", fontsize=9, color=ink)
     fig.savefig(OUTPUT / "A3144-Dimensions.png", dpi=170)
     plt.close(fig)

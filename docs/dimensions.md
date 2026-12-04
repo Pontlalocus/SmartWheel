@@ -193,10 +193,10 @@ The model places the 1.25 mm USB overhang at the positive X end and centers the 
 | PCB X × Y × thickness | 19.2 × 15 × 1.4 |
 | Center of the three connector pins from left PCB edge in X | 2.3 |
 | 90° connector total height including terminals | 7.25 |
-| Connector horizontal length after the bend in X | 8 |
+| Connector horizontal distance in X from the soldered pin axes to the tips | 8 |
 | 90° Hall sensor height including soldered terminals | 4.04 |
 | Sensor length toward the right in X | 14 |
 
-The top and oblique photographs show three connector pins pointing left, the Hall package on three leads pointing right, and two mounting holes near the right-hand corners. The model takes the left PCB edge as X = 0 and centers both pin rows in Y provisionally. The 8 mm and 14 mm runs are drawn from their inferred bend locations to the tips, including the Hall package in the 14 mm run. On that basis the tips are provisionally 5.7 mm past the left PCB edge and 6.5 mm past the right PCB edge. Confirm the X datum of the 14 mm run and the Hall sensing face location before setting the magnet gap.
+The top and oblique photographs show three connector pins pointing left, the Hall package on three leads pointing right, and two mounting holes near the right-hand corners. The model takes the left PCB edge as X = 0 and centers both pin rows in Y provisionally. The connector pin axes are at X = 2.3 mm, so the tips project 5.7 mm past the left PCB edge. The sensor's 14 mm run is provisionally drawn from the bend to the tip of the Hall package, which places the tip 6.5 mm beyond the right PCB edge. Confirm the X datum of the 14 mm run and the Hall sensing face location before setting the magnet gap.
 
 The 7.25 and 4.04 mm heights start at the respective solder extremities. The model provisionally allocates 0.6 mm below the PCB to each solder envelope. Connector and sensor outlines and leads are simplified. The sensor bend at X = 11.7 mm, the two Ø2.4 mm holes, and their center offsets of 2.0 mm from the right edge and 1.9 mm from the adjacent upper or lower edge are photo estimates. Verify these before locating the carrier or its holes.
