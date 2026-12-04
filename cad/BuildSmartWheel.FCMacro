@@ -545,12 +545,20 @@ for x in tread["stud_x"]:
         bores.append(bore_copy)
 rim = rim.fuse(doublers).cut(bores)
 shoe = shoe.removeSplitter()
+segments = []
 for index in range(tread["modules"]):
     angle = 360 * index / tread["modules"]
     segment = shoe.copy()
     segment.rotate(origin, axis, angle)
-    name = f"GrassTread{index + 1:02d}"
-    add(rotating, name, f"TPU grass tread {index + 1:02d}", segment, (0.29, 0.48, 0.26))
+    segments.append(segment)
+    if not globals().get("continuous_tread_review"):
+        name = f"GrassTread{index + 1:02d}"
+        add(rotating, name, f"TPU grass tread {index + 1:02d}", segment, (0.29, 0.48, 0.26))
+if globals().get("continuous_tread_review"):
+    web_thickness = config["continuous_tread_review"]["web_thickness"]
+    tread_web = ring(radius, radius + web_thickness, tread_start, tread_width)
+    tire = tread_web.fuse(segments).removeSplitter()
+    add(rotating, "ContinuousTread", "Banda V-tread TPU de una pieza", tire, (0.29, 0.48, 0.26))
 
 hub = ring(shaft_radius, hub_radius, 0, wheel["hub_length"])
 offset = magnet["radial_offset"]
@@ -762,6 +770,19 @@ tread_vertices, _ = shoe.tessellate(0.05)
 measured_tread_radius = max(math.hypot(point.y, point.z) for point in tread_vertices)
 check(f"Grass tread outside diameter: {2 * measured_tread_radius:.2f} mm",
       abs(measured_tread_radius - tread_radius) < 0.05)
+if globals().get("continuous_tread_review"):
+    direction = [App.Rotation(axis, 360 * index / tread["modules"]).multVec(tread_radial)
+                 for index in range(tread["modules"])]
+    tip_check = shoulder_y - tread["tip_length"] / 2
+    rib_check = radius + (tread["height"] + tread["base_thickness"]) / 2
+    check("Continuous tread retains all twelve chevrons and their two studs per chevron",
+          all(tire.isInside(App.Vector(x, 0, 0) + along * tip_check, tolerance, False)
+              for along in direction for x in tread["stud_x"])
+          and all(tire.isInside(
+              App.Rotation(axis, 360 * index / tread["modules"]).multVec(App.Vector(mid_x, rib_check, sweep)),
+              tolerance, False) for index in range(tread["modules"])))
+    checks.append(f"TPU solid volume, discrete vs continuous: "
+                  f"{sum(segment.Volume for segment in segments)/1000:.2f} / {tire.Volume/1000:.2f} cm^3")
 lock_overlap = tread["lock_radius"] - tread["socket_radius"]
 check(f"TPU snap stud shoulder engagement: {lock_overlap:.2f} mm radial",
       lock_overlap > 0 and tread["socket_radius"] > tread["stud_radius"])

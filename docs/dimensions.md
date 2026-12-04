@@ -211,3 +211,7 @@ The 7.25 and 4.04 mm heights start at the respective solder extremities. The mod
 ## Carrier print-study dimensions
 
 The study variant uses the received board references for the DRV8871, MT3608 and A3144. The new 7 mm lap, two 2.2 mm clearance bores and M2 × 10 fastener envelopes are design values pending physical fit and load tests. The original assembly dimensions above describe the released carrier. [Fit audit and print study](../studies/carrier/README.md)
+
+## Continuous tread study
+
+The one-piece TPU review band has a 0.90 mm continuous wall joining the twelve original chevrons, a nominal 136 mm outside diameter and a 44 mm axial width. The 24 snap studs use the original wheel sockets. Confirm fit, retention under torque and TPU print quality on a physical sample. [Continuous tread study](../studies/continuous-tread/README.md)

@@ -45,5 +45,6 @@
   "chassis_mount": {"flange_x": [-59, -11], "flange_width": 44, "interface_z": -20, "flange_thickness": 4, "support_x": [-55, -23], "support_length": 8, "support_width": 14, "support_foot_width": 26, "bolt_x": [-53, -17], "bolt_offset_y": 17, "insert_boss_diameter": 8, "panel_thickness_assumed": 3, "backing_thickness": 2, "reference_edge_margin": 5, "driver_reach": 20},
   "carrier_reinforcement": {"rear_rib_x": -37.5, "rear_rib_length": 13, "rear_rib_inner_y": 2.6, "rear_rib_width": 4, "rear_rib_base_z": 8.5, "rear_rib_height": 3.5},
   "carrier_print_review": {"nano_lap_start_y": 20, "nano_lap_end_y": 27, "nano_lap_contact_z": 2, "pad_radius": 4, "pad_top_z": 6, "bore_radius": 1.1, "bolt_length": 10, "head_radius": 2, "head_height": 2, "nut_radius": 2.4, "nut_height": 1.6},
+  "continuous_tread_review": {"web_thickness": 0.9},
   "mass_target_g": 150
 }

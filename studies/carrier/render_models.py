@@ -66,11 +66,12 @@ def render(doc, names, filename, title, legend, offsets=None):
     plt.close(fig)
 
 
-doc = App.openDocument(str(HERE / "SmartWheelV3.FCStd"))
-hardware = [obj.Name for obj in doc.Stationary.Group if obj.Name.startswith("TrayFastener")]
-legend = [("Carrier","Portador"),("NanoTray","Bandeja Nano"),("DRV8871","DRV8871"),
-          ("MT3608","MT3608"),("ArduinoNano","Arduino Nano"),("HallBreakout","Sensor Hall")]
-render(doc, BASE + hardware, "conjunto-portador.png", "Portador revisado · Conjunto montado", legend)
-render(doc, BASE, "despiece-portador.png", "Portador revisado · Vista de despiece", legend, OFFSETS)
-render(doc, ["Carrier","NanoTray"], "piezas-portador.png", "Portador revisado · Piezas evaluadas", legend[:2],
-       {"NanoTray": (0,28,6)})
+if __name__ == "__main__":
+    doc = App.openDocument(str(HERE / "SmartWheelV3.FCStd"))
+    hardware = [obj.Name for obj in doc.Stationary.Group if obj.Name.startswith("TrayFastener")]
+    legend = [("Carrier","Portador"),("NanoTray","Bandeja Nano"),("DRV8871","DRV8871"),
+              ("MT3608","MT3608"),("ArduinoNano","Arduino Nano"),("HallBreakout","Sensor Hall")]
+    render(doc, BASE + hardware, "conjunto-portador.png", "Portador revisado · Conjunto montado", legend)
+    render(doc, BASE, "despiece-portador.png", "Portador revisado · Vista de despiece", legend, OFFSETS)
+    render(doc, ["Carrier","NanoTray"], "piezas-portador.png", "Portador revisado · Piezas evaluadas", legend[:2],
+           {"NanoTray": (0,28,6)})
