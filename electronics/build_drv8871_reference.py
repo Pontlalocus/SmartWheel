@@ -1,6 +1,7 @@
 """Build the standalone DRV8871 FCStd and its dimensioned drawing from assembly.json."""
 
 import json
+from math import isclose, pi
 from pathlib import Path
 
 import FreeCAD as App
@@ -29,7 +30,7 @@ def reference_geometry(measured, assumed):
     }
 
 
-def build_model(geometry, measured):
+def build_model(geometry, measured, hole_x):
     doc = App.newDocument("DRV8871Reference")
     doc.Label = "DRV8871 - Referencia dimensional"
     dimensions = doc.addObject("App::FeaturePython", "Dimensions")
@@ -44,6 +45,8 @@ def build_model(geometry, measured):
         "without_green_terminals_z": "HeightWithoutGreenTerminals",
         "pcb_thickness": "PCBThickness",
         "female_header_height": "FemaleHeaderHeight",
+        "mounting_hole_diameter": "MountingHoleDiameter",
+        "mounting_hole_edge_gap": "MountingHoleEdgeGap",
     }.items():
         dimensions.addProperty("App::PropertyLength", label, "Medidas recibidas")
         setattr(dimensions, label, measured[name])
@@ -64,6 +67,23 @@ def build_model(geometry, measured):
     solid_objects["SolderZone"].setExpression("Placement.Base.z", "-Height")
     solid_objects["FemaleHeader"].setExpression("Height", "Dimensions.FemaleHeaderHeight")
     solid_objects["FemaleHeader"].setExpression("Placement.Base.z", "Dimensions.PCBThickness")
+    pcb = solid_objects["PCB"]
+    pcb.Label = "PCB | placa bruta"
+    for index, x in enumerate(hole_x, start=1):
+        tool = doc.addObject("Part::Cylinder", f"HoleTool{index}")
+        tool.Label = f"Agujero {index} | centro provisional en X"
+        group.addObject(tool)
+        tool.setExpression("Radius", "Dimensions.MountingHoleDiameter / 2")
+        tool.setExpression("Height", "Dimensions.PCBThickness + 0.02 mm")
+        tool.Placement.Base = App.Vector(x, 0, -0.01)
+        tool.setExpression("Placement.Base.y", "Dimensions.MountingHoleEdgeGap + Radius")
+        cut = doc.addObject("Part::Cut", f"PCBWithHole{index}")
+        cut.Label = f"PCB | {index} agujero(s) pasante(s)"
+        group.addObject(cut)
+        cut.Base, cut.Tool = pcb, tool
+        pcb.Visibility = tool.Visibility = False
+        pcb = cut
+    solid_objects["PCB"] = pcb
     doc.recompute()
     for name, obj in solid_objects.items():
         shape = obj.Shape
@@ -72,14 +92,19 @@ def build_model(geometry, measured):
         actual = (bounds.XMin, bounds.YMin, bounds.ZMin, bounds.XLength, bounds.YLength, bounds.ZLength)
         if not shape.isValid() or len(shape.Solids) != 1 or any(abs(a - b) > 1e-6 for a, b in zip(actual, (*origin, *size))):
             raise ValueError(f"Invalid DRV8871 reference geometry: {name}")
+    radius = measured["mounting_hole_diameter"] / 2
+    x, y = measured["overall_xy"]
+    expected_volume = (x * y - len(hole_x) * pi * radius**2) * measured["pcb_thickness"]
+    if not isclose(pcb.Shape.Volume, expected_volume, abs_tol=1e-6):
+        raise ValueError("The PCB holes do not remove the expected through-hole volume.")
     doc.saveAs(str(OUTPUT / "DRV8871-Reference.FCStd"))
 
 
-def draw(geometry, measured):
+def draw(geometry, measured, hole_x):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Rectangle
+    from matplotlib.patches import Circle, Rectangle
 
     ink, muted = "#172536", "#4a5868"
     fig, (top, side) = plt.subplots(1, 2, figsize=(12, 5.9), facecolor="white")
@@ -116,6 +141,15 @@ def draw(geometry, measured):
         _, origin, size, _ = geometry[name]
         top.text(origin[0] + size[0] / 2, origin[1] + size[1] / 2, label,
                  ha="center", va="center", color="white", fontsize=9, rotation=90)
+    diameter = measured["mounting_hole_diameter"]
+    gap = measured["mounting_hole_edge_gap"]
+    center_y = gap + diameter / 2
+    for center_x in hole_x:
+        top.add_patch(Circle((center_x, center_y), diameter / 2, facecolor="white", edgecolor=ink, linewidth=.8))
+    top.annotate(f"{len(hole_x)} × Ø{diameter:.2f}", xy=(hole_x[0], center_y + diameter / 2), xytext=(hole_x[0] + 2, 8.5),
+                 ha="center", color="white", fontsize=9, arrowprops={"arrowstyle": "-", "color": "white"})
+    top.vlines(hole_x[-1], 0, gap, colors="white", linewidth=1)
+    top.text(hole_x[-1] + .5, gap / 2, f"{gap:.2f}", ha="left", va="center", color="white", fontsize=8)
     top.vlines((0, x), -4.4, 0, color=muted, linewidth=.55)
     top.hlines((0, y), -4.5, 0, color=muted, linewidth=.55)
     dimension(top, (0, -3.6), (x, -3.6), x, (0, -9))
@@ -140,7 +174,9 @@ def draw(geometry, measured):
 
     fig.text(.065, .135, "14.4 incluye la soldadura de la bornera · 11.6 sin las terminales verdes · 11.7 es la altura del header.",
              fontsize=10, color=ink)
-    fig.text(.065, .09, "Pendiente de foto y medición: huellas, posiciones y caras de referencia de las alturas.", fontsize=10, color=muted)
+    fig.text(.065, .09, f"Agujeros: {center_y:.2f} mm del centro al canto. Canto de referencia y separación entre centros por confirmar.",
+             fontsize=10, color=muted)
+    fig.text(.065, .05, "También por confirmar: huellas de los conectores y caras de referencia de las alturas.", fontsize=10, color=muted)
     fig.savefig(OUTPUT / "DRV8871-Dimensions.png", dpi=170)
     plt.close(fig)
 
@@ -149,8 +185,9 @@ def main():
     data = json.loads(CONFIG.read_text(encoding="utf-8"))["board_references"]["DRV8871"]
     measured = data["measured"]
     geometry = reference_geometry(measured, data["assumed"])
-    build_model(geometry, measured)
-    draw(geometry, measured)
+    hole_x = data["assumed"]["mounting_hole_x_from_left_y0_edge"]
+    build_model(geometry, measured, hole_x)
+    draw(geometry, measured, hole_x)
 
 
 if __name__ == "__main__":

@@ -168,3 +168,5 @@ The single-module wiring design and its separate FreeCAD overlay are in [electro
 ## Received DRV8871 board review
 
 The standalone DRV8871 reference uses editable FreeCAD boxes for the PCB, green terminal body, green terminal solder zone, and female header. Build the native part and its drawing with `electronics/build_drv8871_reference.py` using the bundled FreeCAD Python. Both read `board_references.DRV8871` in `config/assembly.json`. Keep the board separate from the assembly until its outline, connector reference faces and mounting-edge geometry are confirmed. During integration, check the snap and shelf against the measured board, then recheck solder, plug and wire clearances.
+
+The PCB now includes two parametric through-cuts linked to the measured hole diameter and material remaining to the PCB edge. Confirm the reference edge and both along-edge positions before using the hole pattern to locate features on the carrier.
