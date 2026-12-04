@@ -27,7 +27,7 @@
     "MT3608": {
       "measured": {"pcb_xy": [30.15, 17.06], "pcb_thickness": 1.2, "overall_x_with_usb": 31.4, "usb_height_from_pcb_bottom_axis_to_confirm": 4.31, "inductor_height_from_pcb_bottom": 6.16, "trimmer_height_from_pcb_bottom": 6.35},
       "terminal_height_reference": "DRV8871",
-      "assumed": {"usb_xy": [7.4, 8.6], "inductor_xy": [7, 7], "inductor_origin_xy": [14, 5.03], "trimmer_xy": [6.5, 5], "trimmer_origin_xy": [5, 6.03], "terminal_xy": [2.54, 2.54], "terminal_edge_margin_xy": [0.7, 0.7]}
+      "assumed": {"usb_xy": [7.4, 8.6], "inductor_xy": [8.2, 8.5], "inductor_origin_xy": [14.5, 8.0], "trimmer_xy": [9.6, 10.5], "trimmer_origin_xy": [4.2, 0.3], "terminal_xy": [2.54, 2.54], "terminal_edge_margin_xy": [0.7, 0.7]}
     },
     "A3144": {
       "measured": {"pcb_xyz": [19.2, 15, 1.4], "connector_center_x": 2.3, "connector_total_height": 7.25, "connector_solder_axis_to_tip_x": 8, "sensor_total_height": 4.04, "sensor_horizontal_run": 14},

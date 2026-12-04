@@ -184,7 +184,14 @@ The standalone reference provisionally uses the overall X/Y dimensions as the PC
 | Female terminals, one per corner | 9.0 above PCB, 11.7 total including pins | Owner identifies the same heights as the DRV8871 |
 | PCB thickness | 1.20 | Owner measurement |
 
-The model places the 1.25 mm USB overhang at the positive X end and centers the connector across Y as a provisional layout. The component footprints, terminal offsets and solder protrusions need physical verification. The modeled 1.50 mm below the PCB is calculated from the terminal dimensions and the measured PCB thickness. The standalone CAD does not set the mount geometry in the wheel assembly.
+The model places the 1.25 mm USB overhang at the positive X end and centers the connector across Y as a provisional layout. With that orientation, the top and oblique photos show the inductor near the USB toward positive Y and the trimmer on the opposite half toward negative Y. The trimmer screw faces the Y = 0 edge. Approximate envelopes scaled from the top photo use the measured 30.15 × 17.06 mm board as the reference.
+
+| Component | Lower-left origin (X, Y) | Envelope (X × Y) |
+| --- | ---: | ---: |
+| Inductor and mounting base | (14.5, 8.0) | 8.2 × 8.5 |
+| Trimmer body | (4.2, 0.3) | 9.6 × 10.5 |
+
+These locations and footprints need physical verification along with terminal offsets, solder protrusions and the side access for the adjustment screw. The modeled 1.50 mm below the PCB is calculated from the terminal dimensions and the measured PCB thickness. The standalone CAD does not set the mount geometry in the wheel assembly.
 
 ## Received A3144 dimensional reference
 

@@ -11,7 +11,7 @@ import FreeCAD as App
 OUTPUT = Path(__file__).resolve().parent
 CONFIG = OUTPUT.parent / "config" / "assembly.json"
 COLORS = {"PCB": "#34796e", "USB": "#8796a5", "Inductor": "#425575",
-          "Trimmer": "#ba7027", "Terminal": "#645278"}
+          "Trimmer": "#2465a4", "Terminal": "#645278"}
 
 
 def build(measured, assumed, terminal_reference):
@@ -96,7 +96,7 @@ def draw(doc):
     fig.subplots_adjust(left=.055, right=.96, top=.75, bottom=.24, wspace=.26)
     fig.text(.055, .9, "MT3608 · Convertidor DC/DC boost", color=ink, fontsize=24, weight="bold")
     fig.text(.055, .84, "Dimensiones en mm · Referencia de la placa recibida", color=ink, fontsize=12)
-    top.set_title("Vista superior · posiciones provisionales", loc="left", weight="bold", color=ink)
+    top.set_title("Vista superior · posición según fotos", loc="left", weight="bold", color=ink)
     heights.set_title("Alturas desde la cara inferior del PCB", loc="left", weight="bold", color=ink)
 
     def dimension(start, end, label, offset, rotation=0):
