@@ -164,3 +164,7 @@ The wheel core grew from 56.3 to 65.8 cm³ of solid PETG geometry, adding about 
 ## Provisional electrical routing
 
 The single-module wiring design and its separate FreeCAD overlay are in [electronics](../electronics/README.md). The layout assumes a regulated 5 V vehicle supply, a Nano Classic, and a provisional 7.2 V driver rail. Board terminal locations and insulation diameters are modeling assumptions. Confirm the actual host logic levels, connector and motor currents, and the boost and driver behavior before field use.
+
+## Received DRV8871 board review
+
+The standalone DRV8871 reference uses editable FreeCAD boxes for the PCB, green terminal body, green terminal solder zone, and female header. Build the native part and its drawing with `electronics/build_drv8871_reference.py` using the bundled FreeCAD Python. Both read `board_references.DRV8871` in `config/assembly.json`. Keep the board separate from the assembly until its outline, connector reference faces and mounting-edge geometry are confirmed. During integration, check the snap and shelf against the measured board, then recheck solder, plug and wire clearances.

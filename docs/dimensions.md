@@ -32,7 +32,7 @@ The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial
 | Bearings | 21 center spacing, nominal bores and seats, simplified annular envelopes |
 | Collars | 10 OD × 4 long, simplified annular envelopes |
 | Axial shims | Two provisional washers, 5.1 bore × 6.3 OD. Rear thickness 1.3, front thickness 0.5. Check contact diameter against the selected bearing inner race. |
-| DRV8871 module | 25 × 17 × 6 |
+| DRV8871 module | 25 × 17 × 6 in the current assembly placeholder. See the [received board dimensions](#received-drv8871-dimensional-reference) for the standalone model. |
 | MT3608 module | 36 × 17 × 6 |
 | A3144 package envelope | 2 × 6 × 4, excludes leads |
 | Five-pin interface | Five positions at 2.54 pitch. Header and wiring assumptions are listed below. |
@@ -151,3 +151,18 @@ The continuous mounting ring is 39 mm OD with the existing 20 mm hub opening and
 ## Wiring overlay assumptions
 
 Harness endpoints are provisional landing zones derived from the model and the board devices. The schematic uses the labeled terminals. Route cylinders model 1.05 mm outside diameter for signal and logic branches and 1.60 mm for the power and motor runs. Select actual wire gauges from tested current, length, and connector specifications. [Wiring configuration](../config/wiring.json)
+
+## Received DRV8871 dimensional reference
+
+Owner measurements supplied December 4, 2026, in millimeters.
+
+| Feature | Measurement |
+| --- | ---: |
+| Overall X | 24.62 |
+| Overall Y | 21.2 |
+| Overall Z including the solder of the green terminals | 14.4 |
+| Height reported without the green terminals | 11.6 |
+| PCB thickness | 1.26 |
+| Soldered female header height | 11.7 |
+
+The standalone reference provisionally uses the overall X/Y dimensions as the PCB outline. It places the 11.6 mm height between the underside of the PCB and the top of the green terminal body, and allocates the remaining 2.8 mm below the PCB to the green terminal solder zone. The 2.8 mm is a derived value. It models the 11.7 mm female header from its seating face on the component side of the PCB. Confirm those reference faces and measure overall Z with the installed header. Connector outlines, offsets, PCB outline, mounting holes, and header solder protrusion need photos or measurements. The current assembly still uses the earlier electronics placeholder.
