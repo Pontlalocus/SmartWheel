@@ -167,6 +167,6 @@ Owner measurements supplied December 4, 2026, in millimeters.
 | Two PCB through-hole diameters | Ø3.20 each |
 | PCB edge to the nearest edge of each hole | 1.47 |
 
-The hole centers are 3.07 mm from the measured PCB edge, calculated as 1.47 mm plus the 1.60 mm radius. The drawing and model provisionally show both holes along the Y = 0 edge at X = 11 and 17 mm. The measured reference edge and both positions along it still need confirmation.
+The owner's top-view photograph shows one hole at each right-hand corner, with the female header between them and the green terminals on the left. The model applies the 1.47 mm gap to the right edge, placing both centers 3.07 mm inboard. The photo gives an approximate 2.3 mm center offset from the lower and upper edges respectively, or 16.6 mm between centers at the reported overall Y dimension. The vertical offsets are estimates pending measurement.
 
 The standalone reference provisionally uses the overall X/Y dimensions as the PCB outline. It places the 11.6 mm height between the underside of the PCB and the top of the green terminal body, and allocates the remaining 2.8 mm below the PCB to the green terminal solder zone. The 2.8 mm is a derived value. It models the 11.7 mm female header from its seating face on the component side of the PCB. Confirm those reference faces and measure overall Z with the installed header. Connector outlines, offsets, PCB outline, and header solder protrusion need photos or measurements. The current assembly still uses the earlier electronics placeholder.
