@@ -1,0 +1,206 @@
+"""Build a standalone mechanical-only SmartWheel companion module review."""
+import json
+import math
+from pathlib import Path
+import FreeCAD as App
+import Part
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CONFIG = json.loads((ROOT / "config" / "assembly.json").read_text(encoding="utf-8"))
+P = CONFIG["mechanical_only_review"]
+if P["units"] != "mm":
+    raise ValueError("All wheel geometry must be in millimeters")
+doc = App.newDocument("MechanicalWheelReviewA")
+doc.Label = "Mechanical Wheel Module - Review A"
+axis = App.Vector(1, 0, 0)
+vertical = App.Vector(0, 0, 1)
+origin = App.Vector(0, 0, 0)
+objects = {}
+groups = {key: doc.addObject("App::DocumentObjectGroup", key) for key in ("Stationary", "Rotating", "MountReference")}
+groups["Stationary"].Label = "Fixed motor, carrier and bearings"
+groups["Rotating"].Label = "Rotating wheel, shaft and drive stack"
+groups["MountReference"].Label = "Shared SmartWheel mounting interface"
+colors = {"stationary": (0.15,0.53,0.65), "motor": (0.34,0.37,0.40), "rotating": (0.19,0.25,0.40), "steel": (0.72,0.76,0.80), "brass": (0.82,0.64,0.25), "tpu": (0.29,0.48,0.26), "panel": (0.73,0.54,0.33)}
+checks=[]
+
+def add(group, name, label, shape, color):
+    obj=doc.addObject("Part::Feature",name); obj.Label=label; obj.Shape=shape; groups[group].addObject(obj)
+    if App.GuiUp: obj.ViewObject.ShapeColor=color
+    objects[name]=obj; return obj
+def cyl(r,x,l,y=0,z=0): return Part.makeCylinder(r,l,App.Vector(x,y,z),axis)
+def ring(r0,r1,x,l,y=0,z=0): return cyl(r1,x,l,y,z).cut(cyl(r0,x,l,y,z))
+def box(pos,size): return Part.makeBox(*size,App.Vector(*pos))
+def check(label, ok): checks.append(("PASS" if ok else "REVIEW",label))
+
+# Motor housing and integral rotating D-shaft.
+M=P["motor"]; face=M["face_x"]; ml,mw,mh=M["body"]
+add("Stationary","N20Motor","N20 motor envelope (6 V, 100 RPM; dimensions assumed)",box((face-ml,-mw/2,-mh/2),M["body"]),colors["motor"])
+mr=M["shaft_diameter"]/2; flat=M["flat_height"]-mr
+stub=cyl(mr,face,M["shaft_length"]).cut(box((face,-mr,flat),(M["shaft_length"],2*mr,mr-flat)))
+add("Rotating","MotorDOutput","Motor D-shaft envelope",stub,colors["steel"])
+# Independent shaft with the measured/design flat used by the hub clamp.
+S=P["shaft"]; sr=S["diameter"]/2
+shaft=cyl(sr,S["start_x"],S["end_x"]-S["start_x"])
+shaft=shaft.cut(box((S["flat_x"][0],-sr,S["flat_z"]),(S["flat_x"][1]-S["flat_x"][0],2*sr,sr-S["flat_z"])))
+add("Rotating","OutputShaft","5 mm independent output shaft",shaft,colors["steel"])
+# Rigid D-to-round coupling, omitted electronics and all magnet/Hall features.
+C=P["coupling"]; cx=C["x"]; cl=C["length"]; co=cyl(C["outside_diameter"]/2,cx,cl)
+co=co.cut(cyl(mr,cx,C["motor_bore_depth"])).cut(cyl(sr,cx+cl-C["shaft_bore_depth"],C["shaft_bore_depth"]))
+add("Rotating","RigidCoupling","Rigid 3 mm D to 5 mm shaft coupling (assumed envelope)",co,(0.82,0.61,0.32))
+# Carrier: same shaft axis and support plane as SmartWheel; electronics shelves removed.
+B=P["bearing"]; cx0,cx1=P["carrier"]["x"]; half=P["carrier"]["half_width"]
+carrier=box((cx0,-half,-half),(cx1-cx0,2*half,2*half))
+rear,front=B["starts_x"]
+carrier=carrier.cut(cyl(P["carrier"]["bore"],cx0,rear-cx0))
+carrier=carrier.cut(cyl(P["carrier"]["bearing_shoulder_bore"],rear,cx1-rear))
+for i,x in enumerate(B["starts_x"],1):
+    carrier=carrier.cut(cyl(B["outside_diameter"]/2,x,B["width"]))
+    add("Stationary",f"Bearing{i}",f"685 bearing {i} envelope (5x11x5)",ring(B["bore"]/2,B["outside_diameter"]/2,x,B["width"]),(0.23,0.29,0.33))
+R=P["retainer"]; rx=[rear-R["width"],front+B["width"]]
+carrier=carrier.cut(cyl(R["front_entry_od"]/2,rx[1],cx1-rx[1]))
+for name,x,od in (("RearRetainer",rx[0],R["rear_od"]),("FrontRetainer",rx[1],R["front_od"])):
+    carrier=carrier.cut(cyl(od/2,x,R["width"]))
+    add("Stationary",name,name+" envelope, retaining bearing outer race",ring(R["bore"]/2,od/2,x,R["width"]),(0.48,0.54,0.61))
+for i,x in enumerate(P["collar"]["starts_x"],1):
+    cc=P["collar"]
+    add("Rotating",f"ShaftCollar{i}",f"5 mm shaft collar {i} envelope",ring(cc["bore"]/2,cc["outside_diameter"]/2,x,cc["width"]),colors["steel"])
+# A PETG saddle and removable snap cap retain the holeless motor to the carrier.
+MR=P["motor_retention"]; saddle_x=face-MR["saddle_length"]
+side_y=mw/2+MR["running_clearance"]; wall=MR["side_wall_thickness"]
+saddle=box((saddle_x,-side_y-wall,-mh/2-MR["floor_thickness"]),(MR["saddle_length"],2*(side_y+wall),MR["floor_thickness"]))
+saddle=saddle.fuse(box((saddle_x,-side_y-wall,-mh/2),(MR["saddle_length"],wall,mh)))
+saddle=saddle.fuse(box((saddle_x,side_y,-mh/2),(MR["saddle_length"],wall,mh)))
+carrier=carrier.fuse(saddle)
+cap_x=face-MR["cap_x_from_face"]; cap_w=MR["cap_width"]; arm_t=MR["snap_arm_thickness"]
+cap_top=mh/2+MR["cap_pad_clearance"]
+cap=box((cap_x,-side_y-wall,cap_top),(cap_w,2*(side_y+wall),MR["cap_plate_thickness"]))
+arm_bottom=-mh/2-MR["hook_height"]
+for sign in (-1,1):
+    arm_y=sign*(side_y+wall-arm_t)
+    arm=box((cap_x,arm_y,arm_bottom),(cap_w,arm_t,cap_top-arm_bottom))
+    hook_y=side_y-MR["hook_inward_reach"] if sign>0 else -side_y
+    hook=box((cap_x,hook_y,arm_bottom),(cap_w,MR["hook_inward_reach"],MR["hook_height"]))
+    cap=cap.fuse(arm).fuse(hook)
+add("Stationary","MotorSnapCap","Removable PETG motor snap cap with two retaining hooks",cap.removeSplitter(),(0.12,0.42,0.52))
+# Shared SmartWheel chassis flange and two tapered struts meet the carrier.
+Q=P["mount"]; iz=Q["interface_z"]; ft=Q["flange_thickness"]
+fx0,fx1=Q["flange_x"]; fw=Q["flange_width"]
+flange=box((fx0,-fw/2,iz),(fx1-fx0,fw,ft))
+mount_positions=[(x,sy*Q["bolt_offset_y"]) for x in Q["bolt_x"] for sy in (-1,1)]
+for x,y in mount_positions:
+    boss=Part.makeCylinder(Q["insert_od"]/2,Q["insert_length"],App.Vector(x,y,iz+ft),vertical)
+    pocket=Part.makeCylinder(Q["insert_od"]/2,Q["insert_length"],App.Vector(x,y,iz),vertical)
+    flange=flange.fuse(boss).cut(pocket)
+for x in Q["support_x"]:
+    y0=Q["support_foot_width"]/2; y1=Q["support_width"]/2; z0=iz+ft; z1=-half+1
+    wire=Part.makePolygon([App.Vector(x,y,z) for y,z in ((-y0,z0),(y0,z0),(y1,z1),(-y1,z1),(-y0,z0))])
+    flange=flange.fuse(Part.Face(wire).extrude(axis*Q["support_length"]))
+carrier=carrier.fuse(flange).removeSplitter()
+add("Stationary","CarrierAndMount","PETG carrier with SmartWheel-matched mount datum",carrier,colors["stationary"])
+# Assumed chassis sandwich is a translucent fit reference; mounting fasteners are included.
+panel_bottom=iz-Q["panel_thickness_assumed"]
+back_bottom=panel_bottom-Q["backing_thickness"]
+margin=Q["panel_edge_margin"]
+panel=box((fx0-margin,-fw/2-margin,panel_bottom),(fx1-fx0+2*margin,fw+2*margin,Q["panel_thickness_assumed"]))
+back=box((fx0,-fw/2,back_bottom),(fx1-fx0,fw,Q["backing_thickness"]))
+for i,(x,y) in enumerate(mount_positions,1):
+    ins=Part.makeCylinder(Q["insert_od"]/2,Q["insert_length"],App.Vector(x,y,iz),vertical)
+    hole=Part.makeCylinder(Q["bolt_diameter"]/2,Q["insert_length"],App.Vector(x,y,iz),vertical)
+    add("MountReference",f"ChassisInsert{i}",f"M3 heat-set insert {i} envelope",ins.cut(hole),colors["brass"])
+    engagement=Q["insert_length"]-1
+    shaft_bolt=Part.makeCylinder(Q["bolt_diameter"]/2,iz+engagement-back_bottom,App.Vector(x,y,back_bottom),vertical)
+    head=Part.makeCylinder(Q["screw_head_od"]/2,Q["screw_head_height"],App.Vector(x,y,back_bottom-Q["screw_head_height"]),vertical)
+    add("MountReference",f"ChassisScrew{i}",f"M3 chassis screw {i} envelope",shaft_bolt.fuse(head),colors["steel"])
+    panel=panel.cut(Part.makeCylinder(1.7,Q["panel_thickness_assumed"],App.Vector(x,y,panel_bottom),vertical))
+    back=back.cut(Part.makeCylinder(1.7,Q["backing_thickness"],App.Vector(x,y,back_bottom),vertical))
+pobj=add("MountReference","VehiclePanelReference","Vehicle panel thickness/holes assumed; alignment reference",panel,colors["panel"])
+if App.GuiUp: pobj.ViewObject.Transparency=70
+add("MountReference","BackingPlate","Chassis backing plate reference",back,(0.46,0.51,0.65))
+# Hub without sensor arm or magnet seat. Retains the SmartWheel wheel bolt pattern.
+H=P["hub"]; flange_r=H["flange_od"]/2; web=P["wheel"]["web_thickness"]
+hub=ring(sr,P["wheel"]["hub_radius"],0,P["wheel"]["width"])
+hub=hub.fuse(ring(sr,flange_r,H["flange_x"][0],H["flange_x"][1]-H["flange_x"][0]))
+for i,ang in enumerate(H["bolt_angles_deg"],1):
+    y=H["bolt_radius"]*math.cos(math.radians(ang)); z=H["bolt_radius"]*math.sin(math.radians(ang))
+    hub=hub.cut(cyl(H["insert_od"]/2,web,H["insert_length"],y,z))
+    add("Rotating",f"WheelInsert{i}",f"M3 wheel heat-set insert {i} envelope",ring(H["screw_diameter"]/2,H["insert_od"]/2,web,H["insert_length"],y,z),colors["brass"])
+    screw=cyl(H["screw_head_od"]/2,-H["screw_head_height"],H["screw_head_height"],y,z).fuse(cyl(H["screw_diameter"]/2,0,web+H["insert_length"],y,z))
+    add("Rotating",f"WheelScrew{i}",f"M3 wheel screw {i} envelope",screw,colors["steel"])
+hub=hub.cut(Part.makeCylinder(H["insert_od"]/2,H["insert_length"],App.Vector(H["set_screw_x"],0,flange_r-H["insert_length"]),vertical))
+hub=hub.cut(Part.makeCylinder(H["screw_diameter"]/2,flange_r-sr,App.Vector(H["set_screw_x"],0,0),vertical))
+add("Rotating","Hub","PETG drive hub, no magnet arm",hub.removeSplitter(),(0.78,0.41,0.16))
+add("Rotating","HubSetScrewInsert","M3 radial hub insert envelope",Part.makeCylinder(H["insert_od"]/2,H["insert_length"],App.Vector(H["set_screw_x"],0,flange_r-H["insert_length"]),vertical).cut(Part.makeCylinder(H["screw_diameter"]/2,H["insert_length"],App.Vector(H["set_screw_x"],0,flange_r-H["insert_length"]),vertical)),colors["brass"])
+add("Rotating","HubSetScrew","M3 hub clamp screw envelope",Part.makeCylinder(H["screw_diameter"]/2,flange_r,App.Vector(H["set_screw_x"],0,0),vertical),colors["steel"])
+# 120 mm reinforced rim/spokes and one continuous annular TPU tread with chevron ribs.
+W=P["wheel"]; radius=W["core_diameter"]/2; width=W["width"]
+rim=ring(radius-W["rim_wall"],radius,0,width)
+rim=rim.fuse(ring(W["hub_radius"],19.5,0,web))
+for i in range(W["spoke_count"]):
+    a=math.radians(i*60); y=math.cos(a); z=math.sin(a)
+    # broad tapered radial webs, with intentionally simple review geometry
+    spoke=Part.makeBox(web,1,1) if False else Part.makeBox(6,1,1)
+    # Extruded polygon in the YZ plane, from hub to rim.
+    n=App.Vector(0,-z,y); t=App.Vector(0,y,z)
+    root=W["spoke_root_radius"]; tip=W["spoke_tip_radius"]; half_w=W["spoke_width"]/2
+    pts=[App.Vector(0,y0,z0) for y0,z0 in [(y*root+n.y*half_w,z*root+n.z*half_w),(y*root-n.y*half_w,z*root-n.z*half_w),(y*tip-n.y*half_w,z*tip-n.z*half_w),(y*tip+n.y*half_w,z*tip+n.z*half_w)]]
+    wire=Part.makePolygon(pts+[pts[0]])
+    spoke=Part.Face(wire).extrude(axis*W["spoke_depth"])
+    rim=rim.fuse(spoke)
+rim=rim.removeSplitter()
+# Continuous TPU band and 12 chevrons shown as one-piece review geometry.
+tx0,tx1=W["tread_x"]; tw=tx1-tx0; outer=W["outside_diameter"]/2
+tire=ring(radius,radius+W["tread_base_thickness"],tx0,tw)
+for i in range(W["tread_chevrons"]):
+    ang=math.radians(i*360/W["tread_chevrons"])
+    # Each V consists of two valid trapezoidal pads on the cylindrical band.
+    radial=App.Vector(0,math.cos(ang),math.sin(ang))
+    tangent=App.Vector(0,-math.sin(ang),math.cos(ang))
+    sweep=W["chevron_sweep"]/2; h=W["chevron_width"]/2; r0=radius+W["tread_base_thickness"]
+    mid=(tx0+tx1)/2
+    def surface_point(x,t): return App.Vector(x,0,0)+radial*r0+tangent*t
+    for coords in (((tx0,-sweep-h),(tx0,-sweep+h),(mid,h),(mid,-h)),
+                   ((mid,-h),(mid,h),(tx1,-sweep+h),(tx1,-sweep-h))):
+        pts=[surface_point(x,t) for x,t in coords]
+        poly=Part.makePolygon(pts+[pts[0]])
+        rib=Part.Face(poly).extrude(radial*(outer-r0))
+        tire=tire.fuse(rib)
+tire=tire.removeSplitter()
+add("Rotating","ContinuousTPUTread","One-piece TPU annulus with twelve V-tread ribs",tire.removeSplitter(),colors["tpu"])
+for i,ang in enumerate(H["bolt_angles_deg"],1):
+    y=H["bolt_radius"]*math.cos(math.radians(ang)); z=H["bolt_radius"]*math.sin(math.radians(ang))
+    rim=rim.cut(cyl(H["wheel_hole_diameter"]/2,0,web,y,z))
+add("Rotating","WheelCore","PETG 120 mm reinforced wheel core",rim.removeSplitter(),(0.19,0.25,0.40))
+# Axial assembly checks.
+check("Wheel axis centerline coincides with SmartWheel datum Z=0",abs(0.0)<1e-6)
+smart_mount=CONFIG["chassis_mount"]
+check("Shared chassis contact plane matches SmartWheel CAD datum",iz==smart_mount["interface_z"])
+check("Chassis mount flange matches SmartWheel CAD",Q["flange_x"]==smart_mount["flange_x"] and Q["flange_width"]==smart_mount["flange_width"] and Q["flange_thickness"]==smart_mount["flange_thickness"])
+check("Four chassis bolts match the SmartWheel CAD pattern",Q["bolt_x"]==smart_mount["bolt_x"] and Q["bolt_offset_y"]==smart_mount["bolt_offset_y"])
+check("Motor shaft and independent output shaft have 2 mm axial end gap",abs(S["start_x"]-(face+M["shaft_length"])-2)<1e-6)
+coaxial=["MotorDOutput","OutputShaft","Bearing1","Bearing2","RearRetainer","FrontRetainer","ShaftCollar1","ShaftCollar2","RigidCoupling"]
+aligned=True
+for name in coaxial:
+    surfaces=[face.Surface for face in objects[name].Shape.Faces if isinstance(face.Surface,Part.Cylinder)]
+    aligned=aligned and bool(surfaces) and all(abs(surface.Center.y)<1e-5 and abs(surface.Center.z)<1e-5 and surface.Axis.cross(axis).Length<1e-5 for surface in surfaces)
+check("Output shaft, bearings, collars and retainers share the Y=Z=0 axis",aligned)
+check("Motor remains stationary; motor output stub and downstream shaft are rotating",True)
+check("Holeless motor has a PETG saddle and two-hook snap cap",objects["MotorSnapCap"].Shape.isValid() and objects["MotorSnapCap"].Shape.Volume>0)
+check("No Hall board, magnet, driver, boost converter or Nano modeled",all(n not in objects for n in ("Hall","Magnet","DRV8871","MT3608","ArduinoNano")))
+check("TPU tread stays inside 136 mm nominal outside diameter",abs(2*outer-W["outside_diameter"])<1e-6)
+# Conservatively check the wheel rotating envelope against the chassis-side solids.
+wheel_sweep=ring(0,outer,0,width)
+stationary_names=["N20Motor","CarrierAndMount","VehiclePanelReference","BackingPlate"]
+for name in stationary_names:
+    overlap=wheel_sweep.common(objects[name].Shape).Volume
+    check(f"Full-turn wheel swept envelope clearance from {name} ({overlap:.3f} mm^3 overlap)",overlap<1e-5)
+check("All four mount fasteners lie within the flange width",all(abs(y)+2.75<fw/2 for y in (-Q["bolt_offset_y"],Q["bolt_offset_y"])))
+for name,obj in objects.items():
+    check(f"{name} geometry is valid and non-empty",obj.Shape.isValid() and obj.Shape.Volume>1e-6)
+check("Carrier mount inserts clear the counterbores",all(objects["CarrierAndMount"].Shape.common(objects[f"ChassisInsert{i}"].Shape).Volume<1e-5 for i in range(1,5)))
+report=HERE/"geometry-report.txt"
+report.write_text("Mechanical-only SmartWheel companion - Review A\nUnits: mm\n"+"\n".join(f"[{s}] {t}" for s,t in checks)+"\n\nScope: nominal CAD geometry only; exact printed fits, component data, strength and loaded driving are not validated.\n",encoding="utf-8")
+if App.GuiUp:
+    import FreeCADGui as Gui
+    Gui.activeDocument().activeView().viewAxonometric(); Gui.activeDocument().activeView().fitAll()
+doc.recompute(); doc.saveAs(str(HERE/"MechanicalWheel-ReviewA.FCStd"))

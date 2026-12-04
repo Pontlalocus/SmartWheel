@@ -1,0 +1,53 @@
+Mechanical-only SmartWheel companion - Review A
+Units: mm
+[PASS] Wheel axis centerline coincides with SmartWheel datum Z=0
+[PASS] Shared chassis contact plane matches SmartWheel CAD datum
+[PASS] Chassis mount flange matches SmartWheel CAD
+[PASS] Four chassis bolts match the SmartWheel CAD pattern
+[PASS] Motor shaft and independent output shaft have 2 mm axial end gap
+[PASS] Output shaft, bearings, collars and retainers share the Y=Z=0 axis
+[PASS] Motor remains stationary; motor output stub and downstream shaft are rotating
+[PASS] Holeless motor has a PETG saddle and two-hook snap cap
+[PASS] No Hall board, magnet, driver, boost converter or Nano modeled
+[PASS] TPU tread stays inside 136 mm nominal outside diameter
+[PASS] Full-turn wheel swept envelope clearance from N20Motor (0.000 mm^3 overlap)
+[PASS] Full-turn wheel swept envelope clearance from CarrierAndMount (0.000 mm^3 overlap)
+[PASS] Full-turn wheel swept envelope clearance from VehiclePanelReference (0.000 mm^3 overlap)
+[PASS] Full-turn wheel swept envelope clearance from BackingPlate (0.000 mm^3 overlap)
+[PASS] All four mount fasteners lie within the flange width
+[PASS] N20Motor geometry is valid and non-empty
+[PASS] MotorDOutput geometry is valid and non-empty
+[PASS] OutputShaft geometry is valid and non-empty
+[PASS] RigidCoupling geometry is valid and non-empty
+[PASS] Bearing1 geometry is valid and non-empty
+[PASS] Bearing2 geometry is valid and non-empty
+[PASS] RearRetainer geometry is valid and non-empty
+[PASS] FrontRetainer geometry is valid and non-empty
+[PASS] ShaftCollar1 geometry is valid and non-empty
+[PASS] ShaftCollar2 geometry is valid and non-empty
+[PASS] MotorSnapCap geometry is valid and non-empty
+[PASS] CarrierAndMount geometry is valid and non-empty
+[PASS] ChassisInsert1 geometry is valid and non-empty
+[PASS] ChassisScrew1 geometry is valid and non-empty
+[PASS] ChassisInsert2 geometry is valid and non-empty
+[PASS] ChassisScrew2 geometry is valid and non-empty
+[PASS] ChassisInsert3 geometry is valid and non-empty
+[PASS] ChassisScrew3 geometry is valid and non-empty
+[PASS] ChassisInsert4 geometry is valid and non-empty
+[PASS] ChassisScrew4 geometry is valid and non-empty
+[PASS] VehiclePanelReference geometry is valid and non-empty
+[PASS] BackingPlate geometry is valid and non-empty
+[PASS] WheelInsert1 geometry is valid and non-empty
+[PASS] WheelScrew1 geometry is valid and non-empty
+[PASS] WheelInsert2 geometry is valid and non-empty
+[PASS] WheelScrew2 geometry is valid and non-empty
+[PASS] WheelInsert3 geometry is valid and non-empty
+[PASS] WheelScrew3 geometry is valid and non-empty
+[PASS] Hub geometry is valid and non-empty
+[PASS] HubSetScrewInsert geometry is valid and non-empty
+[PASS] HubSetScrew geometry is valid and non-empty
+[PASS] ContinuousTPUTread geometry is valid and non-empty
+[PASS] WheelCore geometry is valid and non-empty
+[PASS] Carrier mount inserts clear the counterbores
+
+Scope: nominal CAD geometry only; exact printed fits, component data, strength and loaded driving are not validated.

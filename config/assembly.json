@@ -46,5 +46,21 @@
   "carrier_reinforcement": {"rear_rib_x": -37.5, "rear_rib_length": 13, "rear_rib_inner_y": 2.6, "rear_rib_width": 4, "rear_rib_base_z": 8.5, "rear_rib_height": 3.5},
   "carrier_print_review": {"nano_lap_start_y": 20, "nano_lap_end_y": 27, "nano_lap_contact_z": 2, "pad_radius": 4, "pad_top_z": 6, "bore_radius": 1.1, "bolt_length": 10, "head_radius": 2, "head_height": 2, "nut_radius": 2.4, "nut_height": 1.6},
   "continuous_tread_review": {"web_thickness": 0.9},
-  "mass_target_g": 150
+  "mass_target_g": 150,
+  "mechanical_only_review": {
+    "units": "mm",
+    "minimum_printed_corner_radius_target": 0.5,
+    "wheel": {"outside_diameter": 136, "core_diameter": 120, "width": 55, "rim_wall": 2.4, "hub_radius": 10, "mounting_ring_radius": 19.5, "web_thickness": 4, "spoke_count": 6, "spoke_root_radius": 17, "spoke_tip_radius": 59, "spoke_width": 12, "spoke_depth": 6, "tread_x": [5.5, 49.5], "tread_base_thickness": 1.4, "tread_chevrons": 12, "chevron_sweep": 8, "chevron_width": 3.2, "tread_web": 0.9},
+    "motor": {"body": [26, 12, 10], "face_x": -55, "shaft_diameter": 3, "shaft_length": 10, "flat_height": 2.5},
+    "motor_retention": {"saddle_length": 22, "floor_thickness": 3, "side_wall_thickness": 2.3, "running_clearance": 0.2, "cap_x_from_face": 15, "cap_width": 8, "cap_plate_thickness": 2.5, "cap_pad_clearance": 1, "snap_arm_thickness": 1.4, "snap_arm_outer_y": 8.0, "hook_inward_reach": 1.1, "hook_height": 1.2},
+    "coupling": {"x": -53, "length": 15, "outside_diameter": 10, "motor_bore_depth": 9, "shaft_bore_depth": 6},
+    "shaft": {"diameter": 5, "start_x": -43, "end_x": 12, "flat_x": [5, 9], "flat_z": 2.2},
+    "bearing": {"bore": 5, "outside_diameter": 11, "width": 5, "starts_x": [-32, -11]},
+    "retainer": {"bore": 10.4, "width": 0.8, "rear_od": 14.9, "front_od": 12.1, "front_entry_od": 11.2},
+    "collar": {"bore": 5, "outside_diameter": 10, "width": 4, "starts_x": [-37.4, -5.4]},
+    "carrier": {"x": [-55, -4.5], "half_width": 9, "bore": 7, "bearing_shoulder_bore": 3.25},
+    "hub": {"flange_od": 36, "flange_x": [4, 10], "bolt_radius": 14, "bolt_angles_deg": [60, 180, 300], "wheel_hole_diameter": 3.4, "insert_od": 4.6, "insert_length": 5, "screw_diameter": 3, "screw_head_od": 5.5, "screw_head_height": 2, "set_screw_x": 7},
+    "mount": {"interface_z": -20, "flange_x": [-59, -11], "flange_width": 44, "flange_thickness": 4, "support_x": [-55, -23], "support_length": 8, "support_width": 14, "support_foot_width": 26, "support_top_inset": 1, "bolt_x": [-53, -17], "bolt_offset_y": 17, "insert_od": 4.6, "insert_length": 5, "bolt_diameter": 3, "screw_head_od": 5.5, "screw_head_height": 2, "panel_edge_margin": 5, "panel_thickness_assumed": 3, "backing_thickness": 2},
+    "source_status": {"verified": ["685 bearing nominal envelope 5x11x5 from selected listing", "SmartWheel shared mounting datum and bolt pattern from current project CAD"], "assumed": ["N20 motor body envelope", "motor saddle and snap cap dimensions and strain", "shaft/coupler and collars", "bearing retainer geometry", "vehicle body thickness and actual hole pattern", "wheel core and TPU tread fit"]}
+  }
 }

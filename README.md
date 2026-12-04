@@ -21,3 +21,7 @@ The [wiring guide](electronics/README.md) includes the board-to-board diagram, p
 Run [SimulateRotation.FCMacro](cad/SimulateRotation.FCMacro) in FreeCAD to animate the wheel, driveline and magnet about the X axis. It creates a separate, unsaved simulation document and starts playback at 100 RPM. Use the speed control for slow motion, **Pause** to inspect the pose, or **Reset** to return to 0 degrees. Closing the controls stops playback.
 
 This kinematic preview prescribes rotation speed and holds the carrier, motor housing and electronics fixed. Torque, acceleration under load, bearing friction, tire contact and grass traction are outside the model.
+
+## Mechanical-only wheel variant
+
+The electronics-free companion module is under review in [studies/mechanical-only](studies/mechanical-only/README.md). Its editable FreeCAD assembly, build/render macros, geometry report, and assembled/exploded views are included. It shares the SmartWheel wheel-axis and vehicle mounting datums. The actual square chassis dimensions still need confirmation; this variant is not manufacturing-approved and has no STL files.

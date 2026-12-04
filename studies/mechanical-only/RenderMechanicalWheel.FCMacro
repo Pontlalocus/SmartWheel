@@ -1,0 +1,32 @@
+"""Create review-only assembled and exploded raster views from the native FCStd."""
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+
+HERE=Path(__file__).resolve().parent
+doc=App.openDocument(str(HERE/"MechanicalWheel-ReviewA.FCStd"))
+view=Gui.activeDocument().activeView()
+colors={"CarrierAndMount":(0.15,0.53,0.65),"MotorSnapCap":(0.12,0.42,0.52),"N20Motor":(0.34,0.37,0.40),"MotorDOutput":(0.72,0.76,0.80),"OutputShaft":(0.72,0.76,0.80),"RigidCoupling":(0.82,0.61,0.32),"WheelCore":(0.19,0.25,0.40),"ContinuousTPUTread":(0.29,0.48,0.26),"Hub":(0.78,0.41,0.16),"VehiclePanelReference":(0.73,0.54,0.33),"BackingPlate":(0.46,0.51,0.65)}
+for obj in doc.Objects:
+    if hasattr(obj,"Shape") and not obj.Shape.isNull():
+        obj.ViewObject.Visibility=True
+        if obj.Name in colors: obj.ViewObject.ShapeColor=colors[obj.Name]
+        elif "Insert" in obj.Name: obj.ViewObject.ShapeColor=(0.82,0.64,0.25)
+        elif "Screw" in obj.Name or "Bearing" in obj.Name or "Retainer" in obj.Name or "Collar" in obj.Name: obj.ViewObject.ShapeColor=(0.66,0.70,0.75)
+        if obj.Name in ("VehiclePanelReference","BackingPlate"): obj.ViewObject.Transparency=80
+view.viewAxonometric(); view.fitAll(); Gui.updateGui()
+doc.recompute(); doc.save()
+view.saveImage(str(HERE/"mechanical-wheel-assembled.png"),1600,1100,"Current")
+# Explode the hub and tire/wheel stack outboard along the wheel axis for readability.
+shifts={"WheelCore":32,"ContinuousTPUTread":48,"Hub":18}
+for obj in doc.Objects:
+    if obj.Name.startswith("WheelInsert") or obj.Name.startswith("WheelScrew"): shifts[obj.Name]=32
+    if obj.Name.startswith("WheelCore"): shifts[obj.Name]=32
+for name,dx in shifts.items():
+    obj=doc.getObject(name)
+    if obj: obj.Placement.Base.x += dx
+view.fitAll(); Gui.updateGui()
+view.saveImage(str(HERE/"mechanical-wheel-exploded.png"),1600,1100,"Current")
+App.closeDocument(doc.Name)
+Gui.getMainWindow().close()
+

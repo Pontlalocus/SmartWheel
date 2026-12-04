@@ -152,6 +152,26 @@ The continuous mounting ring is 39 mm OD with the existing 20 mm hub opening and
 
 Harness endpoints are provisional landing zones derived from the model and the board devices. The schematic uses the labeled terminals. Route cylinders model 1.05 mm outside diameter for signal and logic branches and 1.60 mm for the power and motor runs. Select actual wire gauges from tested current, length, and connector specifications. [Wiring configuration](../config/wiring.json)
 
+## Mechanical-only companion module — review A
+
+| Feature | Review dimension | Evidence/status |
+| --- | ---: | --- |
+| Wheel axis center | Z = 0 | Shared nominal datum from SmartWheel CAD |
+| Chassis contact plane | Z = -20 | Shared nominal datum from SmartWheel CAD |
+| Mounting flange | 48 × 44 × 4 | Shared SmartWheel CAD; recheck physical vehicle |
+| Chassis hole pattern | 36 × 34, four M3 | Shared SmartWheel CAD; actual body holes unverified |
+| Vehicle panel and backing | 3 and 2 thick | Assumptions for the mount reference only |
+| Motor retention saddle | 22 mm long, 3 mm floor, 0.2 mm side clearance | Reused nominal snap-mount parameters; actual motor needs measurement |
+| Motor cap | 8 mm clamp width, 1.4 mm snap arms, paired lower hooks | Preliminary PETG snap envelope, not strain or fatigue validated |
+| Wheel core / assembled tread OD | 120 / 136 | Existing SmartWheel grass-wheel target |
+| Tread | One-piece TPU ring with twelve V ribs | Review geometry, fit and retention unverified physically |
+| Wheel-drive shaft | 5 diameter, 55 long | Project nominal; purchase dimension not verified |
+| Bearings | Two 685, 5 × 11 × 5 | Nominal selected bearing envelope |
+| Mount screw | M3 × 12 candidate | Derived from assumed panel/backing stack; confirm after measuring vehicle |
+| Printed edge corner target | 0.5 radius minimum | Required prior to manufacturing; not verified on every review-model edge |
+
+The source of record is the `mechanical_only_review` object in [`config/assembly.json`](../config/assembly.json). Motor body, coupling, collar, retainer and hub insert geometry remain assumed; refer to its `source_status` field. This module omits all electronics, Hall sensing and magnet hardware. It is a review assembly and has no manufacturing STL output.
+
 ## Received DRV8871 dimensional reference
 
 Owner measurements supplied December 4, 2026, in millimeters.
