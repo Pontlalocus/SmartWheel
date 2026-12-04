@@ -1,0 +1,6 @@
+variant,board_in_existing_local_frame,intersecting_object,volume_mm3
+v01,DRV8871,Carrier,73.518
+v01,MT3608,Carrier,47.702
+v01,HallBreakout,Carrier,35.21
+v01,HallBreakout,Hub,1.47
+v01,HallBreakout,Magnet,0.925

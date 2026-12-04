@@ -8,7 +8,8 @@ import FreeCAD as App
 import Part
 
 HERE = Path(__file__).resolve().parent
-config = json.loads((HERE.parent / "config" / "assembly.json").read_text())
+config = globals().get("review_config") or json.loads((HERE.parent / "config" / "assembly.json").read_text())
+output_dir = globals().get("review_output", HERE)
 if config["units"] != "mm":
     raise ValueError("Assembly dimensions must use millimeters.")
 
@@ -154,11 +155,11 @@ for index, (x, width) in enumerate(((rear_shim_x, rear_shim_width),
     add(rotating, f"AxialShim{index}", f"Provisional inner-race shim {index}",
         ring(shim["bore"] / 2, shim["outside_diameter"] / 2, x, width),
         (0.64, 0.68, 0.44))
-for start, size in [
+for start, size in config.get("carrier_shelves", [
     ((-40, -29, -7), (27, 29 - half, 2)),
     ((-42, half, -7), (36, 29 - half, 2)),
     ((-10.6, half, -4), (2, 39 - half, 8)),
-]:
+]):
     housing = housing.fuse(rounded_box(start, size))
 header = config["header"]
 header_x, header_y = header["center"]
@@ -335,11 +336,13 @@ nano = config["nano_mount"]
 nano_x, nano_y, nano_z = board_specs["ArduinoNano"]["origin"]
 nano_length, nano_width, nano_height = board_specs["ArduinoNano"]["size"]
 nano_bridge_top = nano["bridge_z"] + nano["bridge_thickness"]
+nano_features = []
 for x in nano["bridge_x"]:
     bridge = rounded_box((x, nano["bridge_start_y"], nano["bridge_z"]),
                          (nano["bridge_width"], nano_y + nano_width + 2 - nano["bridge_start_y"],
                           nano["bridge_thickness"]))
     housing = housing.fuse(bridge)
+    nano_features.append(bridge)
     gusset_start = nano["bridge_start_y"]
     gusset_bottom = nano_bridge_top - corner_radius
     vertices = [App.Vector(x, y, z) for y, z in
@@ -349,14 +352,19 @@ for x in nano["bridge_x"]:
     gusset = Part.Face(Part.makePolygon(vertices + [vertices[0]])).extrude(axis * nano["bridge_width"])
     upper_edges = [edge for edge in gusset.Edges if edge.CenterOfMass.z > nano_bridge_top + corner_radius
                    and edge.BoundBox.XLength < 1e-6]
-    housing = housing.fuse(gusset.makeFillet(corner_radius, upper_edges))
+    rib = gusset.makeFillet(corner_radius, upper_edges)
+    housing = housing.fuse(rib)
+    nano_features.append(rib)
 for y in (nano_y - 1.7, nano_y + nano_width - 0.8):
     rail = rounded_box((nano_x, y, nano_bridge_top), (nano_length, 2.5, nano_z - nano_bridge_top))
     housing = housing.fuse(rail)
+    nano_features.append(rail)
 
 identity = App.Rotation()
 flipped = App.Rotation(axis, 180)
 hall_orientation = App.Rotation(App.Vector(0, 1, 0), App.Vector(0, 0, 1), axis, "ZXY")
+if hall.get("connector_outward"):
+    hall_orientation = App.Rotation(axis, 180).multiply(hall_orientation)
 mt_x, mt_y, mt_z = board_specs["MT3608"]["origin"]
 mt_length, mt_width, mt_height = board_specs["MT3608"]["size"]
 pcb_frames = {
@@ -374,6 +382,7 @@ def mount_boards(carrier_shape):
     pcb_shapes = {}
     snap_flex = {}
     for name, (base, orientation, (length, width), height) in pcb_frames.items():
+        pcb_thickness = board_specs.get(name, {}).get("thickness", snap_board["pcb_thickness"])
         placement = App.Placement(base, orientation)
         substrate = box((0, 0, 0), (length, width, pcb_thickness))
         if height > pcb_thickness:
@@ -422,6 +431,8 @@ def mount_boards(carrier_shape):
                 clip = clip.fuse(stop)
             clip.Placement = placement
             carrier_shape = carrier_shape.fuse(clip)
+            if name == "ArduinoNano":
+                nano_features.append(clip)
             delta = hook_projection - gap + snap_board["fit_allowance"]
             flex_y = arm_y - delta if side < 0 else arm_y + thickness
             flex = box((tip_x, flex_y, arm_bottom), (2, delta, arm_top - arm_bottom))
@@ -431,6 +442,9 @@ def mount_boards(carrier_shape):
 
 
 housing, pcb_shapes, snap_flex = mount_boards(housing)
+if "review_reliefs" in globals():
+    housing, measured_shapes = review_reliefs(housing, pcb_frames, nano_features)
+    pcb_shapes.update(measured_shapes)
 chassis_reference = group("ChassisReference", "Chassis-side parts and assumed panel")
 panel_feature = add(chassis_reference, "ChassisPanelReference", "Assumed chassis panel thickness",
                     panel.removeSplitter(), (0.73, 0.54, 0.33))
@@ -609,7 +623,8 @@ clearance_spaces = [
     ("NanoUsbAccess", "Arduino Nano rear USB access", nano_usb, set()),
     ("HeaderPlugAccess", "Header mating and unplugging", mating_space, {"Connector5Pin"}),
 ]
-clearance_spaces.extend((name + "SolderWindow", name + " solder-side relief", space, set())
+clearance_spaces.extend((name + "SolderWindow", name + " solder-side relief", space,
+                         {name} if name in globals().get("measured_shapes", {}) else set())
                         for name, space in board_solder_spaces.items())
 wiring = group("WiringClearance", "Provisional wiring clearance envelopes")
 for name, label, space, _ in clearance_spaces:
@@ -638,7 +653,10 @@ checks.append(f"FreeCAD runtime: {version}")
 checks.append(f"GUI macro execution: {bool(App.GuiUp)}")
 tolerance = 1e-4
 for name, obj in objects.items():
-    check(f"{name} is one valid solid", obj.Shape.isValid() and len(obj.Shape.Solids) == 1)
+    if name in globals().get("measured_shapes", {}):
+        check(f"{name} has valid component solids", obj.Shape.isValid() and len(obj.Shape.Solids) > 0)
+    else:
+        check(f"{name} is one valid solid", obj.Shape.isValid() and len(obj.Shape.Solids) == 1)
 
 for name in ("Carrier", "Wheel", "Hub", "MotorClampCap", "MotorClampPad", "ChassisBacking"):
     surfaces = [face.Surface for face in objects[name].Shape.Faces]
@@ -803,7 +821,9 @@ checks.append("Scope: nominal CAD only. Threads, unmodeled mounting hardware, ca
 if App.GuiUp:
     Gui.activeDocument().activeView().viewAxonometric()
     Gui.activeDocument().activeView().fitAll()
-doc.saveAs(str(HERE / "SmartWheelV3.FCStd"))
-(HERE / "geometry-report.txt").write_text("\n".join(checks) + "\n", encoding="utf-8")
+if "review_finish" in globals():
+    review_finish(doc, sweeps, checks)
+doc.saveAs(str(output_dir / "SmartWheelV3.FCStd"))
+(output_dir / "geometry-report.txt").write_text("\n".join(checks) + "\n", encoding="utf-8")
 if failures:
     raise RuntimeError("Geometry checks flagged items. See geometry-report.txt.")

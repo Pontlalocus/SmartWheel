@@ -207,3 +207,7 @@ These locations and footprints need physical verification along with terminal of
 The top and oblique photographs show three connector pins pointing left, the Hall package on three leads pointing right, and two mounting holes near the right-hand corners. The model takes the left PCB edge as X = 0 and centers both pin rows in Y provisionally. The connector pin axes are at X = 2.3 mm, so the tips project 5.7 mm past the left PCB edge. The sensor's 14 mm run is provisionally drawn from the bend to the tip of the Hall package, which places the tip 6.5 mm beyond the right PCB edge. Confirm the X datum of the 14 mm run and the Hall sensing face location before setting the magnet gap.
 
 The 7.25 and 4.04 mm heights start at the respective solder extremities. The model provisionally allocates 0.6 mm below the PCB to each solder envelope. Connector and sensor outlines and leads are simplified. The sensor bend at X = 11.7 mm, the two Ø2.4 mm holes, and their center offsets of 2.0 mm from the right edge and 1.9 mm from the adjacent upper or lower edge are photo estimates. Verify these before locating the carrier or its holes.
+
+## Carrier print-study dimensions
+
+The study variant uses the received board references for the DRV8871, MT3608 and A3144. The new 7 mm lap, two 2.2 mm clearance bores and M2 × 10 fastener envelopes are design values pending physical fit and load tests. The original assembly dimensions above describe the released carrier. [Fit audit and print study](../studies/carrier/README.md)
