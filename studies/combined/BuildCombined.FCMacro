@@ -1,0 +1,53 @@
+"""Build the revised electronics carrier with the one-piece TPU tread."""
+from pathlib import Path
+import runpy
+from zipfile import ZipFile
+
+import FreeCAD as App
+
+HERE = Path(__file__).resolve().parent
+assembly = HERE / "SmartWheelV3.FCStd"
+report = HERE / "geometry-report.txt"
+view_state = None
+if not App.GuiUp and assembly.exists():
+    with ZipFile(assembly) as archive:
+        if "GuiDocument.xml" in archive.namelist():
+            view_state = archive.read("GuiDocument.xml")
+
+runpy.run_path(
+    str(HERE.parent / "carrier" / "build_review.py"),
+    init_globals={"review_output": HERE, "continuous_tread_review": True, "v02_board_clips": True},
+)
+
+# Check the persisted B-rep. FreeCAD can report an orientation error that is
+# absent from the in-memory carrier after the Nano-tray split.
+for doc in list(App.listDocuments().values()):
+    if doc.FileName and Path(doc.FileName).resolve() == assembly:
+        App.closeDocument(doc.Name)
+doc = App.openDocument(str(assembly))
+carrier = doc.Carrier.Shape.copy()
+volume = carrier.Volume
+repaired = not carrier.isValid()
+if repaired:
+    carrier.fix(0.00001, 0.000001, 0.001)
+    if not carrier.isValid() or len(carrier.Solids) != 1 or abs(carrier.Volume - volume) > 1e-6:
+        raise RuntimeError("Carrier repair failed the solid or volume check.")
+    doc.Carrier.Shape = carrier
+    doc.recompute()
+    doc.save()
+App.closeDocument(doc.Name)
+
+if view_state is not None:
+    with ZipFile(assembly, "a") as archive:
+        if "GuiDocument.xml" not in archive.namelist():
+            archive.writestr("GuiDocument.xml", view_state)
+doc = App.openDocument(str(assembly))
+try:
+    carrier = doc.Carrier.Shape
+    if not carrier.isValid() or len(carrier.Solids) != 1 or abs(carrier.Volume - volume) > 1e-6:
+        raise RuntimeError("Carrier failed validation after reopening the saved assembly.")
+finally:
+    App.closeDocument(doc.Name)
+with report.open("a", encoding="utf-8") as output:
+    detail = " after a B-rep orientation repair with unchanged volume" if repaired else ""
+    output.write(f"PASS  Saved Carrier reopens as one valid solid{detail}.\n")

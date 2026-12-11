@@ -1,0 +1,49 @@
+"""Render approval views from the saved v0.2 assembly."""
+from pathlib import Path
+import json
+import sys
+
+import FreeCAD as App
+import Part
+
+RELEASE = Path(__file__).resolve().parent
+ROOT = RELEASE.parents[1]
+sys.path.insert(0, str(ROOT / "studies" / "carrier"))
+from render_models import BASE, COLORS, OFFSETS, render
+
+doc = App.openDocument(str(RELEASE / "cad" / "SmartWheel-v0.2.FCStd"))
+out = RELEASE / "views"
+COLORS.update(Wheel="#485d78", ContinuousTread="#41866e", Hub="#c77f42",
+              Coupling="#b29b61", OutputShaft="#8499ac", Magnet="#c3424c")
+
+carrier_legend = [("Carrier", "Carrier"), ("NanoTray", "Nano tray"), ("DRV8871", "Motor driver"),
+                  ("MT3608", "Boost converter"), ("ArduinoNano", "Arduino Nano"),
+                  ("HallBreakout", "Hall board")]
+render(doc, BASE, out / "carrier-exploded.png", "Smart Wheel v0.2 | Revised board clips",
+       carrier_legend, OFFSETS)
+
+drive = ["MotorHousing", "MotorClampCap", "Coupling", "OutputShaft", "Hub", "Magnet",
+         "Wheel", "ContinuousTread"]
+shifts = {**OFFSETS, "MotorHousing": (-46, 0, 1), "MotorClampCap": (-36, 0, 23),
+          "Coupling": (-8, -10, 5), "OutputShaft": (10, -25, -20),
+          "Hub": (48, 0, 0), "Magnet": (48, 0, 0),
+          "Wheel": (118, 0, 0), "ContinuousTread": (224, 0, 0)}
+render(doc, list(dict.fromkeys(BASE + drive)), out / "assembly-exploded.png",
+       "Smart Wheel v0.2 | Exploded assembly",
+       carrier_legend + [("Wheel", "PETG core"), ("ContinuousTread", "One-piece TPU tread")], shifts)
+
+config = json.loads((ROOT / "config" / "assembly.json").read_text())
+x, y, z = config["boards"]["ArduinoNano"]["origin"]
+length, width, _ = config["boards"]["ArduinoNano"]["size"]
+snap = config["pcb_snaps"] | config["pcb_snaps_v02"]
+start = x + (length - snap["beam_length"]) / 2
+clip_end = y + width + snap["side_gap"] + snap["beam_thickness"]
+crop = Part.makeBox(snap["beam_length"] + snap["root_length"] + 2, 5, 8,
+                    App.Vector(start - snap["root_length"] - 1, clip_end - 4, z - 3))
+clip = doc.addObject("Part::Feature", "ClipDetail")
+clip.Shape = doc.NanoTray.Shape.common(crop)
+COLORS["ClipDetail"] = COLORS["NanoTray"]
+render(doc, ["ClipDetail"], out / "nano-clip-detail.png",
+       "Nano tray | Actual clip section from the CAD",
+       [("ClipDetail", "1.8 mm flex arm · 0.60 mm relief · 2.6 mm hook")])
+App.closeDocument(doc.Name)

@@ -1,0 +1,70 @@
+{
+  "assembly": "SmartWheel-v0.2.FCStd",
+  "units": "mm",
+  "parts": [
+    {
+      "cad_object": "Carrier",
+      "file": "parts/carrier.FCStd",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 29145.592
+    },
+    {
+      "cad_object": "NanoTray",
+      "file": "parts/nano-tray.FCStd",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 2977.95
+    },
+    {
+      "cad_object": "Wheel",
+      "file": "parts/wheel-core.FCStd",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 65844.227
+    },
+    {
+      "cad_object": "Hub",
+      "file": "parts/hub-magnet-arm.FCStd",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 7875.885
+    },
+    {
+      "cad_object": "MotorClampCap",
+      "file": "parts/motor-snap-cap.FCStd",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 904.109
+    },
+    {
+      "cad_object": "ContinuousTread",
+      "file": "parts/tpu-v-tread-band.FCStd",
+      "material": "TPU",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 32321.962
+    },
+    {
+      "cad_object": "MotorClampPad",
+      "file": "parts/optional-compliant-motor-pad.FCStd",
+      "material": "Flexible TPU or sheet",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 95.785
+    },
+    {
+      "cad_object": "ChassisBacking",
+      "file": "parts/optional-chassis-backing-plate.FCStd",
+      "material": "PETG or stiff sheet",
+      "quantity_per_wheel": 1,
+      "valid_solids": 1,
+      "volume_mm3": 4150.937
+    }
+  ]
+}

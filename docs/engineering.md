@@ -198,3 +198,11 @@ La variante de estudio incorpora las tres placas medidas y una bandeja Nano desm
 ## One-piece V-tread
 
 The one-piece study retains the original tread and stud geometry to reduce the number of TPU parts ordered per wheel. The continuous wall adds material and allows the band to print with its axis vertical. The vendor's part charge determines whether that material trade-off lowers the order price. [Geometry and slicing comparison](../studies/continuous-tread/README.md)
+
+## Combined carrier and tread review
+
+The combined assembly uses the revised carrier and removable Nano tray with the continuous TPU V-tread. Both studies share the wheel-axis datum and mounting geometry, so the combined build reuses their source dimensions. The motor housing, electronics, and Hall sensor remain stationary while the shaft, hub, magnet, and wheel rotate about X. The regenerated report passes the nominal 360-degree swept clearance and drivetrain alignment checks. The Hall envelope has 0.90 mm of clearance at the modeled inboard shim stop. See the [FreeCAD assembly](../studies/combined/SmartWheelV3.FCStd) and [geometry report](../studies/combined/geometry-report.txt).
+
+## v0.2 board clip print review
+
+The revised clip gives the slicer more material at the hook and more open space under the flex arm. Lengthening the beam compensates for the thicker section. The existing lead-in and rounded root are retained. The modeled strain screen gives 1.80% at 0.85 mm of release travel. Two local reliefs clear the inward-facing DRV8871 and MT3608 arm tips. Board capture, clip release, full rotation, and drivetrain alignment pass in the nominal assembly. The local PETG slice used a 0.4 mm nozzle and 0.20 mm layers. Supplier toolpath inspection and fit on the actual boards remain open. [Release review](../release/v0.2/README.md)

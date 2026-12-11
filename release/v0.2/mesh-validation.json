@@ -1,0 +1,127 @@
+{
+  "units": "mm",
+  "freecad_version": "1.1.4",
+  "source_sha256": "10c428584bc3b3259e5ec32b8fc94d3f0271f60ab2dd0ac408cb2a3a391f3bb8",
+  "parts": [
+    {
+      "file": "models/carrier.stl",
+      "cad_object": "Carrier",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        72.5,
+        84.85,
+        32.0
+      ],
+      "facets": 21886,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "728a313265ca3f94e501a887ea187ece404dd34d025d345f950f63133ab2438c"
+    },
+    {
+      "file": "models/nano-tray.stl",
+      "cad_object": "NanoTray",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        48.6,
+        33.1,
+        12.5
+      ],
+      "facets": 5524,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "f89e22a5ce52c708a58b50c9eca40772f9711c98c3d2fdfc59eedef7b497a920"
+    },
+    {
+      "file": "models/wheel-core.stl",
+      "cad_object": "Wheel",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        120.0,
+        120.0,
+        55.0
+      ],
+      "facets": 33634,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "9b218985e43caf4299e2938773159cb8ffa46d643c11ba84dfed5284e366cae0"
+    },
+    {
+      "file": "models/hub-magnet-arm.stl",
+      "cad_object": "Hub",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        36.0,
+        46.0,
+        16.0
+      ],
+      "facets": 11606,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "0d075fbd1a69e2fde8231a27c10f51fc49c4735f35a0089f8a899e01dc32cc02"
+    },
+    {
+      "file": "models/motor-snap-cap.stl",
+      "cad_object": "MotorClampCap",
+      "material": "PETG",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        15.5,
+        25.2,
+        17.3
+      ],
+      "facets": 428,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "bba903a8865590103098a1e04681b86f5b8199f63ae9ef87f02fe9f1bbd5df5c"
+    },
+    {
+      "file": "models/tpu-v-tread-band.stl",
+      "cad_object": "ContinuousTread",
+      "material": "TPU",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        136.0,
+        136.0,
+        44.0
+      ],
+      "facets": 36072,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "aa8fd6e9102e5d4844b4ec98241a7459759939fdb56ad8115975e51f20620b3d"
+    },
+    {
+      "file": "models/optional-compliant-motor-pad.stl",
+      "cad_object": "MotorClampPad",
+      "material": "Flexible material",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        8.0,
+        12.0,
+        1.0
+      ],
+      "facets": 348,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "433f076be3e1da551ae13be542fb92557fce6a21c109954f010fb02e6bc06b86"
+    },
+    {
+      "file": "models/optional-chassis-backing-plate.stl",
+      "cad_object": "ChassisBacking",
+      "material": "Stiff material",
+      "quantity_per_wheel": 1,
+      "bounds_mm": [
+        48.0,
+        44.0,
+        2.0
+      ],
+      "facets": 1708,
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "1d1e2b4ada76b0c1ca1620335401becec90afbd33ef54d4e2cc6fa1d0de62793"
+    }
+  ]
+}

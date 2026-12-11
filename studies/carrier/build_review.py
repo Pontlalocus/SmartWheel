@@ -8,6 +8,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 config = json.loads((ROOT / "config/assembly.json").read_text())
+if globals().get("v02_board_clips"):
+    config["pcb_snaps"].update(config["pcb_snaps_v02"])
 boards = config["boards"]
 refs = config["board_references"]
 for name, xy in (("DRV8871", "overall_xy"), ("MT3608", "pcb_xy")):
@@ -138,4 +140,13 @@ def finish(doc, sweeps, checks):
     checks.append("PASS  Carrier and NanoTray each form one valid solid with zero common volume. Two M2 fastener envelopes clear stationary objects and rotor sweeps.")
 
 
-runpy.run_path(str(ROOT / "cad/BuildSmartWheel.FCMacro"), init_globals={"review_config": config, "review_output": HERE, "review_reliefs": relieve_components, "review_finish":finish})
+runpy.run_path(
+    str(ROOT / "cad/BuildSmartWheel.FCMacro"),
+    init_globals={
+        "review_config": config,
+        "review_output": globals().get("review_output", HERE),
+        "review_reliefs": relieve_components,
+        "review_finish": finish,
+        "continuous_tread_review": globals().get("continuous_tread_review", False),
+    },
+)

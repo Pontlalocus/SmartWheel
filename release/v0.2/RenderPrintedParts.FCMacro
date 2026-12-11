@@ -1,0 +1,46 @@
+"""Render the released print meshes in their exported orientation."""
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.collections import PolyCollection
+import Mesh
+import numpy as np
+
+release = Path(__file__).resolve().parent
+parts = json.loads((release / "mesh-validation.json").read_text(encoding="utf-8"))["parts"]
+fig, axes = plt.subplots(2, 4, figsize=(14, 7.8), facecolor="#f4f7fa")
+fig.subplots_adjust(left=.055, right=.97, bottom=.06, top=.82, wspace=.34, hspace=.55)
+fig.text(.055, .925, "Smart Wheel v0.2 | Printed parts", fontsize=26, weight="bold", color="#142838")
+fig.text(.055, .882, "One of each required part per wheel. Pad and backing plate are optional.",
+         fontsize=12, color="#4c6172")
+camera = np.array([.7, -.98, .84])
+camera /= np.linalg.norm(camera)
+right = np.cross([0, 0, 1], camera)
+right /= np.linalg.norm(right)
+up = np.cross(camera, right)
+projection = np.column_stack((right, up))
+names = ("Carrier", "Nano tray", "Wheel core", "Hub and magnet arm", "Motor snap cap",
+         "One-piece V-tread band", "Compliant pad (optional)", "Backing plate (optional)")
+for ax, part, name in zip(axes.flat, parts, names):
+    mesh = Mesh.Mesh(str(release / part["file"]))
+    vertices, faces = mesh.Topology
+    triangles = np.asarray([tuple(vertex) for vertex in vertices])[np.asarray(faces)]
+    order = np.argsort(triangles.mean(axis=1) @ camera)
+    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-9)
+    light = .58 + .42 * np.maximum(normals @ (.82 * camera + .45 * up), 0)
+    color = {"TPU": "#409078", "Flexible material": "#409078"}.get(part["material"], "#5d7894")
+    rgb = np.asarray(matplotlib.colors.to_rgb(color)) * light[:, None]
+    ax.add_collection(PolyCollection((triangles @ projection)[order], facecolors=rgb[order],
+                                     edgecolors="face", linewidth=.12))
+    ax.autoscale()
+    ax.margins(.055)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(name, fontsize=12, color="#183347", weight="bold", pad=12)
+    dims = " x ".join(f"{size:g}" for size in part["bounds_mm"])
+    ax.text(.5, -.14, dims + " mm", transform=ax.transAxes, ha="center", fontsize=9, color="#4c6172")
+fig.savefig(release / "views/printed-parts.png", dpi=145, facecolor=fig.get_facecolor())

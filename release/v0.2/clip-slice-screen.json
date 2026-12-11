@@ -1,0 +1,19 @@
+{
+  "scope": "Local PrusaSlicer 2.9.7 review profile, PETG, +Z build orientation. Toolpath generation only.",
+  "nozzle_mm": 0.4,
+  "layer_mm": 0.2,
+  "parts": [
+    {
+      "cad_object": "Carrier",
+      "support_style": "organic",
+      "filament_mm": 10695.5,
+      "support_mm": 2337.4
+    },
+    {
+      "cad_object": "NanoTray",
+      "support_style": "snug",
+      "filament_mm": 1483.6,
+      "support_mm": 196.9
+    }
+  ]
+}

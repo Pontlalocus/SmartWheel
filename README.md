@@ -10,7 +10,7 @@ In FreeCAD, choose **Macro → Macros**, select [BuildSmartWheel.FCMacro](cad/Bu
 - [Engineering decisions and review items](docs/engineering.md)
 - [Generated geometry report](cad/geometry-report.txt)
 
-The [v0.1 prototype print package](release/v0.1/README.md) contains the oriented STL files, exploded and printed-parts views, and the Novi Library compatibility check. Physical fit and load testing remain pending. The [next-release print guide](docs/print-guide.md) adds part descriptions and copy-ready Novi form notes.
+The [v0.2 mechanical prototype release](release/v0.2/README.md) includes the revised PCB clips, separate Nano tray, one-piece TPU tread, and oriented STLs. Physical fit and load testing remain pending. The [v0.1 print package](release/v0.1/README.md) documents the previous design and its Novi Library compatibility check.
 
 ## Electronics
 

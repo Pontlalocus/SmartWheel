@@ -329,6 +329,8 @@ for index, (x, y) in enumerate(bolt_axes, 1):
 
 housing = housing.fuse(flange)
 snap_board = config["pcb_snaps"]
+board_hook_length = snap_board.get("hook_length", 1.3)
+board_tip_offset = max(2, board_hook_length)
 pcb_thickness = snap_board["pcb_thickness"]
 board_specs = config["boards"]
 hall = config["hall"]
@@ -411,12 +413,12 @@ def mount_boards(carrier_shape):
                                (root_length + 0.6, thickness, arm_top + 1))
             beam = box((beam_start, arm_y, arm_bottom),
                                (beam_length, thickness, arm_top - arm_bottom))
-            tip_x = beam_start + beam_length - 2
+            tip_x = beam_start + beam_length - board_tip_offset
             tip_inside = edge_y + side * gap
             vertices = [App.Vector(tip_x, tip_inside, hook_top),
                         App.Vector(tip_x, tip_inside - side * hook_projection, hook_top),
                         App.Vector(tip_x, tip_inside, arm_top)]
-            hook = Part.Face(Part.makePolygon(vertices + [vertices[0]])).extrude(axis * 1.3)
+            hook = Part.Face(Part.makePolygon(vertices + [vertices[0]])).extrude(axis * board_hook_length)
             # The flat hook face captures the board. The beam remains above the rail.
             arm = root.fuse(beam).removeSplitter()
             root_edges = [edge for edge in arm.Edges
@@ -435,7 +437,7 @@ def mount_boards(carrier_shape):
                 nano_features.append(clip)
             delta = hook_projection - gap + snap_board["fit_allowance"]
             flex_y = arm_y - delta if side < 0 else arm_y + thickness
-            flex = box((tip_x, flex_y, arm_bottom), (2, delta, arm_top - arm_bottom))
+            flex = box((tip_x, flex_y, arm_bottom), (board_tip_offset, delta, arm_top - arm_bottom))
             flex.Placement = placement
             snap_flex[(name, side)] = flex
     return carrier_shape, pcb_shapes, snap_flex
@@ -445,6 +447,11 @@ housing, pcb_shapes, snap_flex = mount_boards(housing)
 if "review_reliefs" in globals():
     housing, measured_shapes = review_reliefs(housing, pcb_frames, nano_features)
     pcb_shapes.update(measured_shapes)
+if "hook_length" in snap_board:
+    # Open the release corridor beside the inward-facing driver and boost clips.
+    # The tool is the same volume used by the snap travel check below.
+    for board in ("DRV8871", "MT3608"):
+        housing = housing.cut(snap_flex[(board, 1)]).removeSplitter()
 chassis_reference = group("ChassisReference", "Chassis-side parts and assumed panel")
 panel_feature = add(chassis_reference, "ChassisPanelReference", "Assumed chassis panel thickness",
                     panel.removeSplitter(), (0.73, 0.54, 0.33))
@@ -751,7 +758,7 @@ for _, label, space, allowed in clearance_spaces:
     check(f"{label} clearance" + (f": {', '.join(hits)}" if hits else ""), not hits)
 
 board_deflection = snap_board["hook_projection"] - snap_board["side_gap"] + snap_board["fit_allowance"]
-board_beam_length = snap_board["beam_length"] - 2 - 0.6 - corner_radius
+board_beam_length = snap_board["beam_length"] - board_tip_offset - 0.6 - corner_radius
 board_strain = 150 * snap_board["beam_thickness"] * board_deflection / board_beam_length ** 2
 check(f"PCB snap strain screen at {board_deflection:.2f} mm deflection: {board_strain:.2f}%",
       board_strain <= snap_board["strain_screen_percent"])

@@ -1,0 +1,76 @@
+"""Extract the v0.2 printable solids as individual FreeCAD models."""
+from pathlib import Path
+import json
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+import FreeCAD as App
+
+
+RELEASE = Path(__file__).resolve().parent
+SOURCE = RELEASE / "cad" / "SmartWheel-v0.2.FCStd"
+PARTS = (
+    ("Carrier", "carrier", "PETG"),
+    ("NanoTray", "nano-tray", "PETG"),
+    ("Wheel", "wheel-core", "PETG"),
+    ("Hub", "hub-magnet-arm", "PETG"),
+    ("MotorClampCap", "motor-snap-cap", "PETG"),
+    ("ContinuousTread", "tpu-v-tread-band", "TPU"),
+    ("MotorClampPad", "optional-compliant-motor-pad", "Flexible TPU or sheet"),
+    ("ChassisBacking", "optional-chassis-backing-plate", "PETG or stiff sheet"),
+)
+
+
+def save_visibility(path, provider):
+    gui = ElementTree.Element("Document", SchemaVersion="1", HasExpansion="1")
+    ElementTree.SubElement(gui, "Expand")
+    data = ElementTree.SubElement(gui, "ViewProviderData", Count="1")
+    data.append(provider)
+    with ZipFile(path, "a") as archive:
+        archive.writestr("GuiDocument.xml", ElementTree.tostring(gui, encoding="utf-8"))
+
+
+def main():
+    output = SOURCE.parent / "parts"
+    output.mkdir(exist_ok=True)
+    with ZipFile(SOURCE) as archive:
+        providers = ElementTree.fromstring(archive.read("GuiDocument.xml"))
+    source = App.openDocument(str(SOURCE))
+    manifest = []
+    try:
+        for name, filename, material in PARTS:
+            obj = source.getObject(name)
+            shape = obj.Shape.copy()
+            if not shape.isValid() or len(shape.Solids) != 1:
+                raise ValueError(f"{name}: expected one valid solid")
+            target = App.newDocument(name + "Part")
+            try:
+                target.Label = obj.Label
+                feature = target.addObject("Part::Feature", name)
+                feature.Label = obj.Label
+                feature.Shape = shape
+                target.recompute()
+                path = output / (filename + ".FCStd")
+                target.saveAs(str(path))
+            finally:
+                App.closeDocument(target.Name)
+            if not App.GuiUp:
+                save_visibility(path, providers.find(f"./ViewProviderData/ViewProvider[@name='{name}']"))
+            reopened = App.openDocument(str(path))
+            try:
+                saved = reopened.getObject(name).Shape
+                if not saved.isValid() or len(saved.Solids) != 1 or abs(saved.Volume - shape.Volume) > 1e-6:
+                    raise ValueError(f"{name}: native part failed validation after reopening")
+            finally:
+                App.closeDocument(reopened.Name)
+            manifest.append({"cad_object": name, "file": f"parts/{path.name}",
+                             "material": material, "quantity_per_wheel": 1,
+                             "valid_solids": 1, "volume_mm3": round(shape.Volume, 3)})
+    finally:
+        App.closeDocument(source.Name)
+    report = {"assembly": SOURCE.name, "units": "mm", "parts": manifest}
+    (SOURCE.parent / "part-manifest.json").write_text(json.dumps(report, indent=2) + "\n",
+                                                       encoding="utf-8")
+
+
+main()

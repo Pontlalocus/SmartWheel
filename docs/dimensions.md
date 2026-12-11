@@ -20,13 +20,23 @@ All geometry dimensions are in millimeters. The JSON records nominal CAD values.
 
 ## Verified in CAD
 
-The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial width. The assembly report checks coaxial cylindrical faces, nominal clearances and interference. No vendor drawings or physical measurements were supplied. Physical component dimensions and fits are pending verification against the actual parts.
+The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial width. The assembly report checks coaxial cylindrical faces, nominal clearances and interference.
+
+## Received N20 motor dimensions
+
+The measured motor body is **26 × 12 × 10 mm**. Length from the gearbox face to the wire solder point is **27 mm**, a local extension of 1 mm beyond the body. The body dimensions match the CAD housing. The solder-point length is recorded in `motor_reference` in `config/assembly.json`. The location and width of the solder joint across the terminal end and the wire exit geometry still need verification against the clamp.
+
+The [motor reference photo](references/n20-motor-terminal-end.jpeg) shows the red and black leads soldered to separate points at the rear of the motor, opposite the gearbox and output shaft. Its original filename contains `20 x 12 x 10`. The design uses the manually confirmed 26 mm body length and 27 mm length at the solder point.
+
+## v0.2 PCB clip dimensions
+
+The combined review uses `pcb_snaps_v02` in `config/assembly.json`. Beam length is 15 mm, thickness is 1.80 mm, and the under-arm gap is 0.60 mm. The hook is 2.60 mm long and projects 0.90 mm from the beam across a 0.30 mm side gap, giving 0.60 mm of nominal board engagement. Board positions and recorded board dimensions carry over from the carrier study.
 
 ## Preliminary assumptions
 
 | Item | Assumed CAD dimension or placement |
 | --- | --- |
-| N20 body and shaft | 26 × 12 × 10 envelope, 10 projection, 2.5 flat-to-opposite-edge |
+| N20 shaft | 10 projection, 2.5 flat-to-opposite-edge |
 | Coupling | 10 OD × 15 long, 9 and 6 bore depths |
 | Output shaft | 55 long, from X = −43 to 12 |
 | Bearings | 21 center spacing, nominal bores and seats, simplified annular envelopes |
@@ -43,6 +53,8 @@ The saved rim-and-spoke feature measures 120 mm outside diameter and 55 mm axial
 | M3 insert | Candidate envelope 4.6 OD × 5 long, verify against selected insert |
 
 Mounting patterns, headers, connector retention and insertion space, set screws, bearing and shaft fits, seal and race details, and wiring space are open.
+
+The owner confirms the selected drive hardware types are a solid rigid 3 mm-to-5 mm coupling with set screws and two split 5 mm shaft collars. This is visual/type confirmation only; the coupling length, outside diameter, bore depths, screw locations and collar dimensions remain unmeasured. The CAD uses simplified envelopes and does not model the collar split or screw geometry.
 
 ## CAD-derived review measurements
 
