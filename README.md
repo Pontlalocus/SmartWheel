@@ -25,3 +25,6 @@ This kinematic preview prescribes rotation speed and holds the carrier, motor ho
 ## Mechanical-only wheel variant
 
 The electronics-free companion module is under review in [studies/mechanical-only](studies/mechanical-only/README.md). Its editable FreeCAD assembly, build/render macros, geometry report, and assembled/exploded views are included. It shares the SmartWheel wheel-axis and vehicle mounting datums. The actual square chassis dimensions still need confirmation; this variant is not manufacturing-approved and has no STL files.
+
+## Platform development plan
+Start with [PMP-001 — Project Master Plan](docs/00-governance/PMP-001-Project-Master-Plan.md) and [agent instructions](AGENTS.md). Ten independent work packages cover communication, wheel hardware/firmware, master, Scratch extension, SB3 compiler, deployment, integration and education. The proposed RS-485 architecture does not replace the existing TTL wiring until reviewed. Scratch Foundation approval and physical validation are pending.

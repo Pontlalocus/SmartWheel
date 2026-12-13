@@ -1,0 +1,5 @@
+# ICD-004 — Scratch Extension API
+
+Revision: 0.1 | Status: Draft engineering contract; review before hardware use
+
+Shared logical API v0.1 for extension, compiler, simulator and master: arm(), stop(), setSpeed(percent 0..100), moveCm(signed integer -1000..1000), turnDeg(signed integer -360..360; positive right), waitMs(0..60000), distanceCm() -> nonnegative estimate, status() -> state/fault. Proposed default speed 25%, configurable validated cap; no implicit arm on green flag. Motion commands complete or fail with bounded deadline; no unbounded blocking of watchdog. Stop disarms; fault requires adult reset. Live adapter returns Promise; C++ adapter uses cooperative tick/state machine. Errors: INVALID_ARGUMENT, NOT_ARMED, TIMEOUT, NODE_FAULT, UNSUPPORTED, TRANSPORT_LOST. No direct raw GPIO or launcher in child-facing MVP. JSON IR contract: {version:1, commands:[{op:"moveCm",args:[50]}]}; repeat represented {op:"repeat",count:3,body:[...]}; max depth 8, max expanded commands 1000, no arbitrary JS/C++. PHS-006/007/005 jointly review fixtures before freezing. One Scratch step = one cm only in explicit robot conversion mode.

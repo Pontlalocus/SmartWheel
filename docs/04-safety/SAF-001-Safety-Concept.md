@@ -1,0 +1,5 @@
+# SAF-001 — Safety Concept
+
+Revision: 0.1 | Status: Draft engineering contract; review before hardware use
+
+Not a certified safety system. Adult-supervised bench and floor operation only. Hazard controls: unexpected movement -> boot disarmed, explicit arm, local watchdog, physical power cutoff; short/backfeed -> current limiting, keyed connectors, isolated USB; overheating -> measured load/thermal limits, fusing; pinch/magnet ingestion -> guards and captive magnet; communication loss -> local timeout and master stop-all; software upload -> motor power physically disconnected. Single Hall sensor cannot establish direction or reliable stall detection at low speed; no unsupported fault claims. Use low speed on raised wheels first; never test near people, pets, stairs or roads. No autonomous projectile/pressurized launcher integration. Target command loss to motor output disable <=300 ms from last valid motion write; measure coast distance separately. Fault reset never starts motor. Record hazard, severity, likelihood, mitigation, test, residual risk and adult acceptance. No child operation until PHS-009 safety gate.
