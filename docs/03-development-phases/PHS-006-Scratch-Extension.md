@@ -1,9 +1,11 @@
 # PHS-006 — Scratch Extension
 
-Revision: 0.1 | Status: Planned work package
+Revision: 0.1 | Status: Deployment prototype in progress
+
+The [local editor prototype](../../scratch-extension/README.md) generates a repeating LED sketch, opens it in Arduino IDE and displays live serial port detection. The Windows editor build passed. Scratch displayed COM4 as a possible Nano using a CH340/CH341 adapter. Movement blocks, ICD-004 integration and upstream review are pending.
 
 ## Assignment
-Owner: independent agent for PHS-006; status: not started. Branch work/PHS-006-scratch-extension. Read DEV-001 and PMP-001 before implementation.
+Branch work/PHS-006-scratch-extension. Read DEV-001 and PMP-001 before implementation.
 ## Inputs and dependencies
 ADR-001, ICD-004, PRP-001, OSS-001. PHS-001 upstream guidance for submission; PHS-005 API mock. Treat draft interfaces as simulation contracts, not hardware approval.
 ## Owned paths
