@@ -1,9 +1,11 @@
 # PHS-008 — Arduino Deployment
 
-Revision: 0.1 | Status: Planned work package
+Revision: 0.1 | Status: LED bench trial passed with manual IDE upload
+
+The [LED demo workflow](../../scratch-extension/README.md) compiles exported sketches using Arduino CLI. The owner confirmed continuous blinking after uploading the generated sketch in Arduino IDE to a legacy Nano on COM4. The local launcher detects ports, saves code and records the selected board and port in `sketch.yaml`. Arduino IDE 2.3.11 opened the sketch but did not apply the saved defaults to its board selector. This trial used manual IDE selection and upload. Wheel wiring is still being finalized, and powered motor operation remains pending.
 
 ## Assignment
-Owner: independent agent for PHS-008; status: not started. Branch work/PHS-008-arduino-deployment. Read DEV-001 and PMP-001 before implementation.
+Read DEV-001 and PMP-001 before implementation.
 ## Inputs and dependencies
 SRS-08/09, ICD-004, SAF-001. PHS-007 generated sketch contract; mock immediately. Treat draft interfaces as simulation contracts, not hardware approval.
 ## Owned paths
