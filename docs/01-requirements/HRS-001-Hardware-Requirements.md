@@ -1,0 +1,5 @@
+# HRS-001 — Hardware Requirements
+
+Revision: 0.1 | Status: Draft engineering contract; review before hardware use
+
+HRS-01: regulated 5 V vehicle input, independently fused/current-limited branches; no motor current through Nano GPIO or regulator. HRS-02: verify motor rated/stall current, boost capacity, DRV8871 current limit and thermal behavior; existing provisional 7.2 V rail must stay within driver limits and motor validated operating envelope. HRS-03: keyed connector, strain relief, short/miswire protection and no powered insertion until validated. HRS-04: stationary electronics, retained rotating shaft/hub/magnet; preserve CAD datums and measure fit. HRS-05: physical power cutoff accessible to supervising adult. HRS-06: protect USB from backfeed; verify exact Nano variant. HRS-07: differential transceiver and termination only after ADR-002 approval. HRS-08: encoder magnet captive, guards over pinch points. See electronics/README.md and docs/engineering.md for existing measured/provisional design; do not overwrite those records. Verify TST-01/02/03/04.

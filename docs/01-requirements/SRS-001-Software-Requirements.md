@@ -1,0 +1,5 @@
+# SRS-001 — Software Requirements
+
+Revision: 0.1 | Status: Draft engineering contract; review before hardware use
+
+SRS-01: boot disarmed, outputs low, explicit arm and fresh valid commands; no automatic restart. SRS-02: wheel-local command watchdog independent of master, fault latch and explicit reset/rearm. SRS-03: bounded nonblocking control loop and wrap-safe timers; reject malformed/out-of-range messages. SRS-04: versioned register and API contracts; deterministic simulated devices. SRS-05: signed commanded speed, unsigned encoder count, no measured direction claim from single Hall sensor. SRS-06: master stops all wheels on any required node fault/timeout. SRS-07: compiler rejects unsupported Scratch semantics rather than silently approximating. SRS-08: uploader requires adult authorization, board/port confirmation, compile success and physical motor isolation. SRS-09: reproducible pinned toolchain, tests, logs and privacy-preserving local processing. SRS-10: tablet UI capability tested separately from upload connectivity. Verify TST-03 through TST-10.
